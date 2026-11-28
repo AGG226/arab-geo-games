@@ -66,6 +66,10 @@ Then open http://localhost:4173.
 
 ## 4. Put it online
 
+**The site is live at https://arab-geo-games.pages.dev** (Cloudflare Pages, built from
+https://github.com/AGG226/arab-geo-games). Every `git push` to `main` redeploys it in about a minute.
+The steps below are how it was set up, for reference or for moving to another host.
+
 The map data in `public/data/` is **already generated and committed**, so hosts only need to run
 `npm run build`. They never run the data pipeline, which downloads about 250 MB.
 
@@ -120,7 +124,8 @@ Every later `git push` redeploys automatically. Caching rules come from `public/
 ### Option C: GitHub Pages
 
 1. On GitHub, open the repository's **Settings** → **Pages** → **Build and deployment** → **Source: GitHub Actions**.
-2. Push to `main`. The workflow `.github/workflows/deploy-github-pages.yml` tests, builds and publishes the site.
+2. The workflow `.github/workflows/deploy-github-pages.yml` tests, builds and publishes the site. It is switched off
+   because the site is on Cloudflare: run it from the **Actions** tab, or follow the note at its top to run it on every push.
 3. The site appears at `https://YOUR-NAME.github.io/arab-geo-games/`. For your own domain, use **Settings** → **Pages** → **Custom domain**.
 
 (GitHub Pages ignores `public/_headers`. The site still works, with default caching.)

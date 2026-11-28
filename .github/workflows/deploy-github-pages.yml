@@ -1,13 +1,14 @@
-# Deploy to GitHub Pages on every push to the main branch.
-# Only needed if you choose GitHub Pages (Cloudflare Pages and Netlify don't use it).
-# One-time setup on GitHub: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# Deploy to GitHub Pages. Only needed if you choose GitHub Pages instead of Cloudflare Pages
+# (the live site is on Cloudflare Pages, so this is switched off and runs only by hand).
+# To use it: on GitHub open Settings → Pages → Build and deployment → Source: "GitHub Actions",
+# then add these two lines under "on:" so it runs on every push:
+#   push:
+#     branches: [main]
 
 name: Deploy to GitHub Pages
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch: # also lets you run it by hand from the Actions tab
+  workflow_dispatch: # run it by hand from the Actions tab
 
 permissions:
   contents: read
