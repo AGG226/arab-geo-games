@@ -1,0 +1,9 @@
+{
+  "_comment": "Population figures that cannot be taken directly from one Wikidata statement, used by scripts/05-wikidata.js. 'sumOf' adds the current Wikidata population of each listed item; the year shown is the oldest of their years. 'roundTo' rounds the result, because a composite figure is only approximate.",
+  "PS": {
+    "sumOf": ["Q219060", "Q801"],
+    "roundTo": 500000,
+    "approximate": true,
+    "note": "Answer 2(b): all residents of Palestine as drawn on this map = the PCBS figure for the West Bank and Gaza (Q219060) + the official figure for the rest of the territory (Q801). Slight double counting (East Jerusalem residents appear in both) and the Golan's residents are offset by rounding to the nearest half million."
+  }
+}

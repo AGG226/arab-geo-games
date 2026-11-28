@@ -1,0 +1,443 @@
+/* Site styles. Colours are defined once here as variables ("tokens").
+   The globe's own colours are in src/theme.js and match these. */
+
+:root {
+  --bg: #000;
+  --panel: rgba(18, 18, 18, 0.88);
+  --panel-solid: #141414;
+  --line: #2c2c2c;
+  --text: #ececec;
+  --muted: #9b9b9b;
+  --input-bg: #3a3a3a;        /* the grey input box */
+  --input-text: #f4f4f4;
+  --found: #f5b942;           /* correct answers (amber) */
+  --revealed: #e5605a;        /* given-up answers (coral) */
+  --ok: #5ccf8a;
+  --bad: #e5605a;
+  --radius: 12px;
+  --list-width: 300px;
+  --font: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow: hidden;            /* the game page never scrolls; panels scroll inside */
+}
+
+/* ---------------------------------------------------------------- globe */
+#globe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;          /* the globe handles drag and pinch itself */
+  cursor: grab;
+}
+#globe:active { cursor: grabbing; }
+
+/* ---------------------------------------------------------------- top bar: input */
+.topbar {
+  position: fixed;
+  top: 12px;
+  left: calc(var(--list-width) + 28px);
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;        /* only its children catch clicks, the globe stays draggable */
+  z-index: 10;
+}
+.topbar > * { pointer-events: auto; }
+
+.answer-box { width: min(560px, 100%); position: relative; }
+.answer-input {
+  width: 100%;
+  font: 600 20px/1.3 var(--font);
+  color: var(--input-text);
+  background: var(--input-bg);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  outline: none;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.15s, background-color 0.3s;
+}
+.answer-input::placeholder { color: #a8a8a8; font-weight: 400; }
+.answer-input:focus { border-color: #5a5a5a; }
+.answer-input.ok { border-color: var(--ok); background-color: #344a3d; }
+.answer-input.bad { border-color: var(--bad); animation: shake 0.3s; }
+.answer-input.already { border-color: var(--found); }
+@keyframes shake {
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.answer-hint {
+  margin: 6px 4px 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+  max-width: 560px;
+}
+.answer-feedback[data-kind="bad"] { color: #ff8a84; }
+.answer-feedback {
+  min-height: 1.4em;
+  order: 5;                    /* under the buttons */
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--found);
+  text-shadow: 0 1px 3px #000;
+}
+
+/* ---------------------------------------------------------------- counter and buttons */
+.answer-row { display: flex; gap: 8px; align-items: stretch; width: min(640px, 100%); }
+.answer-row .answer-box { flex: 1; width: auto; }
+.counter {
+  display: flex;
+  align-items: center;
+  font: 700 20px/1 var(--font);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 14px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hud-buttons { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 2px; }
+.btn {
+  font: 600 13.5px/1 var(--font);
+  color: var(--text);
+  background: #262626;
+  border: 1px solid #424242;
+  border-radius: 9px;
+  padding: 8px 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover { border-color: var(--found); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.danger:hover { border-color: var(--revealed); }
+
+/* ---------------------------------------------------------------- answer list (left, in both languages) */
+.guess-list {
+  position: fixed;
+  top: 12px;
+  bottom: 12px;
+  left: 12px;                   /* physical left: the list stays on the left in Arabic too */
+  width: var(--list-width);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  z-index: 12;
+  overflow: hidden;
+}
+.guess-list header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+.guess-list .toggle { display: none; }
+.guess-items { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; overscroll-behavior: contain; }
+.guess-item {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.guess-item.fresh { animation: arrive 1.2s ease-out; } /* only a just-added answer flashes */
+@keyframes arrive { from { background: rgba(245, 185, 66, 0.28); } to { background: transparent; } }
+.guess-item.revealed { border-inline-start: 3px solid var(--revealed); animation: none; opacity: 0.9; }
+.guess-item .flag {
+  display: block;
+  height: 72px;                 /* spec: flag fairly large, 64–80px on desktop */
+  width: auto;
+  max-width: 100%;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.guess-item .name { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.guess-item .alt { font-size: 12.5px; color: var(--muted); }
+.guess-item .meta { font-size: 13px; color: #cfcfcf; margin-top: 4px; }
+.guess-item .meta div + div { margin-top: 1px; }
+.guess-item .tag { display: inline-block; font-size: 11.5px; color: var(--revealed); margin-inline-start: 6px; font-weight: 600; }
+.guess-empty { padding: 16px 14px; color: var(--muted); font-size: 13px; }
+
+/* ---------------------------------------------------------------- phones */
+@media (max-width: 700px) {
+  :root { --list-width: 0px; }
+  .topbar { left: 10px; right: 10px; top: 8px; }
+  .answer-input { font-size: 18px; padding: 10px 14px; }
+  .answer-hint { font-size: 11.5px; }
+  .counter { font-size: 17px; padding: 0 10px; }
+  .btn { padding: 7px 10px; font-size: 12.5px; }
+
+  /* The list becomes a collapsible panel at the bottom-left */
+  .guess-list {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+    width: min(320px, calc(100vw - 20px));
+    max-height: 46vh;
+  }
+  .guess-list.collapsed .guess-items { display: none; }
+  .guess-list.collapsed header { border-bottom: 0; }
+  .guess-list .toggle { display: inline-block; }
+  .guess-item .flag { height: 48px; }
+}
+
+/* ---------------------------------------------------------------- menu pages (home, choose) */
+body.menu-page { overflow-y: auto; }
+.backdrop-globe { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.menu-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;           /* the globe behind stays draggable */
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.7) 75%);
+}
+.menu {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+  min-height: 80vh;               /* keeps the footer down while the menu is loading */
+  pointer-events: none;           /* empty space lets the globe be dragged... */
+}
+.menu a, .menu button, .menu-header { pointer-events: auto; } /* ...but links still work */
+.menu-header { text-align: center; margin-bottom: 32px; }
+.menu-header h1 { font-size: clamp(26px, 4.5vw, 40px); margin: 0 0 6px; line-height: 1.25; }
+.menu-header p { margin: 0; color: #c9c9c9; font-size: 16px; }
+.menu-header.small h1 { font-size: clamp(24px, 3.8vw, 32px); }
+.back-link { position: absolute; top: 20px; inset-inline-start: 20px; }
+
+.game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.game-card, .country-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  backdrop-filter: blur(4px);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.game-card:hover, .game-card:focus-visible, .country-card:hover, .country-card:focus-visible {
+  border-color: var(--found);
+  transform: translateY(-2px);
+  outline: none;
+}
+.game-icon { color: var(--found); }
+.game-title { font-size: 24px; font-weight: 700; }
+.game-info { color: #c4c4c4; font-size: 14.5px; }
+.game-count { color: var(--found); font-size: 13.5px; font-weight: 600; margin-top: auto; }
+
+.country-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.country-card { padding: 14px; align-items: center; text-align: center; }
+.country-flag { width: 72px; height: 54px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.country-name { font-weight: 700; font-size: 15.5px; line-height: 1.3; }
+.country-count { color: var(--muted); font-size: 12.5px; }
+.country-card.whole { grid-column: 1 / -1; }                 /* full width, flag on top like the others */
+.country-card.whole .country-flag { width: 96px; height: 72px; }
+.country-card.whole .country-name { font-size: 18px; }
+
+@media (max-width: 700px) {
+  .menu { padding-top: 28px; }
+  .game-grid { grid-template-columns: 1fr; }
+  .game-card { padding: 16px; }
+  .back-link { position: static; display: inline-block; margin-bottom: 12px; }
+  .country-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}
+
+/* ---------------------------------------------------------------- timer and end card */
+.counter .timer { font-size: 13px; font-weight: 600; color: var(--muted); margin-inline-start: 10px; }
+.counter .timer:empty { display: none; }
+
+.end-card {
+  position: fixed;
+  bottom: 20px;
+  left: calc(var(--list-width) + 28px);
+  right: 16px;
+  margin-inline: auto;
+  width: min(440px, calc(100vw - var(--list-width) - 44px));
+  background: var(--panel-solid);
+  border: 1px solid #444;
+  border-radius: 16px;
+  padding: 18px 20px;
+  text-align: center;
+  z-index: 13;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+.end-card[hidden] { display: none; }
+.end-result { margin: 0 0 12px; font-size: 18px; font-weight: 700; }
+.end-buttons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.btn.primary { background: var(--found); color: #1a1406; border-color: var(--found); }
+.btn.primary:hover { filter: brightness(1.08); }
+
+@media (max-width: 700px) {
+  .end-card { left: 10px; right: 10px; width: auto; bottom: 70px; }
+}
+
+.loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 16px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- language toggle */
+.lang-corner { position: fixed; top: 16px; inset-inline-end: 16px; z-index: 5; }
+.lang-toggle { font-size: 14px; padding: 8px 14px; }
+@media (max-width: 700px) {
+  .lang-corner { top: 10px; inset-inline-end: 10px; }
+}
+
+/* ---------------------------------------------------------------- info box (blurb) in the answer list */
+.guess-item .info-box {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #dcdcdc;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+.guess-item.revealed .info-box { opacity: 0.85; }
+
+/* ---------------------------------------------------------------- ad slots (see src/ads/config.js) */
+.ad-slot {
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  flex: none;
+}
+.ad-slot.placeholder {
+  display: grid;
+  place-items: center;
+  color: #7d7d7d;
+  font-size: 12px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 10px, rgba(255,255,255,0.06) 10px 20px);
+  border: 1px dashed #4a4a4a;
+  border-radius: 6px;
+}
+.ad-row { position: relative; z-index: 2; display: flex; justify-content: center; padding: 0 16px 24px; }
+.end-card .ad-slot { margin-top: 14px; }
+.ad-slot.game-corner { position: fixed; left: 12px; bottom: 12px; z-index: 12; }
+.has-game-ad .guess-list { bottom: 274px; }   /* the answer list stops above the ad */
+
+/* ---------------------------------------------------------------- footer */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 8px 16px 28px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 6px; }
+.site-footer a { color: #cfcfcf; text-decoration: none; }
+.site-footer a:hover { color: var(--found); text-decoration: underline; }
+.site-footer p { margin: 0; font-size: 12px; }
+
+/* ---------------------------------------------------------------- cookie-consent banner (off until enabled) */
+.consent-banner {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 50;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--panel-solid);
+  border: 1px solid #444;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+.consent-banner p { margin: 0 0 10px; font-size: 14px; }
+.consent-buttons { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* ---------------------------------------------------------------- text pages (about, how to play, privacy, credits) */
+html[lang="ar"] [data-lang="en"], html[lang="en"] [data-lang="ar"] { display: none !important; }
+body.text-page { overflow-y: auto; background: #0b0b0b; }
+.text-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 18px 20px;
+}
+.site-link { color: var(--text); font-weight: 700; font-size: 17px; text-decoration: none; }
+.site-link:hover { color: var(--found); }
+.text-page main { max-width: 820px; margin: 0 auto; padding: 8px 20px 40px; line-height: 1.8; }
+.text-page h1 { font-size: 30px; margin: 8px 0 18px; line-height: 1.3; }
+.text-page h2 { font-size: 20px; margin: 30px 0 8px; color: var(--found); }
+.text-page p, .text-page li { color: #d6d6d6; font-size: 15.5px; }
+.text-page a { color: var(--found); }
+.text-page .note {
+  background: rgba(245, 185, 66, 0.08);
+  border: 1px solid rgba(245, 185, 66, 0.35);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.text-page table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.text-page th, .text-page td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: start; vertical-align: top; }
+.text-page th { color: var(--muted); font-weight: 600; }
+.text-page kbd { background: #2a2a2a; border: 1px solid #444; border-radius: 5px; padding: 0 6px; font-family: inherit; }
+.end-card { position: fixed; }
+.end-close {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 8px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.end-close:hover { color: var(--text); background: #2a2a2a; }
+
+/* ---------------------------------------------------------------- hover card on the globe */
+.map-tooltip {
+  position: fixed;
+  z-index: 30;
+  width: 240px;
+  pointer-events: none;           /* never gets in the way of dragging the globe */
+  background: var(--panel-solid);
+  border: 1px solid #444;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.map-tooltip[hidden] { display: none; }
+.map-tooltip .guess-item { border-bottom: 0; }
+.map-tooltip .guess-item .flag { height: 56px; }
+
+/* Cities game: the star next to a national capital's name */
+.capital-star { color: var(--found); margin-inline-start: 6px; font-size: 0.9em; }

@@ -1,0 +1,363 @@
+{
+  "_comment": "Which boundary source each country's first-level subdivisions come from, used by scripts/04-subdivisions.js. 'gb' = geoBoundaries gbOpen, 'ne' = Natural Earth admin-1, 'osm' = OpenStreetMap extract from step 2. Every country not listed under 'countries' uses the default.",
+  "default": {
+    "source": "gb",
+    "level": "ADM1"
+  },
+  "countries": {
+    "PS": {
+      "source": "file",
+      "file": "mandate_subdistricts.geojson",
+      "why": "Your decision (2026-11-28): Palestine uses its 16 sub-districts of 1945, traced from the Wikimedia Commons map by scripts/03b-palestine-mandate.js (see data/palestine-mandate.json)."
+    },
+    "OM": {
+      "source": "ne",
+      "why": "geoBoundaries has Oman's 7 pre-2011 regions; Natural Earth has the current 11 governorates.",
+      "recode": {
+        "OM-BA": "OM-BS",
+        "OM-SH": "OM-SJ"
+      }
+    },
+    "DZ": {
+      "source": "osm",
+      "file": "osm_DZA_ADM1.geojson",
+      "why": "geoBoundaries and Natural Earth have the pre-2019 48 wilayas. OSM has the 58, and also 6 of the 11 wilayas created by Law 26-06 (2026). Those 6 are merged back into their parent wilayas until boundaries for all 69 exist.",
+      "mergeInto": {
+        "DZ-59": "DZ-03",
+        "DZ-60": "DZ-05",
+        "DZ-61": "DZ-07",
+        "DZ-62": "DZ-12",
+        "DZ-64": "DZ-14",
+        "DZ-65": "DZ-17"
+      }
+    },
+    "MR": {
+      "source": "osm",
+      "file": "osm_MRT_ADM1.geojson",
+      "why": "geoBoundaries and Natural Earth have Nouakchott as one wilaya; it was split into three in 2014 (15 wilayas)."
+    },
+    "SD": {
+      "codeFor": {
+        "Abyei PCA": "SD-AB"
+      },
+      "why": "Abyei is part of Sudan and appears as its own unit, the Abyei Area (your decision, 2026-11-28). It has no ISO code; 'SD-AB' is our own id."
+    },
+    "LB": {
+      "codeFor": {
+        "Keserwan-Jbeil": "LB-KJ"
+      },
+      "why": "Keserwan-Jbeil governorate (created 2017, 9th governorate) has no ISO code yet; 'LB-KJ' is our own id for it."
+    },
+    "LY": {
+      "recode": {
+        "LY-JUU": "LY-JU"
+      },
+      "why": "geoBoundaries writes Al Jufrah's ISO code as LY-JUU; the real code is LY-JU."
+    }
+  },
+  "assign": [
+    {
+      "name": "Abu Musa",
+      "country": "AE",
+      "point": [
+        55.03,
+        25.877
+      ],
+      "to": "AE-SH",
+      "note": "Abu Musa was administered by Sharjah."
+    },
+    {
+      "name": "Greater Tunb",
+      "country": "AE",
+      "point": [
+        55.306,
+        26.265
+      ],
+      "to": "AE-RK",
+      "note": "The Tunbs belonged to Ras Al Khaimah."
+    },
+    {
+      "name": "Lesser Tunb",
+      "country": "AE",
+      "point": [
+        55.1476,
+        26.2416
+      ],
+      "to": "AE-RK"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Laayoune",
+      "point": [
+        -13.2,
+        27.15
+      ],
+      "expect": "MA-11"
+    },
+    {
+      "name": "Smara",
+      "point": [
+        -11.67,
+        26.74
+      ],
+      "expect": "MA-11"
+    },
+    {
+      "name": "Dakhla",
+      "point": [
+        -15.95,
+        23.72
+      ],
+      "expect": "MA-12"
+    },
+    {
+      "name": "Guerguerat",
+      "point": [
+        -16.95,
+        21.37
+      ],
+      "expect": "MA-12"
+    },
+    {
+      "name": "Halaib",
+      "point": [
+        36.6,
+        22.22
+      ],
+      "expect": "EG-BA"
+    },
+    {
+      "name": "Shalateen",
+      "point": [
+        35.58,
+        23.13
+      ],
+      "expect": "EG-BA"
+    },
+    {
+      "name": "Majdal Shams",
+      "point": [
+        35.77,
+        33.27
+      ],
+      "expect": "SY-QU"
+    },
+    {
+      "name": "Golan (centre)",
+      "point": [
+        35.75,
+        33.0
+      ],
+      "expect": "SY-QU"
+    },
+    {
+      "name": "Hargeisa",
+      "point": [
+        44.06,
+        9.56
+      ],
+      "expect": "SO-WO"
+    },
+    {
+      "name": "Las Anod",
+      "point": [
+        47.36,
+        8.48
+      ],
+      "expect": "SO-SO"
+    },
+    {
+      "name": "Borama",
+      "point": [
+        43.18,
+        9.94
+      ],
+      "expect": "SO-AW"
+    },
+    {
+      "name": "Tiran",
+      "point": [
+        34.55,
+        27.94
+      ],
+      "expect": "SA-07"
+    },
+    {
+      "name": "Abu Musa",
+      "point": [
+        55.03,
+        25.877
+      ],
+      "expect": "AE-SH"
+    },
+    {
+      "name": "Greater Tunb",
+      "point": [
+        55.306,
+        26.265
+      ],
+      "expect": "AE-RK"
+    },
+    {
+      "name": "Algiers",
+      "point": [
+        3.06,
+        36.75
+      ],
+      "expect": "DZ-16"
+    },
+    {
+      "name": "Abyei",
+      "point": [
+        28.45,
+        9.6
+      ],
+      "expect": "SD-AB"
+    },
+    {
+      "name": "Al-Quds",
+      "point": [
+        35.23,
+        31.777
+      ],
+      "expect": "PS-MQDS"
+    },
+    {
+      "name": "Haifa",
+      "point": [
+        34.99,
+        32.8
+      ],
+      "expect": "PS-MHAI"
+    },
+    {
+      "name": "Akka",
+      "point": [
+        35.08,
+        32.925
+      ],
+      "expect": "PS-MAKK"
+    },
+    {
+      "name": "Safad",
+      "point": [
+        35.5,
+        32.965
+      ],
+      "expect": "PS-MSAF"
+    },
+    {
+      "name": "Hula finger",
+      "point": [
+        35.58,
+        33.2
+      ],
+      "expect": "PS-MSAF"
+    },
+    {
+      "name": "Al-Nasira",
+      "point": [
+        35.3,
+        32.7
+      ],
+      "expect": "PS-MNAZ"
+    },
+    {
+      "name": "Baysan",
+      "point": [
+        35.5,
+        32.5
+      ],
+      "expect": "PS-MBEI"
+    },
+    {
+      "name": "Jenin",
+      "point": [
+        35.3,
+        32.46
+      ],
+      "expect": "PS-MJEN"
+    },
+    {
+      "name": "Nablus",
+      "point": [
+        35.26,
+        32.22
+      ],
+      "expect": "PS-MNAB"
+    },
+    {
+      "name": "Tulkarm",
+      "point": [
+        35.03,
+        32.31
+      ],
+      "expect": "PS-MTUL"
+    },
+    {
+      "name": "Yafa",
+      "point": [
+        34.755,
+        32.05
+      ],
+      "expect": "PS-MJAF"
+    },
+    {
+      "name": "Al-Ramla",
+      "point": [
+        34.87,
+        31.93
+      ],
+      "expect": "PS-MRAM"
+    },
+    {
+      "name": "Ramallah",
+      "point": [
+        35.2,
+        31.9
+      ],
+      "expect": "PS-MRAL"
+    },
+    {
+      "name": "Al-Khalil",
+      "point": [
+        35.1,
+        31.53
+      ],
+      "expect": "PS-MKHL"
+    },
+    {
+      "name": "Gaza",
+      "point": [
+        34.45,
+        31.5
+      ],
+      "expect": "PS-MGAZ"
+    },
+    {
+      "name": "Rafah",
+      "point": [
+        34.25,
+        31.29
+      ],
+      "expect": "PS-MGAZ"
+    },
+    {
+      "name": "Bir al-Sabi'",
+      "point": [
+        34.79,
+        31.25
+      ],
+      "expect": "PS-MBSB"
+    },
+    {
+      "name": "Umm al-Rashrash",
+      "point": [
+        34.95,
+        29.56
+      ],
+      "expect": "PS-MBSB"
+    }
+  ]
+}

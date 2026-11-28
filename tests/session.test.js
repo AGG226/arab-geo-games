@@ -1,0 +1,88 @@
+// Tests for the game session (accepting answers, give up) and population formatting.
+
+import { describe, it, expect } from 'vitest';
+import { GameSession } from '../src/game/session.js';
+import { formatPopulation, roundedPopulation } from '../src/ui/format.js';
+
+const darfurN = { id: 'dn', names: ['شمال دارفور', 'North Darfur'], population: 2 };
+const kordofanN = { id: 'kn', names: ['شمال كردفان', 'North Kordofan'], population: 1 };
+const khartoum = { id: 'kh', names: ['الخرطوم', 'Khartoum'], population: 9 };
+
+describe('GameSession: finite game (countries, capitals, subdivisions)', () => {
+  it('accepts a complete, unambiguous answer while typing (no Enter needed)', () => {
+    const s = new GameSession({ entries: [darfurN, kordofanN, khartoum] });
+    expect(s.submit('الخرطو').status).toBe('wait');
+    expect(s.submit('الخرطوم').status).toBe('correct');
+    expect(s.count).toBe(1);
+  });
+  it('waits while the text could still become another answer, Enter accepts', () => {
+    const s = new GameSession({ entries: [darfurN, kordofanN, khartoum] });
+    expect(s.submit('شمال').status).toBe('wait');
+    expect(s.submit('شمال', { final: true }).status).toBe('wrong'); // "شمال" alone is not a name
+    expect(s.submit('شمال دارفور').status).toBe('correct');
+  });
+  it('reports "already" on Enter, never counts twice', () => {
+    const s = new GameSession({ entries: [khartoum, darfurN] });
+    s.submit('Khartoum', { final: true });
+    expect(s.submit('الخرطوم', { final: true }).status).toBe('already');
+    expect(s.count).toBe(1);
+  });
+  it('emits found / complete events', () => {
+    const s = new GameSession({ entries: [khartoum] });
+    const events = [];
+    s.on('found', ({ entry }) => events.push(['found', entry.id])).on('complete', () => events.push(['complete']));
+    s.submit('khartoum');
+    expect(events).toEqual([['found', 'kh'], ['complete']]);
+    expect(s.complete).toBe(true);
+  });
+  it('give up reveals exactly the missing answers', () => {
+    const s = new GameSession({ entries: [darfurN, kordofanN, khartoum] });
+    s.submit('Khartoum', { final: true });
+    let revealed = [];
+    s.on('reveal', ({ entries }) => { revealed = entries.map((e) => e.id); });
+    s.giveUp();
+    expect(revealed.sort()).toEqual(['dn', 'kn']);
+    expect(s.count).toBe(1); // revealed answers do not count as found
+    expect(s.submit('شمال دارفور', { final: true }).status).toBe('wait'); // game is over
+  });
+  it('reset starts again', () => {
+    const s = new GameSession({ entries: [khartoum] });
+    s.submit('Khartoum', { final: true });
+    s.reset();
+    expect(s.count).toBe(0);
+    expect(s.submit('Khartoum', { final: true }).status).toBe('correct');
+  });
+});
+
+describe('GameSession: cities game (endless)', () => {
+  it('needs Enter, has no total and no give-up', () => {
+    const s = new GameSession({ entries: [khartoum], endless: true });
+    expect(s.submit('الخرطوم').status).toBe('wait');
+    expect(s.submit('الخرطوم', { final: true }).status).toBe('correct');
+    expect(s.total).toBe(null);
+    s.giveUp();
+    expect(s.gaveUp).toBe(false);
+  });
+});
+
+describe('population formatting (Arabic, the default language)', () => {
+  it('formats millions with Arabic digits and decimal comma', () => {
+    expect(roundedPopulation(8_520_000)).toBe('٨٫٥ مليون');
+    expect(roundedPopulation(36_800_000)).toBe('٣٧ مليون');
+    expect(roundedPopulation(5_000_000)).toBe('٥ ملايين');
+  });
+  it('formats thousands', () => {
+    expect(roundedPopulation(73_400)).toBe('٧٣ ألف');
+    expect(roundedPopulation(5_000)).toBe('٥ آلاف');
+    expect(roundedPopulation(430_000)).toBe('٤٣٠ ألف');
+  });
+  it('builds the full line with the year', () => {
+    expect(formatPopulation({ population: 8_520_000, populationYear: 2023 })).toBe('السكان: ٨٫٥ مليون (٢٠٢٣)');
+  });
+  it('marks approximate figures and leaves out a missing year', () => {
+    expect(formatPopulation({ population: 2_200, populationApprox: true })).toBe('السكان: حوالي ٢٫٢ ألف');
+  });
+  it('shows nothing when there is no figure', () => {
+    expect(formatPopulation({ population: null })).toBe('');
+  });
+});

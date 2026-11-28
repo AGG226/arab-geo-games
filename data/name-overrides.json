@@ -1,0 +1,184 @@
+{
+  "_comment": "Hand-set display names, keyed by place id ('c' + GeoNames id for cities). 'expect' is the GeoNames name the id must have; the pipeline stops if it differs, so a wrong id can never rename the wrong place. 'ar'/'en' replace the display name; the old names stay accepted as answers. 'addAliases' adds extra accepted answers. Answer 4: in Palestine, the historical Arabic name is shown where one exists.",
+  "c281184": {
+    "expect": "Jerusalem",
+    "ar": "القدس",
+    "en": "Al-Quds (Jerusalem)",
+    "addAliases": [
+      "Al-Quds",
+      "Al Quds",
+      "Quds",
+      "بيت المقدس",
+      "القدس الشريف"
+    ]
+  },
+  "c295620": {
+    "expect": "Ashkelon",
+    "ar": "عسقلان",
+    "en": "Asqalan (Ashkelon)"
+  },
+  "c295629": {
+    "expect": "Ashdod",
+    "ar": "أسدود",
+    "en": "Isdud (Ashdod)"
+  },
+  "c295530": {
+    "expect": "Beersheba",
+    "ar": "بئر السبع",
+    "en": "Bir al-Sabi' (Beersheba)"
+  },
+  "c295277": {
+    "expect": "Eilat",
+    "ar": "أم الرشراش",
+    "en": "Umm al-Rashrash (Eilat)"
+  },
+  "c293322": {
+    "expect": "Tiberias",
+    "ar": "طبريا",
+    "en": "Tabariya (Tiberias)"
+  },
+  "c293100": {
+    "expect": "Safed",
+    "ar": "صفد",
+    "en": "Safad"
+  },
+  "c295721": {
+    "expect": "Acre",
+    "ar": "عكا",
+    "en": "Akka (Acre)"
+  },
+  "c294098": {
+    "expect": "Nazareth",
+    "ar": "الناصرة",
+    "en": "Al-Nasira (Nazareth)"
+  },
+  "c294421": {
+    "expect": "Lod",
+    "ar": "اللد",
+    "en": "Al-Lid (Lod)"
+  },
+  "c293768": {
+    "expect": "Ramla",
+    "ar": "الرملة",
+    "en": "Al-Ramla (Ramla)"
+  },
+  "c294801": {
+    "expect": "Haifa",
+    "ar": "حيفا",
+    "en": "Haifa"
+  },
+  "c293253": {
+    "expect": "Jaffa",
+    "ar": "يافا",
+    "en": "Yafa (Jaffa)"
+  },
+  "c295435": {
+    "expect": "Bet She’an",
+    "ar": "بيسان",
+    "en": "Baysan (Beit She'an)"
+  },
+  "c295740": {
+    "expect": "Afula",
+    "ar": "العفولة",
+    "en": "Al-Afula (Afula)"
+  },
+  "c104515": {
+    "expect": "Makkah",
+    "ar": "مكة المكرمة",
+    "en": "Makkah (Mecca)",
+    "addAliases": [
+      "مكة",
+      "مكه",
+      "Makkah",
+      "Mecca",
+      "أم القرى"
+    ]
+  },
+  "c109223": {
+    "expect": "Madinah",
+    "ar": "المدينة المنورة",
+    "en": "Madinah (Medina)",
+    "addAliases": [
+      "المدينة",
+      "طيبة",
+      "Madinah",
+      "Medina",
+      "Al-Madinah"
+    ]
+  },
+  "c267008": {
+    "expect": "Tyre",
+    "ar": "صور",
+    "en": "Tyre (Sour)",
+    "addAliases": [
+      "Sour",
+      "Sur"
+    ],
+    "why": "GeoNames' Arabic name is 'الصور' ('the pictures'); the city is صور."
+  },
+  "c349076": {
+    "expect": "Shubrā al Khaymah",
+    "ar": "شبرا الخيمة",
+    "en": "Shubra El Kheima"
+  },
+  "c353229": {
+    "expect": "Al ‘Āshir min Ramaḑān",
+    "ar": "العاشر من رمضان",
+    "en": "10th of Ramadan City"
+  },
+  "c359796": {
+    "expect": "Suez",
+    "ar": "السويس",
+    "en": "Suez"
+  },
+  "c360761": {
+    "expect": "Al Mansurah",
+    "ar": "المنصورة",
+    "en": "Mansoura"
+  },
+  "c360829": {
+    "expect": "Al Maḩallah al Kubrá",
+    "ar": "المحلة الكبرى",
+    "en": "El Mahalla El Kubra"
+  },
+  "c361055": {
+    "expect": "Ismailia",
+    "ar": "الإسماعيلية",
+    "en": "Ismailia"
+  },
+  "c248370": {
+    "expect": "Mādabā",
+    "ar": "مادبا",
+    "en": "Madaba"
+  },
+  "c250090": {
+    "expect": "Zarqa",
+    "ar": "الزرقاء",
+    "en": "Zarqa"
+  },
+  "c6946409": {
+    "expect": "Karak City",
+    "ar": "الكرك",
+    "en": "Al-Karak"
+  },
+  "c285839": {
+    "expect": "Al Aḩmadī",
+    "ar": "الأحمدي",
+    "en": "Al Ahmadi"
+  },
+  "c2561668": {
+    "expect": "Agadir",
+    "ar": "أكادير",
+    "en": "Agadir"
+  },
+  "c101760": {
+    "expect": "Sulţānah",
+    "ar": "السلطانة",
+    "en": "Sultanah"
+  },
+  "c379003": {
+    "expect": "El Obeid",
+    "ar": "الأبيض",
+    "en": "El Obeid"
+  }
+}

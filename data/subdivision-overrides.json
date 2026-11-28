@@ -1,0 +1,59 @@
+{
+  "_comment": "Hand corrections for subdivisions, keyed by subdivision id (ISO 3166-2 code). Possible fields: wikidata (the item to use), ar / en (display names), capital (Wikidata item of the seat), population + populationYear. Only add entries the pipeline report asks for.",
+  "LB-KJ": {
+    "wikidata": "Q56345291"
+  },
+  "SO-WO": {
+    "en": "Woqooyi Galbeed",
+    "note": "Rule 4: use Somalia's official region name; Wikidata's English label is the Somaliland name 'Maroodi Jeeh', which stays an accepted answer."
+  },
+  "SD-AB": {
+    "wikidata": "Q336494",
+    "en": "Abyei Area",
+    "ar": "منطقة أبيي"
+  },
+  "KW-KU": {
+    "capitalCity": "c285787",
+    "note": "Seat: Kuwait City (missing in Wikidata)."
+  },
+  "LB-BH": {
+    "capitalCity": "c277130",
+    "note": "Seat: Baalbek (missing in Wikidata)."
+  },
+  "LY-BA": {
+    "capitalCity": "c88319",
+    "note": "Seat: Benghazi (missing in Wikidata)."
+  },
+  "OM-BU": {
+    "capitalCity": "c289317",
+    "note": "Seat: Al Buraimi (missing in Wikidata)."
+  },
+  "QA-DA": {
+    "capitalCity": "c290030",
+    "note": "Seat: Doha (missing in Wikidata)."
+  },
+  "QA-WA": {
+    "capitalCity": "c289915",
+    "note": "Seat: Al Wakrah (missing in Wikidata)."
+  },
+  "DJ-DJ": {
+    "capitalCity": "c223817",
+    "note": "Seat: Djibouti city (missing in Wikidata)."
+  },
+  "YE-DH": {
+    "capitalCity": "c76184",
+    "note": "Wikidata gives Sanaa as the seat; Dhamar governorate's seat is the city of Dhamar."
+  },
+  "LY-MJ": {
+    "capitalCity": "c88903",
+    "note": "Wikidata's seat is 'encampment of Al Marj'; use the town of Al Marj."
+  },
+  "LY-JI": {
+    "ar": "شعبية الجفارة",
+    "note": "Wikidata's Arabic label for Jafara is 'محافظة طرابلس'."
+  },
+  "SD-SI": {
+    "ar": "ولاية سنار",
+    "note": "Wikidata's Arabic label adds 'اقليم النيل الازرق'."
+  }
+}

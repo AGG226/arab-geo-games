@@ -1,0 +1,263 @@
+// Starting a game: connects the data, the game session, the globe and the UI.
+//
+//   startGame(document.body, { mode: 'countries' });
+//   startGame(document.body, { mode: 'subdivisions', scope: 'SA' });
+//   startGame(document.body, { mode: 'cities', scope: 'all' });
+//
+// mode:  'countries' | 'capitals' | 'subdivisions' | 'cities'
+// scope: a country id (e.g. 'SA') or 'all' (whole Arab world); used by subdivisions and cities
+
+import { Globe } from '../globe/globe.js';
+import { THEME } from '../theme.js';
+import { loadWorld, loadCountries, loadSubdivisions, loadCities, loadBlurbs } from '../data.js';
+import { countryEntries, capitalEntries, subdivisionEntries, cityEntries, countryQualifiers } from './entries.js';
+import { GameSession } from './session.js';
+import { createAnswerInput } from '../ui/answer-input.js';
+import { createGuessList } from '../ui/guess-list.js';
+import { createHud } from '../ui/hud.js';
+import { createEndCard } from '../ui/end-card.js';
+import { createMapTooltip } from '../ui/map-tooltip.js';
+import { adSlot } from '../ads/ads.js';
+import { t, nameOf, onLangChange } from '../i18n.js';
+import { createLangToggle } from '../ui/lang-toggle.js';
+import { formatNumber } from '../ui/format.js';
+
+export async function startGame(root, { mode, scope = 'all', menuHref = './' }) {
+  const finite = mode !== 'cities';
+  // ---- globe
+  const canvas = document.createElement('canvas');
+  canvas.id = 'globe';
+  canvas.setAttribute('aria-label', t(`games.${mode}`));
+  root.append(canvas);
+  const globe = new Globe(canvas);
+  // A "loading" note while the data downloads (the whole-Arab-world games load 22 files)
+  const loading = document.createElement('div');
+  loading.className = 'loading';
+  loading.textContent = t('loading');
+  root.append(loading);
+  const [world, countries] = await Promise.all([loadWorld(), loadCountries()]);
+  globe.setWorld(world);
+  const countryById = new Map(countries.map((c) => [c.id, c]));
+  const featureById = new Map(world.features.map((f) => [f.properties.id, f]));
+  const scopeIds = scope === 'all' ? countries.map((c) => c.id) : [scope];
+
+  // ---- the answers for this game
+  const endless = mode === 'cities';
+  let entries;
+  if (mode === 'countries') entries = countryEntries(countries, world.features);
+  else if (mode === 'capitals') entries = capitalEntries(countries);
+  else if (mode === 'subdivisions') {
+    const lists = await Promise.all(scopeIds.map((id) => loadSubdivisions(id)));
+    entries = lists.flatMap((subs, i) => {
+      globe.addSubdivisions(scopeIds[i], subs);
+      return subdivisionEntries(scopeIds[i], subs.features);
+    });
+  } else if (mode === 'cities') {
+    const lists = await Promise.all(scopeIds.map((id) => loadCities(id)));
+    entries = lists.flatMap((cities, i) => cityEntries(scopeIds[i], cities));
+    // National capitals get a star next to their name in the cities game
+    const capitalIds = new Set(countries.map((c) => c.capital.id));
+    for (const e of entries) e.isCapital = capitalIds.has(e.id);
+  } else throw new Error(`Unknown game mode: ${mode}`);
+
+  // Info-box texts for the answer list (blurbs), joined to the entries by place id
+  const blurbFiles = mode === 'countries' || mode === 'capitals' ? ['countries'] : scopeIds;
+  const blurbs = Object.assign({}, ...(await Promise.all(blurbFiles.map((f) => loadBlurbs(f).catch(() => ({}))))));
+  for (const entry of entries) entry.blurb = blurbs[entry.id] || null;
+
+  loading.remove();
+  const session = new GameSession({ entries, qualifiers: countryQualifiers(countries), endless });
+
+  // ---- the page around the globe (list first: the phone layout relies on this order)
+  const list = createGuessList();
+  const hud = createHud({
+    endless,
+    menuHref,
+    onGiveUp: () => session.giveUp(),
+    onRestart: () => {
+      // The cities game can hold hundreds of saved answers: ask before deleting them
+      if (!finite && session.count > 0 && !window.confirm(t('confirmRestart', { n: formatNumber(session.count) }))) return;
+      restart();
+    },
+  });
+  // The hint line: cities game (spec), and the whole-Arab-world subdivisions game,
+  // where names like "العاصمة" repeat across countries (agreed rule 13).
+  const hint = mode === 'cities'
+    ? () => `${t('citiesHint')} · ${t('progressSaved')}`
+    : mode === 'subdivisions' && scope === 'all' ? () => t('namesHint') : '';
+  const input = createAnswerInput({
+    hint,
+    onType: (text) => handle(session.submit(text)),
+    onEnter: (text) => handle(session.submit(text, { final: true })),
+  });
+  input.row.append(hud.counter);
+  input.element.append(hud.buttons);
+  hud.addButton(createLangToggle());
+  const endCard = createEndCard({ onPlayAgain: () => restart(), otherGameHref: menuHref });
+  root.append(list.element, input.element, endCard.element);
+
+  // Ad during play: only on large screens, at the bottom of the answer column, so it
+  // never covers the globe or the input box (spec section 8).
+  if (window.matchMedia('(min-width: 1100px) and (min-height: 760px)').matches) {
+    const ad = adSlot('game-corner');
+    if (ad) {
+      ad.classList.add('game-corner');
+      root.append(ad);
+      document.body.classList.add('has-game-ad');
+    }
+  }
+  hud.setCount(0, session.total);
+  if (finite) hud.startTimer();
+  input.focus();
+
+  // Tell the globe which parts of the screen the page covers, so places are framed in
+  // the free area (and kept up to date when the window or the list changes size).
+  const updateInsets = () => {
+    const phone = window.matchMedia('(max-width: 700px)').matches;
+    const top = input.element.getBoundingClientRect().bottom + 8;
+    const left = phone ? 0 : list.element.getBoundingClientRect().right + 8;
+    globe.setInsets({ top, left, bottom: phone ? 64 : 0 });
+  };
+  new ResizeObserver(updateInsets).observe(document.body);
+  updateInsets();
+
+  // ---- where the game starts: the chosen country, or the Arab world
+  const arabWorld = {
+    type: 'FeatureCollection',
+    // The Comoros are far south: leaving them out of the framing keeps the view centred.
+    features: world.features.filter((f) => f.properties.arab && (scope !== 'all' || f.properties.id !== 'KM')),
+  };
+  const home = scope === 'all' || mode === 'countries' || mode === 'capitals'
+    ? arabWorld
+    : featureById.get(scope);
+  globe.flyTo(home, { duration: 900 });
+
+  // ---- what the globe shows for each answer
+  const points = new Map(); // entry id -> point (capitals and cities)
+  function showOnGlobe(entry, color) {
+    if (entry.kind === 'country' || entry.kind === 'subdivision') {
+      globe.setHighlight(entry.id, color);
+    } else {
+      points.set(entry.id, {
+        lon: entry.lon,
+        lat: entry.lat,
+        color,
+        radius: entry.kind === 'capital' ? 4.5 : 3,
+        label: entry.kind === 'capital' ? nameOf(entry) : '',
+        entry,
+      });
+      globe.setPoints([...points.values()]);
+    }
+  }
+  const targetOf = (entry) => entry.feature || [entry.lon, entry.lat];
+  const contextOf = (entry) => {
+    const country = countryById.get(entry.country);
+    if (entry.kind === 'capital') return t('capitalOf', { country: nameOf(country) });
+    if (entry.kind === 'city' || (entry.kind === 'subdivision' && scope === 'all')) return nameOf(country);
+    return '';
+  };
+
+  // ---- reacting to the player
+  function handle(result) {
+    if (result.status === 'correct') {
+      input.clear();
+      input.flash('ok');
+    } else if (result.status === 'already') {
+      input.flash('already', t('already', { name: nameOf(result.entry) }));
+    } else if (result.status === 'wrong') {
+      input.flash('bad', t('notFound'));
+    }
+  }
+
+  session.on('found', ({ entry, restored }) => {
+    showOnGlobe(entry, THEME.found);
+    list.add(entry, { context: () => contextOf(entry), showFlag: mode === 'countries' });
+    hud.setCount(session.count, session.total);
+    if (!restored) {
+      globe.showBriefly(targetOf(entry));
+      saveProgress();
+    }
+  });
+
+  session.on('reveal', ({ entries: missing }) => {
+    for (const entry of missing) {
+      showOnGlobe(entry, THEME.revealed);
+      list.add(entry, { revealed: true, context: () => contextOf(entry), showFlag: mode === 'countries' });
+    }
+    hud.setGameOver(true);
+    input.disable();
+    globe.flyTo(home);
+    endCard.show({ found: session.count, total: session.total, ms: hud.stopTimer() });
+  });
+
+  session.on('complete', () => {
+    hud.setGameOver(true);
+    input.say(t('complete'));
+    endCard.show({ found: session.count, total: session.total, ms: hud.stopTimer() });
+  });
+
+  // ---- cities game: progress is kept on this device (agreed rule 16)
+  const storageKey = `progress:${mode}:${scope}`;
+  function saveProgress() {
+    if (finite) return;
+    try { localStorage.setItem(storageKey, JSON.stringify(session.foundIds())); } catch { /* storage full or blocked */ }
+  }
+  if (!finite) {
+    try { session.restore(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch { /* nothing saved */ }
+  }
+
+  // ---- hover card: pointing at (or tapping) a place already guessed shows its card,
+  // in the same format as the answer list (with the flag in the countries game)
+  const tooltip = createMapTooltip();
+  root.append(tooltip.element);
+  const entryById = new Map(entries.map((e) => [e.id, e]));
+  globe.onHover = (pick, pos) => {
+    let entry = null;
+    if (pick?.type === 'point') entry = pick.point.entry;
+    else if (pick?.type === 'country' && mode === 'countries') entry = entryById.get(pick.id);
+    else if (pick?.type === 'subdivision' && mode === 'subdivisions') entry = entryById.get(pick.id);
+    const found = entry && session.found.get(entry.id);
+    if (!found || !pos) { tooltip.hide(); canvas.style.cursor = ''; return; }
+    const r = canvas.getBoundingClientRect();
+    tooltip.show(entry, { x: pos.x + r.left, y: pos.y + r.top }, {
+      revealed: found.revealed,
+      context: () => contextOf(entry),
+      showFlag: mode === 'countries',
+    });
+    canvas.style.cursor = 'pointer';
+  };
+
+  // ---- language switched during the game: redraw every text, keep the game as it is
+  onLangChange(() => {
+    canvas.setAttribute('aria-label', t(`games.${mode}`));
+    input.relabel();
+    hud.relabel();
+    list.relabel();
+    endCard.relabel();
+    for (const p of points.values()) if (p.label) p.label = nameOf(p.entry);
+    globe.setPoints([...points.values()]);
+    tooltip.hide();
+    input.focus(); // the player can keep typing straight away
+  });
+
+  function restart() {
+    tooltip.hide();
+    session.reset();
+    if (!finite) { try { localStorage.removeItem(storageKey); } catch { /* ignore */ } }
+    endCard.hide();
+    if (finite) hud.startTimer();
+    globe.clearHighlights();
+    points.clear();
+    globe.setPoints([]);
+    list.clear();
+    hud.setCount(0, session.total);
+    hud.setGameOver(false);
+    input.disable(false);
+    input.clear();
+    input.say('');
+    input.focus();
+    globe.flyTo(home);
+  }
+
+  return { globe, session };
+}

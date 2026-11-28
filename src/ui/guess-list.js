@@ -1,0 +1,155 @@
+// The list of correct answers on the left of the screen (newest at the top).
+// On phones it becomes a panel that opens and closes.
+//
+//   const list = createGuessList();
+//   list.add(entry, { revealed: false, context: () => 'السعودية', showFlag: true })
+//   list.relabel()   // after a language change: redraw every answer in the new language
+//   list.clear()
+
+import { t, nameOf, getLang } from '../i18n.js';
+import { formatPopulation, formatNumber } from './format.js';
+
+export function createGuessList() {
+  const aside = document.createElement('aside');
+  aside.className = 'guess-list collapsed';
+  aside.innerHTML = `
+    <header>
+      <span class="title"></span>
+      <button class="btn toggle" type="button" aria-expanded="false"></button>
+    </header>
+    <ol class="guess-items" aria-live="polite"></ol>`;
+  const title = aside.querySelector('.title');
+  const toggle = aside.querySelector('.toggle');
+  const items = aside.querySelector('.guess-items');
+  const added = []; // every answer shown, oldest first: [{ entry, options }]
+
+  const updateHeader = () => {
+    title.textContent = `${t('answers')} (${formatNumber(added.length)})`;
+    const open = !aside.classList.contains('collapsed');
+    toggle.textContent = open ? '▾' : '▴';
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => {
+    aside.classList.toggle('collapsed');
+    updateHeader();
+  });
+  updateHeader();
+
+  return {
+    element: aside,
+
+    /**
+     * Add one answer to the top of the list.
+     * @param {object} entry   see game/entries.js
+     * @param {object} [options]
+     * @param {boolean} [options.revealed]   shown after "give up" (different colour)
+     * @param {() => string} [options.context]  extra line, e.g. the country name (a function,
+     *                                          so it can be redrawn in another language)
+     * @param {boolean} [options.showFlag]   countries game: flag above the name
+     */
+    add(entry, options = {}) {
+      added.push({ entry, options });
+      items.prepend(renderItem(entry, options, true));
+      updateHeader();
+      items.scrollTop = 0;
+    },
+
+    /** Redraw every answer in the current language (keeps the order and scroll position). */
+    relabel() {
+      const scroll = items.scrollTop;
+      items.replaceChildren(...added.map(({ entry, options }) => renderItem(entry, options, false)).reverse());
+      items.scrollTop = scroll;
+      updateHeader();
+    },
+
+    clear() {
+      added.length = 0;
+      items.innerHTML = '';
+      updateHeader();
+    },
+  };
+}
+
+/** One answer card in the list. `fresh` = just added, so it flashes once. */
+function renderItem(entry, options, fresh) {
+  return renderPlaceCard(entry, options, { fresh, tag: 'li', withBlurb: true });
+}
+
+/**
+ * The card for one place: flag (countries game), name, the name in the other language,
+ * context line, population, capital/seat and (optionally) the info box. Used by the
+ * answer list and by the hover card on the globe, so both look the same.
+ */
+export function renderPlaceCard(entry, { revealed = false, context, showFlag = false } = {},
+  { fresh = false, tag = 'div', withBlurb = true } = {}) {
+  const li = document.createElement(tag);
+  li.className = 'guess-item' + (revealed ? ' revealed' : fresh ? ' fresh' : '');
+  li.addEventListener('animationend', () => li.classList.remove('fresh'), { once: true });
+  li.dataset.id = entry.id;
+
+  if (showFlag) {
+    const img = document.createElement('img');
+    img.className = 'flag';
+    img.src = `${import.meta.env.BASE_URL}flags/${entry.country.toLowerCase()}.svg`;
+    img.alt = '';
+    li.append(img);
+  }
+
+  const name = document.createElement('div');
+  name.className = 'name';
+  name.textContent = nameOf(entry);
+  // Cities game: a star marks a national capital
+  if (entry.isCapital) {
+    const star = document.createElement('span');
+    star.className = 'capital-star';
+    star.textContent = '★';
+    star.title = t('capitalStar');
+    star.setAttribute('aria-label', t('capitalStar'));
+    name.append(star);
+  }
+  if (revealed) {
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = t('revealed');
+    name.append(tag);
+  }
+  li.append(name);
+
+  // The name in the other language, small (helps learners of either language)
+  const otherLang = getLang() === 'ar' ? 'en' : 'ar';
+  const other = entry[otherLang];
+  if (other && other !== nameOf(entry)) {
+    const alt = document.createElement('div');
+    alt.className = 'alt';
+    alt.lang = otherLang; // aligned with the name above it; the browser still writes it in the right direction
+    alt.textContent = other;
+    li.append(alt);
+  }
+
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  const line = (text) => {
+    if (!text) return;
+    const d = document.createElement('div');
+    d.textContent = text;
+    meta.append(d);
+  };
+  line(typeof context === 'function' ? context() : context);
+  line(formatPopulation(entry));
+  if (entry.capital) {
+    const label = entry.kind === 'subdivision' ? t('seat') : t('capital');
+    line(`${label}: ${nameOf(entry.capital)}`);
+  }
+  if (meta.childElementCount) li.append(meta);
+
+  // Info box: a short description for significant places (spec section 6).
+  // Places without one (most small cities) show just their name and figures.
+  const blurb = withBlurb && entry.blurb?.[getLang()];
+  if (blurb) {
+    const box = document.createElement('p');
+    box.className = 'info-box';
+    box.textContent = blurb;
+    li.append(box);
+  }
+  return li;
+}

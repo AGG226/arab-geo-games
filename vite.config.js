@@ -1,0 +1,26 @@
+// Vite settings. https://vite.dev/config/
+//
+// The site has several HTML pages. Only the ones listed under "input" are part of the
+// production build (`npm run build`); the developer pages (preview.html, globe-demo.html,
+// engine-demo.html) still work with `npm run dev` but are not published.
+
+import { defineConfig } from 'vite';
+import { resolve } from 'node:path';
+
+export default defineConfig({
+  // Relative paths, so the built site works from any folder or domain
+  base: './',
+  build: {
+    rollupOptions: {
+      input: {
+        home: resolve(import.meta.dirname, 'index.html'),
+        choose: resolve(import.meta.dirname, 'choose.html'),
+        play: resolve(import.meta.dirname, 'play.html'),
+        about: resolve(import.meta.dirname, 'about.html'),
+        howToPlay: resolve(import.meta.dirname, 'how-to-play.html'),
+        privacy: resolve(import.meta.dirname, 'privacy.html'),
+        credits: resolve(import.meta.dirname, 'credits.html'),
+      },
+    },
+  },
+});

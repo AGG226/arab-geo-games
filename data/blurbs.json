@@ -1,0 +1,2453 @@
+{
+  "_comment": "Info-box blurbs, keyed by place id: a country id (\"SA\"), a subdivision id (\"SA-01\"), or \"c\" + GeoNames id for cities and capitals (\"c108410\" = Riyadh; one blurb serves both the capitals and the cities game). Each has Arabic (ar) and English (en) text, 1-2 sentences, and \"reviewed\": false until it has been fact-checked; set it to true once checked. reports/blurbs-review.md lists them all. New blurbs can be added with scripts/tools/merge-blurbs.py.",
+  "DZ": {
+    "ar": "الجزائر أكبر دولة في أفريقيا مساحةً، وتغطي الصحراء الكبرى معظم أراضيها جنوب سلسلة جبال الأطلس.",
+    "en": "Algeria is Africa's largest country by area; most of it lies in the Sahara, south of the Atlas Mountains.",
+    "reviewed": false
+  },
+  "BH": {
+    "ar": "مملكة جزرية في الخليج العربي، يربطها جسر الملك فهد بالمملكة العربية السعودية.",
+    "en": "An island kingdom in the Arabian Gulf, linked to Saudi Arabia by the King Fahd Causeway.",
+    "reviewed": false
+  },
+  "KM": {
+    "ar": "دولة جزرية في المحيط الهندي بين موزمبيق ومدغشقر، تتكون من ثلاث جزر رئيسية: القمر الكبرى وموهيلي وأنجوان.",
+    "en": "An island nation in the Indian Ocean between Mozambique and Madagascar, made up of three main islands: Grande Comore, Mohéli and Anjouan.",
+    "reviewed": false
+  },
+  "DJ": {
+    "ar": "تقع على مضيق باب المندب الذي يصل البحر الأحمر بخليج عدن، ويعد ميناؤها بوابة تجارية مهمة للقرن الأفريقي.",
+    "en": "It sits on the Bab el-Mandeb strait between the Red Sea and the Gulf of Aden, and its port is a key trade gateway for the Horn of Africa.",
+    "reviewed": false
+  },
+  "EG": {
+    "ar": "أكبر الدول العربية سكاناً، وقامت على ضفاف نيلها الحضارة المصرية القديمة التي تركت أهرامات الجيزة.",
+    "en": "The most populous Arab country; the ancient Egyptian civilisation that built the pyramids of Giza grew up along its Nile.",
+    "reviewed": false
+  },
+  "IQ": {
+    "ar": "بلاد ما بين النهرين، دجلة والفرات، وفيها قامت حضارات سومر وأكد وبابل وآشور.",
+    "en": "The land between the Tigris and Euphrates rivers, where the civilisations of Sumer, Akkad, Babylon and Assyria arose.",
+    "reviewed": false
+  },
+  "JO": {
+    "ar": "تضم مدينة البتراء النبطية المنحوتة في الصخر، ويطل غربها على البحر الميت، أخفض نقطة على اليابسة.",
+    "en": "Home to Petra, the rock-cut city of the Nabataeans; its western edge reaches the Dead Sea, the lowest point on land.",
+    "reviewed": false
+  },
+  "KW": {
+    "ar": "دولة صغيرة في شمال الخليج العربي، وتملك من أكبر احتياطيات النفط في العالم.",
+    "en": "A small state at the northern end of the Arabian Gulf with some of the world's largest oil reserves.",
+    "reviewed": false
+  },
+  "LB": {
+    "ar": "يطل على شرق البحر المتوسط، وتتوسط شجرة الأرز علمه، وكانت مدنه الساحلية مراكز للفينيقيين.",
+    "en": "On the eastern Mediterranean, with a cedar tree on its flag; its coastal cities were centres of the Phoenicians.",
+    "reviewed": false
+  },
+  "LY": {
+    "ar": "دولة واسعة في شمال أفريقيا يغلب عليها الطابع الصحراوي، ولها ساحل طويل على البحر المتوسط.",
+    "en": "A large North African country, mostly desert, with a long Mediterranean coastline.",
+    "reviewed": false
+  },
+  "MR": {
+    "ar": "تطل على المحيط الأطلسي ويغلب عليها الطابع الصحراوي، ومدنها التاريخية مثل شنقيط ووادان مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "On the Atlantic coast and largely Saharan; historic trading towns such as Chinguetti and Ouadane are World Heritage sites.",
+    "reviewed": false
+  },
+  "MA": {
+    "ar": "تقع في أقصى شمال غرب أفريقيا وتطل على البحر المتوسط والمحيط الأطلسي، وتمتد جبال الأطلس عبر أراضيها.",
+    "en": "In the far northwest of Africa, with coasts on the Mediterranean and the Atlantic and the Atlas Mountains running through it.",
+    "reviewed": false
+  },
+  "OM": {
+    "ar": "تقع في جنوب شرق شبه الجزيرة العربية، وتشرف محافظة مسندم التابعة لها على مضيق هرمز، ولأهلها تاريخ بحري عريق.",
+    "en": "In the southeast of the Arabian Peninsula; its Musandam exclave overlooks the Strait of Hormuz, and its people have a long seafaring history.",
+    "reviewed": false
+  },
+  "PS": {
+    "ar": "تقع بين البحر المتوسط ونهر الأردن، وفي القدس المسجد الأقصى، أولى القبلتين وثالث الحرمين الشريفين.",
+    "en": "Between the Mediterranean Sea and the Jordan River; Al-Quds is home to Al-Aqsa Mosque, the third holiest site in Islam.",
+    "reviewed": false
+  },
+  "QA": {
+    "ar": "شبه جزيرة على الساحل الغربي للخليج العربي، وتملك من أكبر احتياطيات الغاز الطبيعي في العالم.",
+    "en": "A peninsula on the western shore of the Arabian Gulf with some of the world's largest natural gas reserves.",
+    "reviewed": false
+  },
+  "SA": {
+    "ar": "أكبر دول شبه الجزيرة العربية، وفيها مكة المكرمة والمدينة المنورة، أقدس مدينتين في الإسلام.",
+    "en": "The largest country on the Arabian Peninsula and home to Makkah and Madinah, the two holiest cities in Islam.",
+    "reviewed": false
+  },
+  "SO": {
+    "ar": "تقع في القرن الأفريقي، ولها أطول ساحل في البر الأفريقي على خليج عدن والمحيط الهندي.",
+    "en": "In the Horn of Africa, with the longest coastline on the African mainland, along the Gulf of Aden and the Indian Ocean.",
+    "reviewed": false
+  },
+  "SD": {
+    "ar": "يلتقي فيه النيل الأزرق بالنيل الأبيض عند الخرطوم، وفيه أهرامات مروي التي بنتها ممالك النوبة القديمة.",
+    "en": "The Blue and White Niles meet at Khartoum; the pyramids of Meroë were built by its ancient Nubian kingdoms.",
+    "reviewed": false
+  },
+  "SY": {
+    "ar": "تطل على شرق البحر المتوسط، ودمشق وحلب من أقدم المدن المأهولة باستمرار في العالم.",
+    "en": "On the eastern Mediterranean; Damascus and Aleppo are among the oldest continuously inhabited cities in the world.",
+    "reviewed": false
+  },
+  "TN": {
+    "ar": "أقصى دول أفريقيا شمالاً، وقرب عاصمتها تقع آثار قرطاج القديمة.",
+    "en": "The northernmost country in Africa; the ruins of ancient Carthage lie near its capital.",
+    "reviewed": false
+  },
+  "AE": {
+    "ar": "اتحاد من سبع إمارات تأسس عام ١٩٧١، ويطل على الخليج العربي وخليج عمان.",
+    "en": "A federation of seven emirates founded in 1971, on the Arabian Gulf and the Gulf of Oman.",
+    "reviewed": false
+  },
+  "YE": {
+    "ar": "يقع في جنوب غرب شبه الجزيرة العربية، وكان موطن مملكة سبأ، ومدينتا صنعاء القديمة وشبام مسجّلتان في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "In the southwest of the Arabian Peninsula and once home to the kingdom of Saba; Old Sanaa and Shibam are World Heritage sites.",
+    "reviewed": false
+  },
+  "c108410": {
+    "ar": "عاصمة المملكة العربية السعودية وأكبر مدنها، تقع في قلب نجد، وعلى أطرافها الدرعية عاصمة الدولة السعودية الأولى.",
+    "en": "Saudi Arabia's capital and largest city, in the heart of Najd; on its edge lies Diriyah, capital of the first Saudi state.",
+    "reviewed": false
+  },
+  "c170654": {
+    "ar": "عاصمة سوريا ومن أقدم المدن المأهولة باستمرار في العالم، ويقع فيها الجامع الأموي.",
+    "en": "Syria's capital and one of the oldest continuously inhabited cities in the world, home to the Umayyad Mosque.",
+    "reviewed": false
+  },
+  "c2210247": {
+    "ar": "عاصمة ليبيا وأكبر مدنها على ساحل البحر المتوسط، وتضم المدينة القديمة وقلعة السرايا الحمراء.",
+    "en": "Libya's capital and largest city, on the Mediterranean, with its old city and the Red Castle (Assaraya al-Hamra).",
+    "reviewed": false
+  },
+  "c223817": {
+    "ar": "عاصمة جيبوتي وميناؤها الرئيسي على خليج تاجورة.",
+    "en": "Djibouti's capital and main port, on the Gulf of Tadjoura.",
+    "reviewed": false
+  },
+  "c2377450": {
+    "ar": "عاصمة موريتانيا على ساحل المحيط الأطلسي، نشأت من قرية صغيرة لتصبح عاصمة الدولة عند استقلالها.",
+    "en": "Mauritania's capital on the Atlantic coast, which grew from a small village into the capital at independence.",
+    "reviewed": false
+  },
+  "c2464470": {
+    "ar": "عاصمة تونس، ومدينتها العتيقة مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو، وتقع آثار قرطاج على مقربة منها.",
+    "en": "Tunisia's capital; its medina is a World Heritage site and the ruins of Carthage lie nearby.",
+    "reviewed": false
+  },
+  "c250441": {
+    "ar": "عاصمة الأردن وأكبر مدنه، بنيت على عدة جبال، وتضم المدرج الروماني من عهد فيلادلفيا القديمة.",
+    "en": "Jordan's capital and largest city, built across several hills, with a Roman theatre from ancient Philadelphia.",
+    "reviewed": false
+  },
+  "c2507480": {
+    "ar": "عاصمة الجزائر على ساحل البحر المتوسط، وحي القصبة فيها مسجّل في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "Algeria's capital on the Mediterranean; its Casbah is a World Heritage site.",
+    "reviewed": false
+  },
+  "c2538475": {
+    "ar": "عاصمة المغرب على ساحل المحيط الأطلسي عند مصب نهر أبي رقراق، ومن معالمها صومعة حسان.",
+    "en": "Morocco's capital on the Atlantic at the mouth of the Bou Regreg river; the Hassan Tower is one of its landmarks.",
+    "reviewed": false
+  },
+  "c276781": {
+    "ar": "عاصمة لبنان وميناؤه الرئيسي على البحر المتوسط، ومركز ثقافي وطباعي بارز في العالم العربي.",
+    "en": "Lebanon's capital and main Mediterranean port, long a cultural and publishing centre of the Arab world.",
+    "reviewed": false
+  },
+  "c281184": {
+    "ar": "عاصمة فلسطين، وفيها المسجد الأقصى وقبة الصخرة، وهي مدينة مقدسة لدى أتباع الديانات السماوية الثلاث.",
+    "en": "The capital of Palestine, home to Al-Aqsa Mosque and the Dome of the Rock, and a holy city for the three Abrahamic faiths.",
+    "reviewed": false
+  },
+  "c285787": {
+    "ar": "عاصمة الكويت ومركزها التجاري على جون الكويت، ومن معالمها أبراج الكويت.",
+    "en": "Kuwait's capital and business centre on Kuwait Bay; the Kuwait Towers are its best-known landmark.",
+    "reviewed": false
+  },
+  "c287286": {
+    "ar": "عاصمة سلطنة عمان بين الجبال وبحر عمان، ومن معالمها جامع السلطان قابوس الأكبر.",
+    "en": "Oman's capital, set between mountains and the Gulf of Oman; the Sultan Qaboos Grand Mosque is a landmark.",
+    "reviewed": false
+  },
+  "c290030": {
+    "ar": "عاصمة قطر على الساحل الشرقي لشبه الجزيرة القطرية، ومن معالمها متحف الفن الإسلامي.",
+    "en": "Qatar's capital on the east coast of the peninsula, home to the Museum of Islamic Art.",
+    "reviewed": false
+  },
+  "c290340": {
+    "ar": "عاصمة البحرين في شمال شرق جزيرة البحرين، ومن معالمها باب البحرين.",
+    "en": "Bahrain's capital, in the northeast of Bahrain Island; Bab al-Bahrain is one of its landmarks.",
+    "reviewed": false
+  },
+  "c292968": {
+    "ar": "عاصمة الإمارات العربية المتحدة، تقع على جزيرة في الخليج العربي، ومن معالمها جامع الشيخ زايد الكبير.",
+    "en": "The capital of the United Arab Emirates, on an island in the Arabian Gulf, home to the Sheikh Zayed Grand Mosque.",
+    "reviewed": false
+  },
+  "c360630": {
+    "ar": "عاصمة مصر وأكبر مدن العالم العربي، وفيها الجامع الأزهر الذي تأسس في القرن العاشر الميلادي.",
+    "en": "Egypt's capital and the largest city in the Arab world, home to Al-Azhar Mosque, founded in the 10th century.",
+    "reviewed": false
+  },
+  "c379252": {
+    "ar": "عاصمة السودان عند ملتقى النيل الأزرق والنيل الأبيض.",
+    "en": "Sudan's capital, where the Blue Nile and the White Nile meet.",
+    "reviewed": false
+  },
+  "c53654": {
+    "ar": "عاصمة الصومال على ساحل المحيط الهندي، وكانت ميناءً تجارياً مهماً منذ قرون.",
+    "en": "Somalia's capital on the Indian Ocean coast, an important trading port for centuries.",
+    "reviewed": false
+  },
+  "c71137": {
+    "ar": "عاصمة اليمن ومن أقدم المدن المأهولة في العالم، ومدينتها القديمة ببيوتها البرجية مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "Yemen's capital and one of the oldest inhabited cities in the world; its old city of tower houses is a World Heritage site.",
+    "reviewed": false
+  },
+  "c921772": {
+    "ar": "عاصمة جزر القمر على جزيرة القمر الكبرى، قرب بركان كارتالا.",
+    "en": "The capital of the Comoros, on Grande Comore near the Karthala volcano.",
+    "reviewed": false
+  },
+  "c98182": {
+    "ar": "عاصمة العراق على نهر دجلة، أسسها الخليفة العباسي أبو جعفر المنصور عام ٧٦٢م باسم مدينة السلام.",
+    "en": "Iraq's capital on the Tigris, founded by the Abbasid caliph al-Mansur in 762 as Madinat al-Salam, the City of Peace.",
+    "reviewed": false
+  },
+  "SA-01": {
+    "ar": "منطقة في قلب نجد وسط المملكة، تضم العاصمة الرياض وهي من أكثر المناطق سكاناً.",
+    "en": "A region in the heart of Najd in central Saudi Arabia, containing the capital Riyadh and one of the most populous regions.",
+    "reviewed": false
+  },
+  "SA-02": {
+    "ar": "منطقة في غرب المملكة على البحر الأحمر، تضم مكة المكرمة وجدة والطائف.",
+    "en": "A region in western Saudi Arabia on the Red Sea, containing Makkah, Jeddah and Ta'if.",
+    "reviewed": false
+  },
+  "SA-03": {
+    "ar": "منطقة في شمال غرب المملكة، تضم المدينة المنورة والمسجد النبوي وميناء ينبع.",
+    "en": "A region in northwestern Saudi Arabia containing Madinah, the Prophet's Mosque and the port of Yanbu.",
+    "reviewed": false
+  },
+  "SA-04": {
+    "ar": "أكبر مناطق المملكة مساحةً، تطل على الخليج العربي وهي مركز صناعة النفط، وتضم واحة الأحساء.",
+    "en": "Saudi Arabia's largest region by area, on the Arabian Gulf; it is the centre of the oil industry and includes the Al-Ahsa oasis.",
+    "reviewed": false
+  },
+  "SA-05": {
+    "ar": "منطقة زراعية في نجد وسط المملكة، تشتهر بالتمور، ومقرها مدينة بريدة.",
+    "en": "An agricultural region in Najd, central Saudi Arabia, known for its dates; its seat is Buraydah.",
+    "reviewed": false
+  },
+  "SA-06": {
+    "ar": "منطقة في شمال نجد بين جبلي أجا وسلمى، وفيها نقوش جبة الصخرية المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A region in northern Najd between the Aja and Salma mountains, home to the rock art of Jubbah, a World Heritage site.",
+    "reviewed": false
+  },
+  "SA-07": {
+    "ar": "منطقة في شمال غرب المملكة تحد الأردن، ولها سواحل على البحر الأحمر وخليج العقبة، وتتبعها جزيرتا تيران وصنافير.",
+    "en": "A region in northwestern Saudi Arabia bordering Jordan, with coasts on the Red Sea and the Gulf of Aqaba; Tiran and Sanafir islands belong to it.",
+    "reviewed": false
+  },
+  "SA-08": {
+    "ar": "منطقة في أقصى شمال المملكة تحد العراق والأردن، ومقرها مدينة عرعر.",
+    "en": "A region in the far north of Saudi Arabia bordering Iraq and Jordan; its seat is Arar.",
+    "reviewed": false
+  },
+  "SA-09": {
+    "ar": "منطقة في جنوب غرب المملكة على البحر الأحمر تحد اليمن، وتتبعها جزر فرسان.",
+    "en": "A region in southwestern Saudi Arabia on the Red Sea bordering Yemen; the Farasan Islands belong to it.",
+    "reviewed": false
+  },
+  "SA-10": {
+    "ar": "منطقة في جنوب المملكة تحد اليمن، وفيها موقع الأخدود الأثري.",
+    "en": "A region in southern Saudi Arabia bordering Yemen, home to the archaeological site of Al-Ukhdud.",
+    "reviewed": false
+  },
+  "SA-11": {
+    "ar": "أصغر مناطق المملكة مساحةً، تقع في جبال السروات وتشتهر بغاباتها ومناخها المعتدل.",
+    "en": "Saudi Arabia's smallest region by area, in the Sarawat mountains, known for its forests and mild climate.",
+    "reviewed": false
+  },
+  "SA-12": {
+    "ar": "منطقة في شمال المملكة، مقرها سكاكا، وفيها دومة الجندل التاريخية.",
+    "en": "A region in northern Saudi Arabia with its seat at Sakaka; the historic town of Dumat al-Jandal lies here.",
+    "reviewed": false
+  },
+  "SA-14": {
+    "ar": "منطقة جبلية في جنوب غرب المملكة، مقرها أبها، وفيها من أعلى قمم المملكة.",
+    "en": "A mountainous region in southwestern Saudi Arabia with its seat at Abha, home to some of the Kingdom's highest peaks.",
+    "reviewed": false
+  },
+  "AE-AZ": {
+    "ar": "أكبر الإمارات السبع مساحةً، وفيها العاصمة الاتحادية أبوظبي ومدينة العين.",
+    "en": "The largest of the seven emirates by area, containing the federal capital Abu Dhabi and the city of Al Ain.",
+    "reviewed": false
+  },
+  "AE-DU": {
+    "ar": "أكثر الإمارات سكاناً ومركز تجاري وسياحي عالمي، وفيها برج خليفة أطول مبنى في العالم.",
+    "en": "The most populous emirate and a global business and tourism hub, home to the Burj Khalifa, the world's tallest building.",
+    "reviewed": false
+  },
+  "AE-SH": {
+    "ar": "الإمارة الوحيدة التي لها سواحل على الخليج العربي وخليج عمان معاً، وتتبعها جزيرة أبو موسى.",
+    "en": "The only emirate with coasts on both the Arabian Gulf and the Gulf of Oman; Abu Musa island belongs to it.",
+    "reviewed": false
+  },
+  "AE-AJ": {
+    "ar": "أصغر الإمارات السبع مساحةً، تقع على ساحل الخليج العربي بين الشارقة وأم القيوين.",
+    "en": "The smallest of the seven emirates by area, on the Arabian Gulf coast between Sharjah and Umm Al Quwain.",
+    "reviewed": false
+  },
+  "AE-UQ": {
+    "ar": "إمارة صغيرة على ساحل الخليج العربي بين عجمان ورأس الخيمة، وهي أقل الإمارات سكاناً.",
+    "en": "A small emirate on the Arabian Gulf coast between Ajman and Ras Al Khaimah, and the least populous of the seven.",
+    "reviewed": false
+  },
+  "AE-RK": {
+    "ar": "أقصى الإمارات شمالاً، وفيها جبل جيس أعلى قمة في الدولة، وتتبعها جزيرتا طنب الكبرى وطنب الصغرى.",
+    "en": "The northernmost emirate, home to Jebel Jais, the highest peak in the UAE; the Greater and Lesser Tunbs belong to it.",
+    "reviewed": false
+  },
+  "AE-FU": {
+    "ar": "الإمارة الوحيدة التي يقع ساحلها كله على خليج عمان، وفيها مسجد البدية من أقدم مساجد الدولة.",
+    "en": "The only emirate whose coast lies entirely on the Gulf of Oman; the Al Badiyah Mosque, one of the country's oldest, is here.",
+    "reviewed": false
+  },
+  "QA-DA": {
+    "ar": "بلدية العاصمة القطرية الدوحة على الساحل الشرقي لشبه الجزيرة.",
+    "en": "The municipality of Qatar's capital, Doha, on the east coast of the peninsula.",
+    "reviewed": false
+  },
+  "QA-RA": {
+    "ar": "بلدية واسعة غرب الدوحة، وفيها المدينة التعليمية.",
+    "en": "A large municipality west of Doha, home to Education City.",
+    "reviewed": false
+  },
+  "QA-WA": {
+    "ar": "بلدية جنوب الدوحة، مقرها مدينة الوكرة الساحلية بسوقها القديم.",
+    "en": "A municipality south of Doha, with its seat at the coastal town of Al Wakrah and its old souq.",
+    "reviewed": false
+  },
+  "QA-KH": {
+    "ar": "بلدية على الساحل الشمالي الشرقي لقطر، مقرها مدينة الخور.",
+    "en": "A municipality on Qatar's northeast coast, with its seat at Al Khor.",
+    "reviewed": false
+  },
+  "QA-MS": {
+    "ar": "أقصى بلديات قطر شمالاً، وفيها موقع الزبارة الأثري المسجّل في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "Qatar's northernmost municipality, home to the Al Zubarah archaeological site, a World Heritage site.",
+    "reviewed": false
+  },
+  "QA-US": {
+    "ar": "بلدية داخلية شمال الدوحة، ومن معالمها أبراج برزان التاريخية.",
+    "en": "An inland municipality north of Doha; the historic Barzan Towers stand here.",
+    "reviewed": false
+  },
+  "QA-ZA": {
+    "ar": "بلدية بين الدوحة والخور على الساحل الشرقي، وفيها مدينة لوسيل.",
+    "en": "A municipality between Doha and Al Khor on the east coast, home to the city of Lusail.",
+    "reviewed": false
+  },
+  "QA-SH": {
+    "ar": "بلدية في وسط قطر يغلب عليها الطابع الصحراوي، وتشتهر بسباقات الهجن.",
+    "en": "A mostly desert municipality in central Qatar, known for camel racing.",
+    "reviewed": false
+  },
+  "KW-KU": {
+    "ar": "محافظة تضم مدينة الكويت العاصمة وعدداً من الجزر منها جزيرة فيلكا.",
+    "en": "The governorate of Kuwait City, the capital, together with several islands including Failaka.",
+    "reviewed": false
+  },
+  "KW-HA": {
+    "ar": "محافظة ساحلية صغيرة جنوب العاصمة، من أكثف المناطق سكاناً في الكويت، وفيها منطقة السالمية.",
+    "en": "A small coastal governorate south of the capital, one of Kuwait's most densely populated areas, including Salmiya.",
+    "reviewed": false
+  },
+  "KW-FA": {
+    "ar": "أكثر محافظات الكويت سكاناً، وفيها مطار الكويت الدولي.",
+    "en": "Kuwait's most populous governorate, home to Kuwait International Airport.",
+    "reviewed": false
+  },
+  "KW-AH": {
+    "ar": "محافظة في جنوب الكويت هي مركز صناعة النفط، وفيها حقل برقان.",
+    "en": "A governorate in southern Kuwait at the centre of the oil industry, home to the Burgan field.",
+    "reviewed": false
+  },
+  "KW-JA": {
+    "ar": "أكبر محافظات الكويت مساحةً، تمتد في شمال البلاد وغربها.",
+    "en": "Kuwait's largest governorate by area, covering the north and west of the country.",
+    "reviewed": false
+  },
+  "KW-MU": {
+    "ar": "أحدث محافظات الكويت، أُنشئت عام ١٩٩٩ في جنوب شرق البلاد.",
+    "en": "Kuwait's newest governorate, created in 1999 in the southeast of the country.",
+    "reviewed": false
+  },
+  "BH-13": {
+    "ar": "محافظة العاصمة المنامة، ومن معالمها باب البحرين.",
+    "en": "The governorate of the capital, Manama; Bab al-Bahrain is one of its landmarks.",
+    "reviewed": false
+  },
+  "BH-15": {
+    "ar": "محافظة تضم جزيرة المحرق، العاصمة السابقة للبحرين، وفيها طريق اللؤلؤ المسجّل في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The governorate of Muharraq island, Bahrain's former capital, home to the Pearling Path, a World Heritage site.",
+    "reviewed": false
+  },
+  "BH-17": {
+    "ar": "محافظة في شمال البحرين وغربها، وفيها قلعة البحرين المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A governorate in northern and western Bahrain, home to Qal'at al-Bahrain, a World Heritage site.",
+    "reviewed": false
+  },
+  "BH-14": {
+    "ar": "أكبر محافظات البحرين مساحةً، تضم الرفاع والصخير وجزر حوار.",
+    "en": "Bahrain's largest governorate by area, including Riffa, Sakhir and the Hawar Islands.",
+    "reviewed": false
+  },
+  "OM-MA": {
+    "ar": "محافظة العاصمة العمانية مسقط، بين جبال الحجر وبحر عمان.",
+    "en": "The governorate of Oman's capital, Muscat, between the Hajar Mountains and the Gulf of Oman.",
+    "reviewed": false
+  },
+  "OM-ZU": {
+    "ar": "أكبر محافظات عمان في الجنوب، تشتهر باللبان وموسم الخريف الماطر، ومقرها صلالة.",
+    "en": "Oman's large southern governorate, known for frankincense and the rainy khareef season; its seat is Salalah.",
+    "reviewed": false
+  },
+  "OM-MU": {
+    "ar": "محافظة منفصلة عن بقية عمان تطل على مضيق هرمز، وتشتهر بخلجانها الجبلية.",
+    "en": "A governorate separated from the rest of Oman, overlooking the Strait of Hormuz and known for its mountain-lined inlets.",
+    "reviewed": false
+  },
+  "OM-BU": {
+    "ar": "محافظة واحات في شمال غرب عمان تجاور مدينة العين الإماراتية.",
+    "en": "An oasis governorate in northwestern Oman, next to the UAE city of Al Ain.",
+    "reviewed": false
+  },
+  "OM-DA": {
+    "ar": "محافظة في داخل عمان، فيها قلعة نزوى والجبل الأخضر.",
+    "en": "An inland governorate of Oman, home to Nizwa Fort and Jebel Akhdar.",
+    "reviewed": false
+  },
+  "OM-BS": {
+    "ar": "محافظة على سهل الباطنة الساحلي، مقرها صحار بمينائها الصناعي.",
+    "en": "A governorate on the Batinah coastal plain, with its seat at the industrial port city of Sohar.",
+    "reviewed": false
+  },
+  "OM-BJ": {
+    "ar": "محافظة على سهل الباطنة غرب مسقط، ومن معالمها قلعة الرستاق.",
+    "en": "A governorate on the Batinah plain west of Muscat; Rustaq Fort is one of its landmarks.",
+    "reviewed": false
+  },
+  "OM-SJ": {
+    "ar": "محافظة على ساحل بحر العرب، مقرها صور المشهورة بصناعة السفن الخشبية، وفيها محمية رأس الجنز للسلاحف.",
+    "en": "A governorate on the Arabian Sea coast with its seat at Sur, famous for wooden dhow building; the Ras al Jinz turtle reserve is here.",
+    "reviewed": false
+  },
+  "OM-SS": {
+    "ar": "محافظة في شرق عمان، مقرها إبراء، وفيها رمال الشرقية.",
+    "en": "A governorate in eastern Oman with its seat at Ibra, home to the Sharqiya Sands.",
+    "reviewed": false
+  },
+  "OM-ZA": {
+    "ar": "محافظة في غرب عمان، مقرها عبري، وفيها مقابر بات الأثرية المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A governorate in western Oman with its seat at Ibri, home to the ancient tombs of Bat, a World Heritage site.",
+    "reviewed": false
+  },
+  "OM-WU": {
+    "ar": "محافظة صحراوية في وسط عمان هي الأقل سكاناً، وفيها ميناء الدقم.",
+    "en": "A desert governorate in central Oman, the least populous, home to the port of Duqm.",
+    "reviewed": false
+  },
+  "YE-SA": {
+    "ar": "أمانة العاصمة صنعاء، وفيها مدينة صنعاء القديمة المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The capital municipality of Sanaa, home to the Old City of Sanaa, a World Heritage site.",
+    "reviewed": false
+  },
+  "YE-SN": {
+    "ar": "محافظة جبلية تحيط بالعاصمة صنعاء.",
+    "en": "A mountainous governorate surrounding the capital, Sanaa.",
+    "reviewed": false
+  },
+  "YE-AD": {
+    "ar": "محافظة ميناء عدن على خليج عدن، ويقع حي كريتر فيها داخل فوهة بركان خامد.",
+    "en": "The governorate of the port of Aden on the Gulf of Aden; its Crater district lies inside an extinct volcano.",
+    "reviewed": false
+  },
+  "YE-HD": {
+    "ar": "أكبر محافظات اليمن مساحةً، وفيها مدن شبام وتريم وسيئون والمكلا.",
+    "en": "Yemen's largest governorate by area, home to Shibam, Tarim, Seiyun and Mukalla.",
+    "reviewed": false
+  },
+  "YE-MR": {
+    "ar": "أقصى محافظات اليمن شرقاً، تحد سلطنة عمان، ومقرها الغيضة.",
+    "en": "Yemen's easternmost governorate, bordering Oman, with its seat at Al Ghaydah.",
+    "reviewed": false
+  },
+  "YE-SU": {
+    "ar": "أرخبيل في بحر العرب يشتهر بأشجار دم الأخوين ونباتاته الفريدة، وهو مسجّل في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "An archipelago in the Arabian Sea famous for its dragon's blood trees and unique plants, and a World Heritage site.",
+    "reviewed": false
+  },
+  "YE-TA": {
+    "ar": "محافظة جبلية في جنوب غرب اليمن، يطل على مدينة تعز جبل صبر.",
+    "en": "A mountainous governorate in southwestern Yemen; Mount Sabir rises above the city of Taiz.",
+    "reviewed": false
+  },
+  "YE-IB": {
+    "ar": "محافظة في المرتفعات الوسطى تشتهر بخضرتها وغزارة أمطارها.",
+    "en": "A governorate in the central highlands, known for its greenery and heavy rainfall.",
+    "reviewed": false
+  },
+  "YE-HU": {
+    "ar": "محافظة على ساحل تهامة المطل على البحر الأحمر، وفيها ميناء الحديدة ومدينة زبيد التاريخية.",
+    "en": "A governorate on the Tihama coast of the Red Sea, home to the port of Hodeidah and the historic town of Zabid.",
+    "reviewed": false
+  },
+  "YE-HJ": {
+    "ar": "محافظة في شمال غرب اليمن تجمع بين الجبال وسهل تهامة، وتحد السعودية.",
+    "en": "A governorate in northwestern Yemen combining mountains and the Tihama plain, bordering Saudi Arabia.",
+    "reviewed": false
+  },
+  "YE-SD": {
+    "ar": "محافظة في أقصى شمال اليمن تحد السعودية.",
+    "en": "A governorate in the far north of Yemen, bordering Saudi Arabia.",
+    "reviewed": false
+  },
+  "YE-JA": {
+    "ar": "محافظة في شمال اليمن يغلب عليها الطابع الصحراوي، وكانت موطن مملكة معين القديمة.",
+    "en": "A largely desert governorate in northern Yemen, once home to the ancient kingdom of Ma'in.",
+    "reviewed": false
+  },
+  "YE-MA": {
+    "ar": "محافظة كانت مركز مملكة سبأ، وفيها آثار سد مأرب القديم.",
+    "en": "A governorate that was the centre of the kingdom of Saba, home to the remains of the ancient Marib Dam.",
+    "reviewed": false
+  },
+  "YE-SH": {
+    "ar": "محافظة في جنوب اليمن، مقرها عتق، وفيها آثار مدينة شبوة عاصمة مملكة حضرموت القديمة.",
+    "en": "A governorate in southern Yemen with its seat at Ataq, home to the ruins of Shabwa, capital of the ancient kingdom of Hadramawt.",
+    "reviewed": false
+  },
+  "YE-AB": {
+    "ar": "محافظة على ساحل خليج عدن شرق عدن، مقرها زنجبار.",
+    "en": "A governorate on the Gulf of Aden coast east of Aden, with its seat at Zinjibar.",
+    "reviewed": false
+  },
+  "YE-LA": {
+    "ar": "محافظة في جنوب اليمن شمال عدن.",
+    "en": "A governorate in southern Yemen, north of Aden.",
+    "reviewed": false
+  },
+  "YE-DA": {
+    "ar": "محافظة جبلية في جنوب اليمن.",
+    "en": "A mountainous governorate in southern Yemen.",
+    "reviewed": false
+  },
+  "YE-BA": {
+    "ar": "محافظة في وسط اليمن، مقرها مدينة البيضاء.",
+    "en": "A governorate in central Yemen, with its seat at the city of Al Bayda.",
+    "reviewed": false
+  },
+  "YE-DH": {
+    "ar": "محافظة في المرتفعات جنوب صنعاء، مقرها مدينة ذمار.",
+    "en": "A highland governorate south of Sanaa, with its seat at the city of Dhamar.",
+    "reviewed": false
+  },
+  "YE-AM": {
+    "ar": "محافظة جبلية شمال صنعاء، وفيها مدينة ثلا التاريخية المسورة.",
+    "en": "A mountainous governorate north of Sanaa, home to the walled historic town of Thula.",
+    "reviewed": false
+  },
+  "YE-MW": {
+    "ar": "محافظة جبلية غرب صنعاء تشتهر بمدرجاتها الزراعية.",
+    "en": "A mountainous governorate west of Sanaa, known for its farming terraces.",
+    "reviewed": false
+  },
+  "YE-RA": {
+    "ar": "محافظة جبلية في غرب اليمن أُنشئت عام ٢٠٠٤.",
+    "en": "A mountainous governorate in western Yemen, created in 2004.",
+    "reviewed": false
+  },
+  "IQ-BG": {
+    "ar": "محافظة العاصمة بغداد على ضفتي نهر دجلة.",
+    "en": "The governorate of the capital, Baghdad, on both banks of the Tigris.",
+    "reviewed": false
+  },
+  "IQ-BA": {
+    "ar": "أقصى محافظات العراق جنوباً، وهي المحافظة الوحيدة المطلة على الخليج العربي، ويجري فيها شط العرب.",
+    "en": "Iraq's southernmost governorate and its only one on the Arabian Gulf; the Shatt al-Arab flows through it.",
+    "reviewed": false
+  },
+  "IQ-NI": {
+    "ar": "محافظة في شمال العراق، مقرها الموصل، وفيها آثار نينوى ونمرود الآشوريتين.",
+    "en": "A governorate in northern Iraq with its seat at Mosul, home to the ruins of the Assyrian cities of Nineveh and Nimrud.",
+    "reviewed": false
+  },
+  "IQ-AN": {
+    "ar": "أكبر محافظات العراق مساحةً، تشمل الصحراء الغربية ويخترقها نهر الفرات، وتحد سوريا والأردن والسعودية.",
+    "en": "Iraq's largest governorate by area, covering the western desert along the Euphrates and bordering Syria, Jordan and Saudi Arabia.",
+    "reviewed": false
+  },
+  "IQ-KA": {
+    "ar": "محافظة فيها مرقد الإمام الحسين بن علي، وتقصدها أعداد كبيرة من الزوار كل عام.",
+    "en": "Home to the shrine of Imam Husayn ibn Ali, visited by large numbers of pilgrims every year.",
+    "reviewed": false
+  },
+  "IQ-NA": {
+    "ar": "محافظة فيها مرقد الإمام علي بن أبي طالب ومقبرة وادي السلام، وهي مركز للعلوم الدينية.",
+    "en": "Home to the shrine of Imam Ali ibn Abi Talib and the Wadi al-Salam cemetery, and a centre of religious learning.",
+    "reviewed": false
+  },
+  "IQ-BB": {
+    "ar": "محافظة فيها آثار مدينة بابل المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو، ومقرها الحلة.",
+    "en": "Home to the ruins of Babylon, a World Heritage site; its seat is Hillah.",
+    "reviewed": false
+  },
+  "IQ-DI": {
+    "ar": "محافظة شمال شرق بغداد تحد إيران، ويجري فيها نهر ديالى وتشتهر ببساتينها.",
+    "en": "A governorate northeast of Baghdad bordering Iran, crossed by the Diyala River and known for its orchards.",
+    "reviewed": false
+  },
+  "IQ-SD": {
+    "ar": "محافظة على نهر دجلة شمال بغداد، مقرها تكريت، وفيها مدينة سامراء الأثرية المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A governorate on the Tigris north of Baghdad with its seat at Tikrit, home to the archaeological city of Samarra, a World Heritage site.",
+    "reviewed": false
+  },
+  "IQ-KI": {
+    "ar": "محافظة في شمال العراق غنية بالنفط، ومن معالمها قلعة كركوك.",
+    "en": "An oil-rich governorate in northern Iraq; the Kirkuk Citadel is one of its landmarks.",
+    "reviewed": false
+  },
+  "IQ-AR": {
+    "ar": "محافظة في إقليم كردستان العراق، وقلعة أربيل فيها مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A governorate in Iraq's Kurdistan Region; the Erbil Citadel is a World Heritage site.",
+    "reviewed": false
+  },
+  "IQ-SU": {
+    "ar": "محافظة جبلية في إقليم كردستان العراق تحد إيران.",
+    "en": "A mountainous governorate in Iraq's Kurdistan Region, bordering Iran.",
+    "reviewed": false
+  },
+  "IQ-DA": {
+    "ar": "أقصى محافظات العراق شمالاً، في إقليم كردستان، تحد تركيا وسوريا.",
+    "en": "Iraq's northernmost governorate, in the Kurdistan Region, bordering Turkey and Syria.",
+    "reviewed": false
+  },
+  "IQ-WA": {
+    "ar": "محافظة على نهر دجلة جنوب شرق بغداد، مقرها الكوت، وتحمل اسم مدينة واسط التاريخية.",
+    "en": "A governorate on the Tigris southeast of Baghdad with its seat at Kut, named after the historic city of Wasit.",
+    "reviewed": false
+  },
+  "IQ-MA": {
+    "ar": "محافظة في جنوب شرق العراق تحد إيران، وفيها جزء من الأهوار، ومقرها العمارة.",
+    "en": "A governorate in southeastern Iraq bordering Iran, with part of the marshes; its seat is Amarah.",
+    "reviewed": false
+  },
+  "IQ-DQ": {
+    "ar": "محافظة في جنوب العراق، فيها آثار مدينة أور وزقورتها وجزء من الأهوار المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A governorate in southern Iraq, home to ancient Ur and its ziggurat and to part of the marshes, a World Heritage site.",
+    "reviewed": false
+  },
+  "IQ-MU": {
+    "ar": "محافظة صحراوية في جنوب العراق تحد السعودية، مقرها السماوة، وفيها آثار مدينة الوركاء (أوروك).",
+    "en": "A desert governorate in southern Iraq bordering Saudi Arabia, with its seat at Samawah; the ruins of Uruk lie here.",
+    "reviewed": false
+  },
+  "IQ-QA": {
+    "ar": "محافظة في وسط جنوب العراق، مقرها الديوانية، وتحمل اسم معركة القادسية.",
+    "en": "A governorate in south-central Iraq with its seat at Diwaniyah, named after the battle of al-Qadisiyyah.",
+    "reviewed": false
+  },
+  "SY-DI": {
+    "ar": "محافظة مدينة دمشق العاصمة، ومدينتها القديمة مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The governorate of the capital city, Damascus; its old city is a World Heritage site.",
+    "reviewed": false
+  },
+  "SY-RD": {
+    "ar": "محافظة تحيط بمدينة دمشق، وتضم الغوطة وبلدة معلولا.",
+    "en": "The governorate surrounding Damascus, including the Ghouta and the town of Maaloula.",
+    "reviewed": false
+  },
+  "SY-HL": {
+    "ar": "محافظة في شمال سوريا، ومدينة حلب القديمة وقلعتها مسجّلتان في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A governorate in northern Syria; the ancient city of Aleppo and its citadel are a World Heritage site.",
+    "reviewed": false
+  },
+  "SY-HI": {
+    "ar": "أكبر محافظات سوريا مساحةً، تمتد إلى البادية، وفيها تدمر وقلعة الحصن.",
+    "en": "Syria's largest governorate by area, stretching into the desert, home to Palmyra and the Krak des Chevaliers.",
+    "reviewed": false
+  },
+  "SY-HM": {
+    "ar": "محافظة على نهر العاصي، تشتهر مدينة حماة بنواعيرها الخشبية.",
+    "en": "A governorate on the Orontes River; the city of Hama is famous for its wooden waterwheels (norias).",
+    "reviewed": false
+  },
+  "SY-ID": {
+    "ar": "محافظة في شمال غرب سوريا تشتهر بالزيتون، وفيها كثير من القرى الأثرية القديمة.",
+    "en": "A governorate in northwestern Syria known for olives, with many ancient villages.",
+    "reviewed": false
+  },
+  "SY-LA": {
+    "ar": "محافظة ساحلية على البحر المتوسط، وفيها ميناء اللاذقية الرئيسي.",
+    "en": "A coastal governorate on the Mediterranean, home to Syria's main port at Latakia.",
+    "reviewed": false
+  },
+  "SY-TA": {
+    "ar": "محافظة ساحلية على البحر المتوسط، وتتبعها جزيرة أرواد.",
+    "en": "A coastal governorate on the Mediterranean; the island of Arwad belongs to it.",
+    "reviewed": false
+  },
+  "SY-HA": {
+    "ar": "محافظة في شمال شرق سوريا في منطقة الجزيرة، يجري فيها نهر الخابور وتحد تركيا والعراق.",
+    "en": "A governorate in northeastern Syria in the Jazira, crossed by the Khabur River and bordering Turkey and Iraq.",
+    "reviewed": false
+  },
+  "SY-RA": {
+    "ar": "محافظة على نهر الفرات في شمال سوريا، وفيها سد الفرات.",
+    "en": "A governorate on the Euphrates in northern Syria, home to the Euphrates Dam.",
+    "reviewed": false
+  },
+  "SY-DY": {
+    "ar": "محافظة على نهر الفرات في شرق سوريا، وفيها آثار ماري ودورا أوروبوس.",
+    "en": "A governorate on the Euphrates in eastern Syria, home to the ruins of Mari and Dura-Europos.",
+    "reviewed": false
+  },
+  "SY-DR": {
+    "ar": "محافظة في سهل حوران جنوب سوريا تحد الأردن، وفيها مدينة بصرى الأثرية.",
+    "en": "A governorate on the Hauran plain in southern Syria bordering Jordan, home to the ancient city of Bosra.",
+    "reviewed": false
+  },
+  "SY-SU": {
+    "ar": "محافظة في جنوب سوريا تقع على جبل العرب البركاني وتحد الأردن.",
+    "en": "A governorate in southern Syria on the volcanic Jabal al-Arab, bordering Jordan.",
+    "reviewed": false
+  },
+  "SY-QU": {
+    "ar": "محافظة في جنوب غرب سوريا تضم هضبة الجولان، وتمتد إلى سفوح جبل الشيخ.",
+    "en": "A governorate in southwestern Syria that includes the Golan Heights and reaches the slopes of Mount Hermon (Jabal al-Shaykh).",
+    "reviewed": false
+  },
+  "JO-AM": {
+    "ar": "محافظة العاصمة عمّان، وهي أكثر محافظات الأردن سكاناً.",
+    "en": "The governorate of the capital, Amman, and Jordan's most populous.",
+    "reviewed": false
+  },
+  "JO-IR": {
+    "ar": "محافظة في شمال الأردن، وفيها آثار أم قيس (جدارا) المطلة على بحيرة طبريا.",
+    "en": "A governorate in northern Jordan, home to the ruins of Umm Qais (Gadara) overlooking Lake Tiberias.",
+    "reviewed": false
+  },
+  "JO-AZ": {
+    "ar": "محافظة صناعية شمال شرق عمّان، وتتبعها واحة الأزرق.",
+    "en": "An industrial governorate northeast of Amman; the Azraq oasis belongs to it.",
+    "reviewed": false
+  },
+  "JO-BA": {
+    "ar": "محافظة غرب عمّان، مقرها مدينة السلط المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A governorate west of Amman with its seat at Salt, a World Heritage site.",
+    "reviewed": false
+  },
+  "JO-MD": {
+    "ar": "محافظة جنوب عمّان، تشتهر بخريطة الفسيفساء للأرض المقدسة، وفيها جبل نيبو.",
+    "en": "A governorate south of Amman, famous for its mosaic map of the Holy Land; Mount Nebo is here.",
+    "reviewed": false
+  },
+  "JO-JA": {
+    "ar": "محافظة في شمال الأردن تضم آثار مدينة جرش الرومانية.",
+    "en": "A governorate in northern Jordan home to the ruins of the Roman city of Jerash (Gerasa).",
+    "reviewed": false
+  },
+  "JO-AJ": {
+    "ar": "محافظة جبلية في شمال الأردن تشتهر بغاباتها وقلعة عجلون.",
+    "en": "A hilly governorate in northern Jordan known for its forests and Ajloun Castle.",
+    "reviewed": false
+  },
+  "JO-MA": {
+    "ar": "محافظة في شمال شرق الأردن تحد سوريا والعراق، ويغلب عليها طابع البادية.",
+    "en": "A governorate in northeastern Jordan bordering Syria and Iraq, largely desert.",
+    "reviewed": false
+  },
+  "JO-KA": {
+    "ar": "محافظة تطل على البحر الميت، ومن معالمها قلعة الكرك.",
+    "en": "A governorate overlooking the Dead Sea; Karak Castle is its landmark.",
+    "reviewed": false
+  },
+  "JO-AT": {
+    "ar": "محافظة جبلية في جنوب الأردن، وفيها محمية ضانا.",
+    "en": "A mountainous governorate in southern Jordan, home to the Dana Biosphere Reserve.",
+    "reviewed": false
+  },
+  "JO-MN": {
+    "ar": "أكبر محافظات الأردن مساحةً، وفيها مدينة البتراء النبطية المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "Jordan's largest governorate by area, home to the Nabataean city of Petra, a World Heritage site.",
+    "reviewed": false
+  },
+  "JO-AQ": {
+    "ar": "محافظة الأردن الوحيدة المطلة على البحر، على خليج العقبة، وفيها وادي رم.",
+    "en": "Jordan's only governorate on the sea, on the Gulf of Aqaba; Wadi Rum lies here.",
+    "reviewed": false
+  },
+  "LB-BA": {
+    "ar": "محافظة العاصمة بيروت على البحر المتوسط.",
+    "en": "The governorate of the capital, Beirut, on the Mediterranean.",
+    "reviewed": false
+  },
+  "LB-JL": {
+    "ar": "محافظة في وسط لبنان تمتد من الساحل إلى الجبال، مقرها بعبدا، وفيها محمية أرز الشوف.",
+    "en": "A governorate in central Lebanon running from the coast into the mountains, with its seat at Baabda; the Chouf Cedar Reserve is here.",
+    "reviewed": false
+  },
+  "LB-KJ": {
+    "ar": "محافظة أُنشئت عام ٢٠١٧، وفيها مدينة جبيل المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو وجونية ومغارة جعيتا.",
+    "en": "A governorate created in 2017, home to Byblos, a World Heritage site, as well as Jounieh and the Jeita Grotto.",
+    "reviewed": false
+  },
+  "LB-AS": {
+    "ar": "محافظة في شمال لبنان، مقرها طرابلس، وفيها وادي قاديشا وغابة أرز الرب المسجّلان في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A governorate in northern Lebanon with its seat at Tripoli, home to the Qadisha Valley and the Cedars of God, a World Heritage site.",
+    "reviewed": false
+  },
+  "LB-AK": {
+    "ar": "أقصى محافظات لبنان شمالاً، يغلب عليها الطابع الزراعي، ومقرها حلبا.",
+    "en": "Lebanon's northernmost governorate, largely agricultural, with its seat at Halba.",
+    "reviewed": false
+  },
+  "LB-BI": {
+    "ar": "محافظة في سهل البقاع بين سلسلتي جبال لبنان الغربية والشرقية، مقرها زحلة، وفيها آثار عنجر.",
+    "en": "A governorate in the Beqaa Valley between Lebanon's two mountain ranges, with its seat at Zahle; the ruins of Anjar are here.",
+    "reviewed": false
+  },
+  "LB-BH": {
+    "ar": "محافظة في شمال البقاع، وفيها معابد بعلبك الرومانية المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A governorate in the northern Beqaa, home to the Roman temples of Baalbek, a World Heritage site.",
+    "reviewed": false
+  },
+  "LB-JA": {
+    "ar": "محافظة على الساحل الجنوبي، مقرها صيدا، وفيها مدينة صور المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A governorate on the southern coast with its seat at Sidon, home to Tyre, a World Heritage site.",
+    "reviewed": false
+  },
+  "LB-NA": {
+    "ar": "محافظة في جنوب لبنان، مقرها النبطية، وفيها قلعة الشقيف.",
+    "en": "A governorate in southern Lebanon with its seat at Nabatieh, home to Beaufort Castle (Qal'at al-Shaqif).",
+    "reviewed": false
+  },
+  "PS-MQDS": {
+    "ar": "قضاء مدينة القدس وما حولها في عهد الانتداب، وكان يضم بيت لحم.",
+    "en": "The Mandate-era sub-district of Al-Quds and its surroundings, which included Bethlehem.",
+    "reviewed": false
+  },
+  "PS-MKHL": {
+    "ar": "قضاء في جنوب المرتفعات، مركزه الخليل التي يقع فيها الحرم الإبراهيمي.",
+    "en": "A sub-district in the southern hills centred on Al-Khalil (Hebron), home to the Ibrahimi Mosque.",
+    "reviewed": false
+  },
+  "PS-MRAL": {
+    "ar": "قضاء جبلي شمال القدس، مركزه رام الله.",
+    "en": "A hilly sub-district north of Al-Quds, centred on Ramallah.",
+    "reviewed": false
+  },
+  "PS-MNAB": {
+    "ar": "قضاء في وسط فلسطين، مركزه نابلس الواقعة بين جبلي عيبال وجرزيم.",
+    "en": "A sub-district in central Palestine centred on Nablus, which lies between Mount Ebal and Mount Gerizim.",
+    "reviewed": false
+  },
+  "PS-MJEN": {
+    "ar": "قضاء في شمال فلسطين على طرف سهل مرج ابن عامر، مركزه جنين.",
+    "en": "A sub-district in northern Palestine on the edge of the Marj Ibn Amir plain, centred on Jenin.",
+    "reviewed": false
+  },
+  "PS-MTUL": {
+    "ar": "قضاء يمتد من التلال إلى ساحل البحر المتوسط، مركزه طولكرم.",
+    "en": "A sub-district stretching from the hills to the Mediterranean coast, centred on Tulkarm.",
+    "reviewed": false
+  },
+  "PS-MJAF": {
+    "ar": "قضاء ساحلي مركزه يافا، الميناء القديم الذي اشتهر ببرتقاله.",
+    "en": "A coastal sub-district centred on Yafa, the ancient port famous for its oranges.",
+    "reviewed": false
+  },
+  "PS-MRAM": {
+    "ar": "قضاء مركزه الرملة التي أسسها الخليفة الأموي سليمان بن عبد الملك، وكان يضم مدينة اللد.",
+    "en": "A sub-district centred on Al-Ramla, founded by the Umayyad caliph Sulayman ibn Abd al-Malik; it included the town of Al-Lid.",
+    "reviewed": false
+  },
+  "PS-MGAZ": {
+    "ar": "قضاء ساحلي في جنوب فلسطين، مركزه مدينة غزة، وكان يمتد جنوباً حتى رفح.",
+    "en": "A coastal sub-district in southern Palestine centred on Gaza, stretching south to Rafah.",
+    "reviewed": false
+  },
+  "PS-MBSB": {
+    "ar": "أكبر أقضية فلسطين مساحةً، ويشمل صحراء النقب، ومركزه بئر السبع.",
+    "en": "Palestine's largest sub-district by area, covering the Naqab desert, centred on Bir al-Sabi'.",
+    "reviewed": false
+  },
+  "PS-MHAI": {
+    "ar": "قضاء مركزه حيفا، الميناء المطل على خليج حيفا عند سفح جبل الكرمل.",
+    "en": "A sub-district centred on Haifa, the port on Haifa Bay at the foot of Mount Carmel.",
+    "reviewed": false
+  },
+  "PS-MAKK": {
+    "ar": "قضاء مركزه عكا، المدينة الساحلية المسورة التي فيها جامع الجزار.",
+    "en": "A sub-district centred on Akka (Acre), the walled coastal city with the al-Jazzar Mosque.",
+    "reviewed": false
+  },
+  "PS-MSAF": {
+    "ar": "قضاء في جبال الجليل الأعلى، مركزه صفد، ويضم سهل الحولة.",
+    "en": "A sub-district in the mountains of Upper Galilee, centred on Safad and including the Hula Valley.",
+    "reviewed": false
+  },
+  "PS-MTIB": {
+    "ar": "قضاء على شواطئ بحيرة طبريا، مركزه مدينة طبريا.",
+    "en": "A sub-district on the shores of Lake Tiberias, centred on the city of Tabariya.",
+    "reviewed": false
+  },
+  "PS-MNAZ": {
+    "ar": "قضاء في الجليل الأدنى، مركزه الناصرة التي فيها كنيسة البشارة.",
+    "en": "A sub-district in Lower Galilee, centred on Al-Nasira (Nazareth), home to the Church of the Annunciation.",
+    "reviewed": false
+  },
+  "PS-MBEI": {
+    "ar": "قضاء في غور الأردن، مركزه بيسان التي فيها آثار مدينة سكيثوبوليس القديمة.",
+    "en": "A sub-district in the Jordan Valley centred on Baysan, home to the ruins of ancient Scythopolis.",
+    "reviewed": false
+  },
+  "EG-C": {
+    "ar": "محافظة العاصمة القاهرة، والقاهرة التاريخية فيها مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The governorate of the capital, Cairo; Historic Cairo is a World Heritage site.",
+    "reviewed": false
+  },
+  "EG-GZ": {
+    "ar": "محافظة على الضفة الغربية للنيل، فيها أهرامات الجيزة وأبو الهول، وتمتد إلى الواحات البحرية.",
+    "en": "A governorate on the west bank of the Nile with the pyramids of Giza and the Sphinx, stretching out to the Bahariya oasis.",
+    "reviewed": false
+  },
+  "EG-ALX": {
+    "ar": "محافظة ثاني مدن مصر وميناؤها الأكبر على البحر المتوسط، أسسها الإسكندر الأكبر، وفيها مكتبة الإسكندرية.",
+    "en": "The governorate of Egypt's second city and main Mediterranean port, founded by Alexander the Great and home to the Bibliotheca Alexandrina.",
+    "reviewed": false
+  },
+  "EG-KB": {
+    "ar": "محافظة شمال القاهرة عند رأس دلتا النيل، مقرها بنها.",
+    "en": "A governorate north of Cairo at the head of the Nile Delta, with its seat at Benha.",
+    "reviewed": false
+  },
+  "EG-SHR": {
+    "ar": "محافظة في شرق الدلتا، مقرها الزقازيق، وفيها آثار تل بسطة.",
+    "en": "A governorate in the eastern Delta with its seat at Zagazig, home to the ruins of Tell Basta (Bubastis).",
+    "reviewed": false
+  },
+  "EG-DK": {
+    "ar": "محافظة في شمال شرق الدلتا، مقرها المنصورة.",
+    "en": "A governorate in the northeastern Delta, with its seat at Mansoura.",
+    "reviewed": false
+  },
+  "EG-GH": {
+    "ar": "محافظة في وسط الدلتا، مقرها طنطا، وفيها المحلة الكبرى مركز صناعة النسيج.",
+    "en": "A governorate in the central Delta with its seat at Tanta; El Mahalla El Kubra, a textile centre, is here.",
+    "reviewed": false
+  },
+  "EG-MNF": {
+    "ar": "محافظة زراعية في جنوب الدلتا بين فرعي النيل، مقرها شبين الكوم.",
+    "en": "A farming governorate in the southern Delta between the Nile's two branches, with its seat at Shibin El Kom.",
+    "reviewed": false
+  },
+  "EG-BH": {
+    "ar": "محافظة في غرب الدلتا، وفيها مدينة رشيد التي عُثر فيها على حجر رشيد.",
+    "en": "A governorate in the western Delta, home to Rashid (Rosetta), where the Rosetta Stone was found.",
+    "reviewed": false
+  },
+  "EG-KFS": {
+    "ar": "محافظة في شمال الدلتا على البحر المتوسط، وفيها بحيرة البرلس.",
+    "en": "A governorate in the northern Delta on the Mediterranean, home to Lake Burullus.",
+    "reviewed": false
+  },
+  "EG-DT": {
+    "ar": "محافظة عند مصب فرع دمياط في البحر المتوسط، وتشتهر بصناعة الأثاث.",
+    "en": "A governorate where the Damietta branch of the Nile meets the Mediterranean, known for furniture making.",
+    "reviewed": false
+  },
+  "EG-PTS": {
+    "ar": "محافظة عند المدخل الشمالي لقناة السويس على البحر المتوسط.",
+    "en": "A governorate at the northern entrance of the Suez Canal, on the Mediterranean.",
+    "reviewed": false
+  },
+  "EG-IS": {
+    "ar": "محافظة في منتصف قناة السويس على بحيرة التمساح.",
+    "en": "A governorate midway along the Suez Canal, on Lake Timsah.",
+    "reviewed": false
+  },
+  "EG-SUZ": {
+    "ar": "محافظة عند المدخل الجنوبي لقناة السويس على خليج السويس.",
+    "en": "A governorate at the southern entrance of the Suez Canal, on the Gulf of Suez.",
+    "reviewed": false
+  },
+  "EG-SIN": {
+    "ar": "محافظة على الساحل الشمالي لشبه جزيرة سيناء، مقرها العريش، وتحد فلسطين.",
+    "en": "A governorate on the northern coast of the Sinai Peninsula with its seat at Arish, bordering Palestine.",
+    "reviewed": false
+  },
+  "EG-JS": {
+    "ar": "محافظة في جنوب سيناء، فيها جبل موسى ودير سانت كاترين وشرم الشيخ.",
+    "en": "A governorate in southern Sinai, home to Mount Sinai, Saint Catherine's Monastery and Sharm El Sheikh.",
+    "reviewed": false
+  },
+  "EG-BA": {
+    "ar": "محافظة ذات ساحل طويل على البحر الأحمر، مقرها الغردقة، وتضم مثلث حلايب.",
+    "en": "A governorate with a long Red Sea coastline and its seat at Hurghada; it includes the Hala'ib Triangle.",
+    "reviewed": false
+  },
+  "EG-MT": {
+    "ar": "محافظة في شمال غرب مصر على البحر المتوسط، وفيها واحة سيوة والعلمين.",
+    "en": "A governorate in northwestern Egypt on the Mediterranean, home to the Siwa oasis and El Alamein.",
+    "reviewed": false
+  },
+  "EG-WAD": {
+    "ar": "أكبر محافظات مصر مساحةً، تضم واحات الصحراء الغربية مثل الخارجة والداخلة.",
+    "en": "Egypt's largest governorate by area, covering the Western Desert oases such as Kharga and Dakhla.",
+    "reviewed": false
+  },
+  "EG-FYM": {
+    "ar": "محافظة في منخفض الفيوم غرب النيل، وفيها بحيرة قارون.",
+    "en": "A governorate in the Faiyum depression west of the Nile, home to Lake Qarun.",
+    "reviewed": false
+  },
+  "EG-BNS": {
+    "ar": "محافظة في وادي النيل جنوب القاهرة، وفيها هرم ميدوم.",
+    "en": "A governorate in the Nile Valley south of Cairo, home to the Meidum pyramid.",
+    "reviewed": false
+  },
+  "EG-MN": {
+    "ar": "محافظة في مصر الوسطى، فيها آثار تل العمارنة ومقابر بني حسن.",
+    "en": "A governorate in Middle Egypt, home to Tell el-Amarna and the tombs of Beni Hasan.",
+    "reviewed": false
+  },
+  "EG-AST": {
+    "ar": "محافظة في مصر الوسطى على النيل، مقرها مدينة أسيوط.",
+    "en": "A governorate in Middle Egypt on the Nile, with its seat at the city of Asyut.",
+    "reviewed": false
+  },
+  "EG-SHG": {
+    "ar": "محافظة في صعيد مصر، وفيها معبد أبيدوس.",
+    "en": "A governorate in Upper Egypt, home to the temple of Abydos.",
+    "reviewed": false
+  },
+  "EG-KN": {
+    "ar": "محافظة في صعيد مصر، وفيها معبد دندرة.",
+    "en": "A governorate in Upper Egypt, home to the Dendera temple.",
+    "reviewed": false
+  },
+  "EG-LX": {
+    "ar": "محافظة مدينة طيبة القديمة، وفيها معابد الكرنك والأقصر ووادي الملوك.",
+    "en": "The governorate of ancient Thebes, home to the temples of Karnak and Luxor and the Valley of the Kings.",
+    "reviewed": false
+  },
+  "EG-ASN": {
+    "ar": "أقصى محافظات مصر جنوباً، فيها السد العالي وبحيرة ناصر ومعابد أبو سمبل.",
+    "en": "Egypt's southernmost governorate, home to the High Dam, Lake Nasser and the temples of Abu Simbel.",
+    "reviewed": false
+  },
+  "SD-KH": {
+    "ar": "ولاية العاصمة عند ملتقى النيلين، وتضم مدن الخرطوم وأم درمان والخرطوم بحري.",
+    "en": "The capital state at the meeting of the two Niles, made up of Khartoum, Omdurman and Bahri.",
+    "reviewed": false
+  },
+  "SD-NO": {
+    "ar": "ولاية واسعة في شمال السودان على النيل، مقرها دنقلا، وفيها جبل البركل والمواقع النبتية المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A large state in northern Sudan on the Nile with its seat at Dongola, home to Jebel Barkal and the Napatan sites, a World Heritage site.",
+    "reviewed": false
+  },
+  "SD-NR": {
+    "ar": "ولاية على نهر النيل شمال الخرطوم، وفيها أهرامات مروي المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A state on the Nile north of Khartoum, home to the pyramids of Meroë, a World Heritage site.",
+    "reviewed": false
+  },
+  "SD-RS": {
+    "ar": "ولاية السودان الساحلية على البحر الأحمر، فيها ميناء بورتسودان وجزيرة سواكن التاريخية.",
+    "en": "Sudan's coastal state on the Red Sea, home to the port of Port Sudan and the historic island of Suakin.",
+    "reviewed": false
+  },
+  "SD-KA": {
+    "ar": "ولاية في شرق السودان تحد إريتريا، وتشتهر بجبال التاكا.",
+    "en": "A state in eastern Sudan bordering Eritrea, known for the Taka Mountains.",
+    "reviewed": false
+  },
+  "SD-GD": {
+    "ar": "ولاية في شرق السودان تحد إثيوبيا، تشتهر بزراعة الذرة المطرية.",
+    "en": "A state in eastern Sudan bordering Ethiopia, known for rain-fed sorghum farming.",
+    "reviewed": false
+  },
+  "SD-GZ": {
+    "ar": "ولاية بين النيل الأزرق والنيل الأبيض، فيها مشروع الجزيرة الزراعي، ومقرها ود مدني.",
+    "en": "A state between the Blue and White Niles, home to the Gezira irrigation scheme; its seat is Wad Madani.",
+    "reviewed": false
+  },
+  "SD-SI": {
+    "ar": "ولاية على النيل الأزرق، فيها خزان سنار، وكانت سنار عاصمة سلطنة الفونج.",
+    "en": "A state on the Blue Nile with the Sennar Dam; Sennar was the capital of the Funj Sultanate.",
+    "reviewed": false
+  },
+  "SD-NB": {
+    "ar": "ولاية في جنوب شرق السودان تحد إثيوبيا وجنوب السودان، وفيها خزان الروصيرص.",
+    "en": "A state in southeastern Sudan bordering Ethiopia and South Sudan, home to the Roseires Dam.",
+    "reviewed": false
+  },
+  "SD-NW": {
+    "ar": "ولاية على النيل الأبيض جنوب الخرطوم، مقرها ربك، وفيها مدينة كوستي.",
+    "en": "A state on the White Nile south of Khartoum, with its seat at Rabak; the city of Kosti is here.",
+    "reviewed": false
+  },
+  "SD-KN": {
+    "ar": "ولاية في وسط السودان، مقرها الأبيض، وتشتهر بإنتاج الصمغ العربي.",
+    "en": "A state in central Sudan with its seat at El Obeid, known for producing gum arabic.",
+    "reviewed": false
+  },
+  "SD-KS": {
+    "ar": "ولاية في جنوب البلاد تضم جبال النوبة، ومقرها كادوقلي.",
+    "en": "A state in the south of the country containing the Nuba Mountains, with its seat at Kadugli.",
+    "reviewed": false
+  },
+  "SD-GK": {
+    "ar": "ولاية في غرب كردفان، مقرها الفولة، وفيها حقول نفط.",
+    "en": "A state in western Kordofan with its seat at Al-Fulah, home to oil fields.",
+    "reviewed": false
+  },
+  "SD-DN": {
+    "ar": "ولاية واسعة في شمال دارفور يغلب عليها الطابع الصحراوي، مقرها الفاشر.",
+    "en": "A large, largely desert state in northern Darfur, with its seat at El Fasher.",
+    "reviewed": false
+  },
+  "SD-DS": {
+    "ar": "ولاية في جنوب دارفور، مقرها نيالا.",
+    "en": "A state in southern Darfur, with its seat at Nyala.",
+    "reviewed": false
+  },
+  "SD-DW": {
+    "ar": "ولاية في غرب دارفور تحد تشاد، مقرها الجنينة.",
+    "en": "A state in western Darfur bordering Chad, with its seat at Geneina.",
+    "reviewed": false
+  },
+  "SD-DC": {
+    "ar": "ولاية في وسط دارفور، فيها جبل مرة أعلى قمم السودان، ومقرها زالنجي.",
+    "en": "A state in central Darfur, home to Jebel Marra, Sudan's highest mountain; its seat is Zalingei.",
+    "reviewed": false
+  },
+  "SD-DE": {
+    "ar": "ولاية في شرق دارفور، مقرها الضعين.",
+    "en": "A state in eastern Darfur, with its seat at Ed Daein.",
+    "reviewed": false
+  },
+  "SD-AB": {
+    "ar": "منطقة ذات وضع إداري خاص على الحدود مع جنوب السودان.",
+    "en": "An area with a special administrative status on the border with South Sudan.",
+    "reviewed": false
+  },
+  "LY-TB": {
+    "ar": "شعبية العاصمة طرابلس على ساحل البحر المتوسط.",
+    "en": "The district of the capital, Tripoli, on the Mediterranean coast.",
+    "reviewed": false
+  },
+  "LY-BA": {
+    "ar": "شعبية مدينة بنغازي، ثاني أكبر مدن ليبيا، في شرق البلاد على البحر المتوسط.",
+    "en": "The district of Benghazi, Libya's second city, in the east of the country on the Mediterranean.",
+    "reviewed": false
+  },
+  "LY-MI": {
+    "ar": "شعبية ساحلية مركزها مصراتة، المدينة التجارية والصناعية.",
+    "en": "A coastal district centred on Misrata, a city of trade and industry.",
+    "reviewed": false
+  },
+  "LY-ZA": {
+    "ar": "شعبية ساحلية غرب طرابلس، مركزها الزاوية.",
+    "en": "A coastal district west of Tripoli, centred on Zawiya.",
+    "reviewed": false
+  },
+  "LY-NQ": {
+    "ar": "أقصى الشعبيات الساحلية غرباً، تحد تونس، ومركزها زوارة.",
+    "en": "The westernmost coastal district, bordering Tunisia, centred on Zuwara.",
+    "reviewed": false
+  },
+  "LY-JI": {
+    "ar": "شعبية في سهل الجفارة جنوب طرابلس، مقرها العزيزية.",
+    "en": "A district on the Jafara plain south of Tripoli, with its seat at Al Aziziyah.",
+    "reviewed": false
+  },
+  "LY-MB": {
+    "ar": "شعبية ساحلية شرق طرابلس، وفيها آثار لبدة الكبرى المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A coastal district east of Tripoli, home to Leptis Magna, a World Heritage site.",
+    "reviewed": false
+  },
+  "LY-JG": {
+    "ar": "شعبية في جبل نفوسة جنوب غرب طرابلس، مقرها غريان.",
+    "en": "A district in the Nafusa Mountains southwest of Tripoli, with its seat at Gharyan.",
+    "reviewed": false
+  },
+  "LY-NL": {
+    "ar": "شعبية في شمال غرب ليبيا تحد تونس والجزائر، وفيها مدينة غدامس القديمة المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A district in northwestern Libya bordering Tunisia and Algeria, home to the old town of Ghadames, a World Heritage site.",
+    "reviewed": false
+  },
+  "LY-SR": {
+    "ar": "شعبية في وسط الساحل الليبي على خليج سرت.",
+    "en": "A district in the middle of Libya's coast, on the Gulf of Sirte.",
+    "reviewed": false
+  },
+  "LY-JU": {
+    "ar": "شعبية واحات في وسط ليبيا، مقرها هون، وتضم ودان وسوكنة.",
+    "en": "A district of oases in central Libya, with its seat at Hun and including Waddan and Sokna.",
+    "reviewed": false
+  },
+  "LY-WA": {
+    "ar": "شعبية تضم واحات أوجلة وجالو، مقرها أجدابيا.",
+    "en": "A district containing the oases of Awjila and Jalu, with its seat at Ajdabiya.",
+    "reviewed": false
+  },
+  "LY-KF": {
+    "ar": "شعبية صحراوية واسعة في جنوب شرق ليبيا تحد مصر والسودان وتشاد، وفيها واحة الكفرة.",
+    "en": "A vast desert district in southeastern Libya bordering Egypt, Sudan and Chad, home to the Kufra oasis.",
+    "reviewed": false
+  },
+  "LY-BU": {
+    "ar": "أقصى الشعبيات شرقاً على الساحل، تحد مصر، ومركزها طبرق.",
+    "en": "The easternmost coastal district, bordering Egypt, centred on Tobruk.",
+    "reviewed": false
+  },
+  "LY-DR": {
+    "ar": "شعبية ساحلية مركزها درنة عند سفح الجبل الأخضر.",
+    "en": "A coastal district centred on Derna, at the foot of the Green Mountain (Jabal Akhdar).",
+    "reviewed": false
+  },
+  "LY-JA": {
+    "ar": "شعبية في هضبة الجبل الأخضر، مقرها البيضاء، وفيها آثار قورينا (شحات) المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A district on the Jabal Akhdar plateau with its seat at Al Bayda, home to the ruins of Cyrene (Shahhat), a World Heritage site.",
+    "reviewed": false
+  },
+  "LY-MJ": {
+    "ar": "شعبية في سهل المرج غرب الجبل الأخضر، مركزها المرج.",
+    "en": "A district on the Marj plain west of the Jabal Akhdar, centred on Al Marj.",
+    "reviewed": false
+  },
+  "LY-SB": {
+    "ar": "شعبية مركزها سبها، كبرى مدن إقليم فزان.",
+    "en": "A district centred on Sabha, the largest city of the Fezzan region.",
+    "reviewed": false
+  },
+  "LY-WS": {
+    "ar": "شعبية في إقليم فزان، مقرها براك.",
+    "en": "A district in the Fezzan region, with its seat at Brak.",
+    "reviewed": false
+  },
+  "LY-WD": {
+    "ar": "شعبية في فزان، مقرها أوباري، وفيها بحر رمال أوباري.",
+    "en": "A district in the Fezzan with its seat at Ubari, home to the Ubari Sand Sea.",
+    "reviewed": false
+  },
+  "LY-GT": {
+    "ar": "شعبية في جنوب غرب ليبيا تحد الجزائر، وفيها نقوش تادرارت أكاكوس المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A district in southwestern Libya bordering Algeria, home to the rock art of the Tadrart Acacus, a World Heritage site.",
+    "reviewed": false
+  },
+  "LY-MQ": {
+    "ar": "شعبية صحراوية في جنوب فزان تحد النيجر وتشاد، وفيها بحر رمال مرزق.",
+    "en": "A desert district in southern Fezzan bordering Niger and Chad, home to the Murzuq Sand Sea.",
+    "reviewed": false
+  },
+  "TN-11": {
+    "ar": "ولاية العاصمة تونس، ومدينتها العتيقة مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The governorate of the capital, Tunis; its medina is a World Heritage site.",
+    "reviewed": false
+  },
+  "TN-12": {
+    "ar": "ولاية شمال العاصمة تونس، ضمن تونس الكبرى.",
+    "en": "A governorate north of Tunis, part of Greater Tunis.",
+    "reviewed": false
+  },
+  "TN-13": {
+    "ar": "ولاية جنوب العاصمة ضمن تونس الكبرى، فيها مناطق صناعية كبيرة.",
+    "en": "A governorate south of the capital in Greater Tunis, with large industrial zones.",
+    "reviewed": false
+  },
+  "TN-14": {
+    "ar": "ولاية غرب العاصمة ضمن تونس الكبرى.",
+    "en": "A governorate west of the capital, part of Greater Tunis.",
+    "reviewed": false
+  },
+  "TN-21": {
+    "ar": "ولاية شبه جزيرة الوطن القبلي، فيها الحمامات وآثار كركوان البونية المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The governorate of the Cap Bon peninsula, home to Hammamet and the Punic town of Kerkouane, a World Heritage site.",
+    "reviewed": false
+  },
+  "TN-22": {
+    "ar": "ولاية جبلية جنوب العاصمة، فيها معبد المياه الذي كان منبع حنية قرطاج الرومانية.",
+    "en": "A hilly governorate south of the capital, home to the Water Temple at the source of Carthage's Roman aqueduct.",
+    "reviewed": false
+  },
+  "TN-23": {
+    "ar": "أقصى ولايات تونس شمالاً، وفيها بحيرة إشكل المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو وأقصى نقطة شمال أفريقيا.",
+    "en": "Tunisia's northernmost governorate, home to Lake Ichkeul, a World Heritage site, and the northernmost point of Africa.",
+    "reviewed": false
+  },
+  "TN-31": {
+    "ar": "ولاية زراعية في الشمال تشتهر بالحبوب، وفيها آثار دقة المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A farming governorate in the north known for grain, home to the ruins of Dougga, a World Heritage site.",
+    "reviewed": false
+  },
+  "TN-32": {
+    "ar": "ولاية في شمال غرب تونس، فيها مدينة طبرقة الساحلية وآثار بلاريجيا.",
+    "en": "A governorate in northwestern Tunisia, home to the coastal town of Tabarka and the ruins of Bulla Regia.",
+    "reviewed": false
+  },
+  "TN-33": {
+    "ar": "ولاية جبلية في شمال غرب تونس قرب الحدود الجزائرية.",
+    "en": "A hilly governorate in northwestern Tunisia near the Algerian border.",
+    "reviewed": false
+  },
+  "TN-34": {
+    "ar": "ولاية زراعية في وسط غرب تونس.",
+    "en": "A farming governorate in west-central Tunisia.",
+    "reviewed": false
+  },
+  "TN-41": {
+    "ar": "ولاية مدينة القيروان، وفيها جامع عقبة بن نافع، والمدينة مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The governorate of Kairouan, home to the Great Mosque of Uqba ibn Nafi; the city is a World Heritage site.",
+    "reviewed": false
+  },
+  "TN-42": {
+    "ar": "ولاية في غرب تونس، فيها جبل الشعانبي أعلى قمة في البلاد وآثار سبيطلة.",
+    "en": "A governorate in western Tunisia, home to Jebel Chambi, the country's highest peak, and the ruins of Sbeitla.",
+    "reviewed": false
+  },
+  "TN-43": {
+    "ar": "ولاية زراعية في وسط تونس.",
+    "en": "A farming governorate in central Tunisia.",
+    "reviewed": false
+  },
+  "TN-51": {
+    "ar": "ولاية ساحلية في الساحل التونسي، ومدينة سوسة العتيقة مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A coastal governorate in the Sahel region; the medina of Sousse is a World Heritage site.",
+    "reviewed": false
+  },
+  "TN-52": {
+    "ar": "ولاية ساحلية صغيرة، ومن معالم المنستير رباطها التاريخي.",
+    "en": "A small coastal governorate; Monastir's historic ribat is a landmark.",
+    "reviewed": false
+  },
+  "TN-53": {
+    "ar": "ولاية ساحلية كانت المهدية فيها عاصمة للفاطميين، وفيها مدرج الجم الروماني المسجّل في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A coastal governorate whose city of Mahdia was a Fatimid capital; the Roman amphitheatre of El Jem, a World Heritage site, is here.",
+    "reviewed": false
+  },
+  "TN-61": {
+    "ar": "ولاية ثاني مدن تونس، تشتهر بزيت الزيتون، وتتبعها جزر قرقنة.",
+    "en": "The governorate of Tunisia's second city, known for olive oil; the Kerkennah Islands belong to it.",
+    "reviewed": false
+  },
+  "TN-71": {
+    "ar": "ولاية في الجنوب الغربي تشتهر بمناجم الفوسفات.",
+    "en": "A governorate in the southwest known for its phosphate mines.",
+    "reviewed": false
+  },
+  "TN-72": {
+    "ar": "ولاية واحات في الجنوب الغربي على أطراف شط الجريد.",
+    "en": "An oasis governorate in the southwest on the edge of the Chott el Djerid.",
+    "reviewed": false
+  },
+  "TN-73": {
+    "ar": "ولاية صحراوية في الجنوب، فيها مدينة دوز بوابة الصحراء.",
+    "en": "A desert governorate in the south, home to Douz, the gateway to the Sahara.",
+    "reviewed": false
+  },
+  "TN-81": {
+    "ar": "ولاية ساحلية في الجنوب فيها واحة على البحر، وتضم قرية مطماطة ببيوتها المحفورة في الأرض.",
+    "en": "A southern coastal governorate with a seaside oasis, including the village of Matmata with its underground houses.",
+    "reviewed": false
+  },
+  "TN-82": {
+    "ar": "ولاية في الجنوب الشرقي تحد ليبيا، وتتبعها جزيرة جربة.",
+    "en": "A governorate in the southeast bordering Libya; the island of Djerba belongs to it.",
+    "reviewed": false
+  },
+  "TN-83": {
+    "ar": "أقصى ولايات تونس جنوباً وأكبرها مساحةً، تشتهر بقصورها الطينية.",
+    "en": "Tunisia's southernmost and largest governorate, known for its mud-brick ksour (granaries).",
+    "reviewed": false
+  },
+  "MA-01": {
+    "ar": "جهة في شمال المغرب على مضيق جبل طارق والبحر المتوسط، تضم طنجة وتطوان وشفشاون.",
+    "en": "A region in northern Morocco on the Strait of Gibraltar and the Mediterranean, including Tangier, Tetouan and Chefchaouen.",
+    "reviewed": false
+  },
+  "MA-02": {
+    "ar": "جهة في شمال شرق المغرب تحد الجزائر، تضم وجدة والناظور.",
+    "en": "A region in northeastern Morocco bordering Algeria, including Oujda and Nador.",
+    "reviewed": false
+  },
+  "MA-03": {
+    "ar": "جهة تضم مدينتي فاس ومكناس العتيقتين وآثار وليلي، وكلها مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A region with the old cities of Fez and Meknes and the ruins of Volubilis, all World Heritage sites.",
+    "reviewed": false
+  },
+  "MA-04": {
+    "ar": "جهة العاصمة الرباط على ساحل المحيط الأطلسي، تضم سلا والقنيطرة.",
+    "en": "The capital region on the Atlantic coast, including Rabat, Salé and Kenitra.",
+    "reviewed": false
+  },
+  "MA-05": {
+    "ar": "جهة في الأطلس المتوسط، فيها شلالات أوزود.",
+    "en": "A region in the Middle Atlas, home to the Ouzoud waterfalls.",
+    "reviewed": false
+  },
+  "MA-06": {
+    "ar": "القلب الاقتصادي للمغرب، تضم الدار البيضاء ومسجد الحسن الثاني.",
+    "en": "Morocco's economic heart, including Casablanca and the Hassan II Mosque.",
+    "reviewed": false
+  },
+  "MA-07": {
+    "ar": "جهة تضم مراكش والصويرة، وفيها جبل توبقال أعلى قمة في شمال أفريقيا.",
+    "en": "A region including Marrakesh and Essaouira, home to Mount Toubkal, the highest peak in North Africa.",
+    "reviewed": false
+  },
+  "MA-08": {
+    "ar": "جهة الواحات في جنوب شرق المغرب، فيها قصر آيت بن حدو وكثبان مرزوكة.",
+    "en": "The oasis region of southeastern Morocco, home to the ksar of Aït Benhaddou and the dunes of Merzouga.",
+    "reviewed": false
+  },
+  "MA-09": {
+    "ar": "جهة في جنوب غرب المغرب، مقرها أكادير، وتشتهر بغابات شجر الأركان.",
+    "en": "A region in southwestern Morocco with its seat at Agadir, known for its argan forests.",
+    "reviewed": false
+  },
+  "MA-10": {
+    "ar": "جهة من الأقاليم الجنوبية تعد بوابة الصحراء، مقرها كلميم.",
+    "en": "A region of the Southern Provinces known as the gateway to the Sahara, with its seat at Guelmim.",
+    "reviewed": false
+  },
+  "MA-11": {
+    "ar": "جهة من الأقاليم الجنوبية، مقرها العيون أكبر مدنها، وتشتهر بالفوسفات.",
+    "en": "A region of the Southern Provinces with its seat at Laayoune, its largest city; it is known for phosphates.",
+    "reviewed": false
+  },
+  "MA-12": {
+    "ar": "أقصى جهات المغرب جنوباً، تحد موريتانيا، وتشتهر مدينة الداخلة بخليجها.",
+    "en": "Morocco's southernmost region, bordering Mauritania; the city of Dakhla is known for its lagoon.",
+    "reviewed": false
+  },
+  "MR-01": {
+    "ar": "أقصى ولايات موريتانيا شرقاً، تحد مالي، وفيها مدينة ولاتة التاريخية المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "Mauritania's easternmost region, bordering Mali, home to the historic town of Oualata, a World Heritage site.",
+    "reviewed": false
+  },
+  "MR-02": {
+    "ar": "ولاية في جنوب شرق موريتانيا، مقرها لعيون، وفيها آثار كومبي صالح عاصمة إمبراطورية غانا.",
+    "en": "A region in southeastern Mauritania with its seat at Ayoun el Atrous; the ruins of Koumbi Saleh, capital of the Ghana Empire, are here.",
+    "reviewed": false
+  },
+  "MR-03": {
+    "ar": "ولاية في جنوب وسط موريتانيا، مقرها كيفة.",
+    "en": "A region in south-central Mauritania, with its seat at Kiffa.",
+    "reviewed": false
+  },
+  "MR-04": {
+    "ar": "ولاية على نهر السنغال في جنوب موريتانيا، مقرها كيهيدي.",
+    "en": "A region on the Senegal River in southern Mauritania, with its seat at Kaédi.",
+    "reviewed": false
+  },
+  "MR-05": {
+    "ar": "ولاية على نهر السنغال، مقرها ألاك.",
+    "en": "A region on the Senegal River, with its seat at Aleg.",
+    "reviewed": false
+  },
+  "MR-06": {
+    "ar": "ولاية في جنوب غرب موريتانيا على نهر السنغال والمحيط الأطلسي، مقرها روصو.",
+    "en": "A region in southwestern Mauritania on the Senegal River and the Atlantic, with its seat at Rosso.",
+    "reviewed": false
+  },
+  "MR-07": {
+    "ar": "ولاية هضبة آدرار، فيها مدينتا شنقيط ووادان المسجّلتان في قائمة التراث العالمي لمنظمة اليونسكو، ومقرها أطار.",
+    "en": "The region of the Adrar plateau, home to Chinguetti and Ouadane, World Heritage sites; its seat is Atar.",
+    "reviewed": false
+  },
+  "MR-08": {
+    "ar": "ولاية على الساحل الشمالي الغربي، فيها ميناء نواذيبو وحظيرة حوض آرغين المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A region on the northwest coast, home to the port of Nouadhibou and the Banc d'Arguin National Park, a World Heritage site.",
+    "reviewed": false
+  },
+  "MR-09": {
+    "ar": "ولاية هضبة تكانت، مقرها تجكجة، وفيها مدينة تيشيت التاريخية.",
+    "en": "The region of the Tagant plateau with its seat at Tidjikja, home to the historic town of Tichitt.",
+    "reviewed": false
+  },
+  "MR-10": {
+    "ar": "أقصى ولايات موريتانيا جنوباً على نهر السنغال، تحد مالي والسنغال، ومقرها سيلبابي.",
+    "en": "Mauritania's southernmost region on the Senegal River, bordering Mali and Senegal, with its seat at Sélibaby.",
+    "reviewed": false
+  },
+  "MR-11": {
+    "ar": "ولاية في شمال موريتانيا، فيها مناجم الحديد قرب الزويرات.",
+    "en": "A region in northern Mauritania with the iron ore mines around Zouérat.",
+    "reviewed": false
+  },
+  "MR-12": {
+    "ar": "ولاية في غرب موريتانيا، مقرها أكجوجت ذات مناجم النحاس والذهب.",
+    "en": "A region in western Mauritania with its seat at Akjoujt, known for copper and gold mining.",
+    "reviewed": false
+  },
+  "MR-13": {
+    "ar": "إحدى ولايات العاصمة نواكشوط الثلاث، وتضم مقاطعة تفرغ زينة.",
+    "en": "One of the three regions of the capital, Nouakchott, including the Tevragh Zeina district.",
+    "reviewed": false
+  },
+  "MR-14": {
+    "ar": "إحدى ولايات العاصمة نواكشوط الثلاث، في شمالها.",
+    "en": "One of the three regions of the capital, Nouakchott, covering its north.",
+    "reviewed": false
+  },
+  "MR-15": {
+    "ar": "إحدى ولايات العاصمة نواكشوط الثلاث، في جنوبها.",
+    "en": "One of the three regions of the capital, Nouakchott, covering its south.",
+    "reviewed": false
+  },
+  "DZ-01": {
+    "ar": "ولاية صحراوية في جنوب غرب الجزائر، تشتهر بقصور توات ونظام الفقارات للري.",
+    "en": "A Saharan province in southwestern Algeria, known for the ksour of Touat and the foggara irrigation channels.",
+    "reviewed": false
+  },
+  "DZ-02": {
+    "ar": "ولاية في سهل وادي الشلف شمال غرب الجزائر.",
+    "en": "A province in the Chelif valley in northwestern Algeria.",
+    "reviewed": false
+  },
+  "DZ-03": {
+    "ar": "ولاية عند بوابة الصحراء جنوب الأطلس الصحراوي، مقرها الأغواط.",
+    "en": "A province at the gateway to the Sahara, south of the Saharan Atlas, with its seat at Laghouat.",
+    "reviewed": false
+  },
+  "DZ-04": {
+    "ar": "ولاية في الهضاب العليا شرق الجزائر تكثر فيها السبخات.",
+    "en": "A province on the high plateaus of eastern Algeria, dotted with salt lakes.",
+    "reviewed": false
+  },
+  "DZ-05": {
+    "ar": "ولاية في جبال الأوراس، وفيها آثار تيمقاد الرومانية المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A province in the Aurès Mountains, home to the Roman ruins of Timgad, a World Heritage site.",
+    "reviewed": false
+  },
+  "DZ-06": {
+    "ar": "ولاية ساحلية في منطقة القبائل، فيها حظيرة قورايا الوطنية.",
+    "en": "A coastal province in Kabylie, home to Gouraya National Park.",
+    "reviewed": false
+  },
+  "DZ-07": {
+    "ar": "ولاية عند بوابة الصحراء، تلقب بلؤلؤة الزيبان وتشتهر بالنخيل.",
+    "en": "A province at the gateway to the Sahara, nicknamed the pearl of the Ziban and known for its date palms.",
+    "reviewed": false
+  },
+  "DZ-08": {
+    "ar": "ولاية صحراوية في جنوب غرب الجزائر قرب الحدود المغربية.",
+    "en": "A Saharan province in southwestern Algeria near the Moroccan border.",
+    "reviewed": false
+  },
+  "DZ-09": {
+    "ar": "ولاية في سهل متيجة جنوب العاصمة، وتلقب البليدة بمدينة الورود.",
+    "en": "A province on the Mitidja plain south of Algiers; Blida is nicknamed the city of roses.",
+    "reviewed": false
+  },
+  "DZ-10": {
+    "ar": "ولاية جنوب جبال جرجرة شرق العاصمة.",
+    "en": "A province south of the Djurdjura mountains, east of Algiers.",
+    "reviewed": false
+  },
+  "DZ-11": {
+    "ar": "ولاية صحراوية في أقصى الجنوب، فيها جبال الهقار وقمة الأسكرام.",
+    "en": "A Saharan province in the far south, home to the Hoggar Mountains and Assekrem.",
+    "reviewed": false
+  },
+  "DZ-12": {
+    "ar": "ولاية في شرق الجزائر تحد تونس، وتضم آثاراً رومانية.",
+    "en": "A province in eastern Algeria bordering Tunisia, with Roman remains.",
+    "reviewed": false
+  },
+  "DZ-13": {
+    "ar": "ولاية في شمال غرب الجزائر تحد المغرب، كانت تلمسان عاصمة الدولة الزيانية وفيها جامعها الكبير.",
+    "en": "A province in northwestern Algeria bordering Morocco; Tlemcen was the Zayyanid capital and has a great mosque.",
+    "reviewed": false
+  },
+  "DZ-14": {
+    "ar": "ولاية في الهضاب العليا غرب الجزائر، تشتهر بتربية الخيول.",
+    "en": "A province on the high plateaus of western Algeria, known for horse breeding.",
+    "reviewed": false
+  },
+  "DZ-15": {
+    "ar": "ولاية جبلية في قلب منطقة القبائل، تضم جبال جرجرة.",
+    "en": "A mountainous province in the heart of Kabylie, including the Djurdjura range.",
+    "reviewed": false
+  },
+  "DZ-16": {
+    "ar": "ولاية العاصمة الجزائر، وفيها حي القصبة المسجّل في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The province of the capital, Algiers, home to the Casbah, a World Heritage site.",
+    "reviewed": false
+  },
+  "DZ-17": {
+    "ar": "ولاية في الهضاب العليا وسط الجزائر، يغلب عليها الرعي.",
+    "en": "A province on the high plateaus of central Algeria, mostly pastoral.",
+    "reviewed": false
+  },
+  "DZ-18": {
+    "ar": "ولاية ساحلية في شرق الجزائر تشتهر بكورنيشها.",
+    "en": "A coastal province in eastern Algeria known for its corniche.",
+    "reviewed": false
+  },
+  "DZ-19": {
+    "ar": "ولاية في الهضاب العليا شرق الجزائر، وفيها آثار جميلة المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A province on the high plains of eastern Algeria, home to the ruins of Djemila, a World Heritage site.",
+    "reviewed": false
+  },
+  "DZ-20": {
+    "ar": "ولاية في الهضاب الغربية تشتهر بينابيعها.",
+    "en": "A province on the western high plateaus, known for its springs.",
+    "reviewed": false
+  },
+  "DZ-21": {
+    "ar": "ولاية ساحلية في شرق الجزائر، فيها ميناء ومنطقة بتروكيمياوية.",
+    "en": "A coastal province in eastern Algeria with a port and petrochemical industry.",
+    "reviewed": false
+  },
+  "DZ-22": {
+    "ar": "ولاية داخلية في شمال غرب الجزائر، مقرها سيدي بلعباس.",
+    "en": "An inland province in northwestern Algeria, with its seat at Sidi Bel Abbès.",
+    "reviewed": false
+  },
+  "DZ-23": {
+    "ar": "ولاية ساحلية في شرق الجزائر، فيها آثار هيبون القديمة.",
+    "en": "A coastal province in eastern Algeria, home to the ruins of ancient Hippo Regius.",
+    "reviewed": false
+  },
+  "DZ-24": {
+    "ar": "ولاية في شرق الجزائر تشتهر بحمّاماتها المعدنية مثل حمام دباغ.",
+    "en": "A province in eastern Algeria known for its hot springs, such as Hammam Debagh.",
+    "reviewed": false
+  },
+  "DZ-25": {
+    "ar": "ولاية مدينة قسنطينة، مدينة الجسور المعلقة فوق وادي الرمال.",
+    "en": "The province of Constantine, the city of bridges spanning the Rhumel gorge.",
+    "reviewed": false
+  },
+  "DZ-26": {
+    "ar": "ولاية في الأطلس التلي جنوب العاصمة.",
+    "en": "A province in the Tell Atlas south of Algiers.",
+    "reviewed": false
+  },
+  "DZ-27": {
+    "ar": "ولاية ساحلية في غرب الجزائر.",
+    "en": "A coastal province in western Algeria.",
+    "reviewed": false
+  },
+  "DZ-28": {
+    "ar": "ولاية في حوض الحضنة، وفيها قلعة بني حماد المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A province in the Hodna basin, home to the Qal'a of Beni Hammad, a World Heritage site.",
+    "reviewed": false
+  },
+  "DZ-29": {
+    "ar": "ولاية زراعية في غرب الجزائر، ارتبطت بالأمير عبد القادر.",
+    "en": "A farming province in western Algeria, associated with Emir Abdelkader.",
+    "reviewed": false
+  },
+  "DZ-30": {
+    "ar": "ولاية صحراوية فيها حقل حاسي مسعود النفطي.",
+    "en": "A Saharan province home to the Hassi Messaoud oil field.",
+    "reviewed": false
+  },
+  "DZ-31": {
+    "ar": "ولاية ثاني مدن الجزائر وميناؤها الكبير على البحر المتوسط.",
+    "en": "The province of Algeria's second city and major Mediterranean port.",
+    "reviewed": false
+  },
+  "DZ-32": {
+    "ar": "ولاية في السهوب العليا جنوب غرب الجزائر.",
+    "en": "A province on the high steppes of southwestern Algeria.",
+    "reviewed": false
+  },
+  "DZ-33": {
+    "ar": "ولاية صحراوية في جنوب شرق الجزائر تحد ليبيا، وفيها حقول غاز.",
+    "en": "A Saharan province in southeastern Algeria bordering Libya, with gas fields.",
+    "reviewed": false
+  },
+  "DZ-34": {
+    "ar": "ولاية في الهضاب العليا شرق الجزائر، تشتهر بصناعة الإلكترونيات.",
+    "en": "A province on the eastern high plains, known for electronics manufacturing.",
+    "reviewed": false
+  },
+  "DZ-35": {
+    "ar": "ولاية ساحلية شرق العاصمة.",
+    "en": "A coastal province east of Algiers.",
+    "reviewed": false
+  },
+  "DZ-36": {
+    "ar": "أقصى الولايات الساحلية شرقاً، تحد تونس، وفيها حظيرة القالة الوطنية.",
+    "en": "The easternmost coastal province, bordering Tunisia, home to El Kala National Park.",
+    "reviewed": false
+  },
+  "DZ-37": {
+    "ar": "ولاية في أقصى جنوب غرب الجزائر، وفيها منجم غار جبيلات للحديد.",
+    "en": "A province in Algeria's far southwest, home to the Gara Djebilet iron ore deposit.",
+    "reviewed": false
+  },
+  "DZ-38": {
+    "ar": "ولاية في جبال الونشريس.",
+    "en": "A province in the Ouarsenis mountains.",
+    "reviewed": false
+  },
+  "DZ-39": {
+    "ar": "ولاية في منطقة سوف، تلقب الوادي بمدينة الألف قبة، وتقع على العرق الشرقي الكبير.",
+    "en": "A province in the Souf region; El Oued is called the city of a thousand domes and sits on the Grand Erg Oriental.",
+    "reviewed": false
+  },
+  "DZ-40": {
+    "ar": "ولاية في شرق جبال الأوراس.",
+    "en": "A province in the eastern Aurès Mountains.",
+    "reviewed": false
+  },
+  "DZ-41": {
+    "ar": "ولاية في شرق الجزائر قرب تونس، وفيها طاغست مسقط رأس القديس أوغسطين.",
+    "en": "A province in eastern Algeria near Tunisia; ancient Thagaste, birthplace of Saint Augustine, was here.",
+    "reviewed": false
+  },
+  "DZ-42": {
+    "ar": "ولاية ساحلية غرب العاصمة، وآثار تيبازة الرومانية فيها مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A coastal province west of Algiers; the Roman ruins of Tipasa are a World Heritage site.",
+    "reviewed": false
+  },
+  "DZ-43": {
+    "ar": "ولاية في شرق الجزائر، فيها سد بني هارون أكبر سدود البلاد.",
+    "en": "A province in eastern Algeria, home to the Beni Haroun Dam, the country's largest.",
+    "reviewed": false
+  },
+  "DZ-44": {
+    "ar": "ولاية في سهل وادي الشلف.",
+    "en": "A province in the Chelif valley.",
+    "reviewed": false
+  },
+  "DZ-45": {
+    "ar": "ولاية في الهضاب العليا الغربية تحد المغرب.",
+    "en": "A province on the western high plateaus, bordering Morocco.",
+    "reviewed": false
+  },
+  "DZ-46": {
+    "ar": "ولاية ساحلية في شمال غرب الجزائر.",
+    "en": "A coastal province in northwestern Algeria.",
+    "reviewed": false
+  },
+  "DZ-47": {
+    "ar": "ولاية وادي ميزاب، ومدنه القديمة مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The province of the M'zab Valley, whose old towns are a World Heritage site.",
+    "reviewed": false
+  },
+  "DZ-48": {
+    "ar": "ولاية في سهل وادي الشلف غرب الجزائر.",
+    "en": "A province on the Chelif plain in western Algeria.",
+    "reviewed": false
+  },
+  "DZ-49": {
+    "ar": "ولاية أُنشئت عام ٢٠١٩ في منطقة قورارة، تشتهر قصورها بلونها الأحمر.",
+    "en": "A province created in 2019 in the Gourara region, known for its red ksour.",
+    "reviewed": false
+  },
+  "DZ-50": {
+    "ar": "ولاية صحراوية في أقصى الجنوب تحد مالي، أُنشئت عام ٢٠١٩.",
+    "en": "A Saharan province in the far south bordering Mali, created in 2019.",
+    "reviewed": false
+  },
+  "DZ-51": {
+    "ar": "ولاية أُنشئت عام ٢٠١٩ في منطقة الزيبان.",
+    "en": "A province created in 2019 in the Ziban region.",
+    "reviewed": false
+  },
+  "DZ-52": {
+    "ar": "ولاية أُنشئت عام ٢٠١٩ في وادي الساورة.",
+    "en": "A province created in 2019 in the Saoura valley.",
+    "reviewed": false
+  },
+  "DZ-53": {
+    "ar": "ولاية صحراوية أُنشئت عام ٢٠١٩ في منطقة تيديكلت.",
+    "en": "A Saharan province created in 2019 in the Tidikelt region.",
+    "reviewed": false
+  },
+  "DZ-54": {
+    "ar": "ولاية صحراوية في أقصى الجنوب تحد النيجر، أُنشئت عام ٢٠١٩.",
+    "en": "A Saharan province in the far south bordering Niger, created in 2019.",
+    "reviewed": false
+  },
+  "DZ-55": {
+    "ar": "ولاية أُنشئت عام ٢٠١٩، مقرها تقرت كبرى مدن وادي ريغ.",
+    "en": "A province created in 2019 with its seat at Touggourt, the main town of the Oued Righ.",
+    "reviewed": false
+  },
+  "DZ-56": {
+    "ar": "ولاية أُنشئت عام ٢٠١٩، وفيها طاسيلي ناجر بنقوشها الصخرية المسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A province created in 2019, home to the Tassili n'Ajjer and its rock art, a World Heritage site.",
+    "reviewed": false
+  },
+  "DZ-57": {
+    "ar": "ولاية واحات في وادي ريغ أُنشئت عام ٢٠١٩.",
+    "en": "An oasis province in the Oued Righ, created in 2019.",
+    "reviewed": false
+  },
+  "DZ-58": {
+    "ar": "ولاية صحراوية أُنشئت عام ٢٠١٩.",
+    "en": "A Saharan province created in 2019.",
+    "reviewed": false
+  },
+  "SO-BN": {
+    "ar": "إقليم العاصمة مقديشو على ساحل المحيط الهندي.",
+    "en": "The capital region of Mogadishu, on the Indian Ocean coast.",
+    "reviewed": false
+  },
+  "SO-AW": {
+    "ar": "إقليم في أقصى شمال غرب الصومال يحد جيبوتي وإثيوبيا، مقره بورما، وفيه ميناء زيلع التاريخي.",
+    "en": "A region in Somalia's far northwest bordering Djibouti and Ethiopia, with its seat at Borama; the historic port of Zeila is here.",
+    "reviewed": false
+  },
+  "SO-WO": {
+    "ar": "إقليم في شمال الصومال، فيه مدينة هرجيسا وميناء بربرة، ونقوش لاس جيل الصخرية.",
+    "en": "A region in northern Somalia with the city of Hargeisa, the port of Berbera and the Laas Geel rock art.",
+    "reviewed": false
+  },
+  "SO-TO": {
+    "ar": "إقليم في شمال الصومال، مقره برعو.",
+    "en": "A region in northern Somalia, with its seat at Burao.",
+    "reviewed": false
+  },
+  "SO-SO": {
+    "ar": "إقليم داخلي في شمال الصومال، مقره لاسعانود.",
+    "en": "An inland region in northern Somalia, with its seat at Las Anod.",
+    "reviewed": false
+  },
+  "SO-SA": {
+    "ar": "إقليم على ساحل خليج عدن، فيه جبال كال مادو، ومقره عيرجابو.",
+    "en": "A region on the Gulf of Aden coast with the Cal Madow mountains; its seat is Erigavo.",
+    "reviewed": false
+  },
+  "SO-BR": {
+    "ar": "إقليم في أقصى شمال شرق الصومال، فيه رأس جردفوي طرف القرن الأفريقي وميناء بوصاصو.",
+    "en": "A region in Somalia's far northeast, home to Cape Guardafui at the tip of the Horn of Africa and the port of Bosaso.",
+    "reviewed": false
+  },
+  "SO-NU": {
+    "ar": "إقليم في شمال شرق الصومال، مقره جروي.",
+    "en": "A region in northeastern Somalia, with its seat at Garowe.",
+    "reviewed": false
+  },
+  "SO-MU": {
+    "ar": "إقليم في وسط الصومال، مقره جالكعيو.",
+    "en": "A region in central Somalia, with its seat at Galkayo.",
+    "reviewed": false
+  },
+  "SO-GA": {
+    "ar": "إقليم في وسط الصومال، مقره طوسمريب.",
+    "en": "A region in central Somalia, with its seat at Dhusamareb.",
+    "reviewed": false
+  },
+  "SO-HI": {
+    "ar": "إقليم على نهر شبيلي، مقره بلدوين.",
+    "en": "A region on the Shabelle River, with its seat at Beledweyne.",
+    "reviewed": false
+  },
+  "SO-SD": {
+    "ar": "إقليم زراعي على نهر شبيلي شمال مقديشو، مقره جوهر.",
+    "en": "A farming region on the Shabelle River north of Mogadishu, with its seat at Jowhar.",
+    "reviewed": false
+  },
+  "SO-SH": {
+    "ar": "إقليم ساحلي جنوب مقديشو يشتهر بزراعة الموز، مقره مركا.",
+    "en": "A coastal region south of Mogadishu known for banana farming, with its seat at Merca.",
+    "reviewed": false
+  },
+  "SO-BY": {
+    "ar": "إقليم زراعي في جنوب الصومال، مقره بيدوا.",
+    "en": "A farming region in southern Somalia, with its seat at Baidoa.",
+    "reviewed": false
+  },
+  "SO-BK": {
+    "ar": "إقليم في جنوب غرب الصومال يحد إثيوبيا، مقره حدر.",
+    "en": "A region in southwestern Somalia bordering Ethiopia, with its seat at Hudur.",
+    "reviewed": false
+  },
+  "SO-GE": {
+    "ar": "إقليم في جنوب غرب الصومال يحد كينيا وإثيوبيا، ويجري فيه نهر جوبا.",
+    "en": "A region in southwestern Somalia bordering Kenya and Ethiopia, crossed by the Juba River.",
+    "reviewed": false
+  },
+  "SO-JD": {
+    "ar": "إقليم على نهر جوبا في جنوب الصومال، مقره بوالي.",
+    "en": "A region on the Juba River in southern Somalia, with its seat at Bu'aale.",
+    "reviewed": false
+  },
+  "SO-JH": {
+    "ar": "أقصى أقاليم الصومال جنوباً، يحد كينيا، وفيه ميناء كسمايو.",
+    "en": "Somalia's southernmost region, bordering Kenya, home to the port of Kismayo.",
+    "reviewed": false
+  },
+  "DJ-DJ": {
+    "ar": "منطقة مدينة جيبوتي العاصمة على خليج تاجورة.",
+    "en": "The region of the capital, Djibouti city, on the Gulf of Tadjoura.",
+    "reviewed": false
+  },
+  "DJ-AR": {
+    "ar": "إقليم غرب العاصمة أُنشئ عام ٢٠٠٣، مقره عرتا.",
+    "en": "A region west of the capital created in 2003, with its seat at Arta.",
+    "reviewed": false
+  },
+  "DJ-AS": {
+    "ar": "إقليم في جنوب جيبوتي يحد إثيوبيا والصومال، مقره علي صبيح.",
+    "en": "A region in southern Djibouti bordering Ethiopia and Somalia, with its seat at Ali Sabieh.",
+    "reviewed": false
+  },
+  "DJ-DI": {
+    "ar": "إقليم في جنوب غرب جيبوتي، فيه بحيرة أبي بمداخنها الكلسية.",
+    "en": "A region in southwestern Djibouti, home to Lake Abbe and its limestone chimneys.",
+    "reviewed": false
+  },
+  "DJ-TA": {
+    "ar": "إقليم شمال خليج تاجورة، مقره مدينة تاجورة التاريخية، وتقع بحيرة عسل أخفض نقطة في أفريقيا على مقربة منه.",
+    "en": "A region north of the Gulf of Tadjoura with its seat at the historic town of Tadjoura; Lake Assal, the lowest point in Africa, lies nearby.",
+    "reviewed": false
+  },
+  "DJ-OB": {
+    "ar": "أقصى أقاليم جيبوتي شمالاً، يحد إريتريا، مقره أوبوك.",
+    "en": "Djibouti's northernmost region, bordering Eritrea, with its seat at Obock.",
+    "reviewed": false
+  },
+  "KM-G": {
+    "ar": "أكبر جزر القمر، فيها العاصمة موروني وبركان كارتالا.",
+    "en": "The largest island of the Comoros, home to the capital Moroni and the Karthala volcano.",
+    "reviewed": false
+  },
+  "KM-A": {
+    "ar": "جزيرة في جزر القمر، مقرها موتسامودو، وتشتهر بزراعة زهرة اليلانغ يلانغ.",
+    "en": "An island of the Comoros with its seat at Mutsamudu, known for growing ylang-ylang flowers.",
+    "reviewed": false
+  },
+  "KM-M": {
+    "ar": "أصغر الجزر الثلاث، تشتهر بمحميتها البحرية وسلاحفها.",
+    "en": "The smallest of the three islands, known for its marine park and turtles.",
+    "reviewed": false
+  },
+  "c292223": {
+    "ar": "أكبر مدن الإمارات ومركز عالمي للتجارة والطيران، وفيها برج خليفة.",
+    "en": "The UAE's largest city and a global hub for trade and aviation, home to the Burj Khalifa.",
+    "reviewed": false
+  },
+  "c292672": {
+    "ar": "عاصمة إمارة الشارقة، وتعرف باهتمامها بالثقافة والمتاحف.",
+    "en": "The capital of the emirate of Sharjah, known for its focus on culture and museums.",
+    "reviewed": false
+  },
+  "c292913": {
+    "ar": "مدينة واحات في إمارة أبوظبي قرب حدود عمان، ومواقعها الأثرية مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "An oasis city in Abu Dhabi emirate near the Omani border; its archaeological sites are World Heritage sites.",
+    "reviewed": false
+  },
+  "c7648070": {
+    "ar": "ضاحية كبيرة جنوب غرب مدينة جيبوتي.",
+    "en": "A large suburb to the southwest of Djibouti city.",
+    "reviewed": false
+  },
+  "c2485926": {
+    "ar": "ثاني مدن الجزائر وميناء كبير على البحر المتوسط، وهي مهد موسيقى الراي.",
+    "en": "Algeria's second city and a major Mediterranean port, the birthplace of raï music.",
+    "reviewed": false
+  },
+  "c347497": {
+    "ar": "مدينة في وسط دلتا النيل، فيها مسجد السيد البدوي.",
+    "en": "A city in the central Nile Delta, home to the mosque of Sayyid al-Badawi.",
+    "reviewed": false
+  },
+  "c349076": {
+    "ar": "مدينة صناعية كبيرة شمال القاهرة في محافظة القليوبية.",
+    "en": "A large industrial city just north of Cairo, in Qalyubia Governorate.",
+    "reviewed": false
+  },
+  "c353229": {
+    "ar": "مدينة صناعية جديدة شرق القاهرة، تحمل اسم يوم العبور في حرب ١٩٧٣.",
+    "en": "A new industrial city east of Cairo, named after the crossing day of the 1973 war.",
+    "reviewed": false
+  },
+  "c358619": {
+    "ar": "مدينة عند المدخل الشمالي لقناة السويس على البحر المتوسط.",
+    "en": "A city at the northern entrance of the Suez Canal, on the Mediterranean.",
+    "reviewed": false
+  },
+  "c359783": {
+    "ar": "كبرى مدن صعيد مصر الأوسط على نهر النيل.",
+    "en": "The largest city of Middle Egypt, on the Nile.",
+    "reviewed": false
+  },
+  "c359796": {
+    "ar": "مدينة عند المدخل الجنوبي لقناة السويس على خليج السويس.",
+    "en": "A city at the southern entrance of the Suez Canal, on the Gulf of Suez.",
+    "reviewed": false
+  },
+  "c360761": {
+    "ar": "مدينة في شمال شرق الدلتا على فرع دمياط، مقر محافظة الدقهلية.",
+    "en": "A city in the northeastern Delta on the Damietta branch of the Nile, seat of Dakahlia Governorate.",
+    "reviewed": false
+  },
+  "c360829": {
+    "ar": "مدينة في وسط الدلتا، من أكبر مراكز صناعة النسيج في مصر.",
+    "en": "A city in the central Delta and one of Egypt's largest textile centres.",
+    "reviewed": false
+  },
+  "c360995": {
+    "ar": "مدينة على الضفة الغربية للنيل مقابل القاهرة، وعلى أطرافها أهرامات الجيزة وأبو الهول.",
+    "en": "A city on the Nile's west bank opposite Cairo, with the pyramids of Giza and the Sphinx on its edge.",
+    "reviewed": false
+  },
+  "c361058": {
+    "ar": "ثاني مدن مصر وميناؤها الأكبر على البحر المتوسط، أسسها الإسكندر الأكبر، وفيها مكتبة الإسكندرية.",
+    "en": "Egypt's second city and largest Mediterranean port, founded by Alexander the Great and home to the Bibliotheca Alexandrina.",
+    "reviewed": false
+  },
+  "c361320": {
+    "ar": "مدينة في منخفض الفيوم من أقدم مدن مصر.",
+    "en": "A city in the Faiyum depression and one of the oldest cities in Egypt.",
+    "reviewed": false
+  },
+  "c7799991": {
+    "ar": "مدينة حديثة أُنشئت شرق القاهرة لتخفيف الزحام عن العاصمة.",
+    "en": "A modern city built east of Cairo to ease crowding in the capital.",
+    "reviewed": false
+  },
+  "c100077": {
+    "ar": "مدينة على الأطراف الغربية لبغداد.",
+    "en": "A town on the western edge of Baghdad.",
+    "reviewed": false
+  },
+  "c7802746": {
+    "ar": "منطقة كبيرة في شرق بغداد، من أكثف أحياء العاصمة سكاناً.",
+    "en": "A large district in eastern Baghdad, one of the capital's most densely populated areas.",
+    "reviewed": false
+  },
+  "c94787": {
+    "ar": "مدينة في شمال العراق غنية بالنفط، ومن معالمها قلعتها القديمة.",
+    "en": "An oil-rich city in northern Iraq; its old citadel is a landmark.",
+    "reviewed": false
+  },
+  "c94824": {
+    "ar": "مدينة مقدسة فيها مرقدا الإمام الحسين والعباس، وتقصدها أعداد كبيرة من الزوار.",
+    "en": "A holy city with the shrines of Imam Husayn and al-Abbas, visited by large numbers of pilgrims.",
+    "reviewed": false
+  },
+  "c95446": {
+    "ar": "عاصمة إقليم كردستان العراق، وقلعتها من أقدم المواقع المأهولة باستمرار ومسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The capital of Iraq's Kurdistan Region; its citadel is among the oldest continuously inhabited sites and a World Heritage site.",
+    "reviewed": false
+  },
+  "c98463": {
+    "ar": "مدينة في إقليم كردستان العراق، تعرف بأنها مركز ثقافي.",
+    "en": "A city in Iraq's Kurdistan Region, known as a cultural centre.",
+    "reviewed": false
+  },
+  "c98717": {
+    "ar": "مركز محافظة الأنبار على نهر الفرات غرب بغداد.",
+    "en": "The seat of Anbar Governorate, on the Euphrates west of Baghdad.",
+    "reviewed": false
+  },
+  "c98854": {
+    "ar": "مدينة على نهر الفرات في جنوب العراق، قرب آثار أور.",
+    "en": "A city on the Euphrates in southern Iraq, near the ruins of Ur.",
+    "reviewed": false
+  },
+  "c98860": {
+    "ar": "مدينة مقدسة فيها مرقد الإمام علي بن أبي طالب ومقبرة وادي السلام، وهي مركز للعلوم الدينية.",
+    "en": "A holy city with the shrine of Imam Ali ibn Abi Talib and the Wadi al-Salam cemetery, and a centre of religious learning.",
+    "reviewed": false
+  },
+  "c99072": {
+    "ar": "ثاني مدن العراق على نهر دجلة، تقع مقابل آثار نينوى، وتشتهر بالجامع النوري ومنارته الحدباء.",
+    "en": "Iraq's second city on the Tigris, opposite the ruins of Nineveh, known for the al-Nuri Mosque and its leaning minaret.",
+    "reviewed": false
+  },
+  "c99347": {
+    "ar": "مدينة على شط الحلة قرب آثار بابل.",
+    "en": "A city on a branch of the Euphrates near the ruins of Babylon.",
+    "reviewed": false
+  },
+  "c99532": {
+    "ar": "ميناء العراق الرئيسي على شط العرب، وتشتهر بنخيلها.",
+    "en": "Iraq's main port, on the Shatt al-Arab, known for its date palms.",
+    "reviewed": false
+  },
+  "c99608": {
+    "ar": "مدينة على نهر دجلة في جنوب شرق العراق قرب الأهوار.",
+    "en": "A city on the Tigris in southeastern Iraq near the marshes.",
+    "reviewed": false
+  },
+  "c248946": {
+    "ar": "ثاني مدن الأردن في الشمال، وفيها جامعة اليرموك.",
+    "en": "Jordan's second city, in the north, home to Yarmouk University.",
+    "reviewed": false
+  },
+  "c250090": {
+    "ar": "مدينة صناعية شمال شرق عمّان.",
+    "en": "An industrial city northeast of Amman.",
+    "reviewed": false
+  },
+  "c285839": {
+    "ar": "مدينة في جنوب الكويت هي مركز صناعة النفط.",
+    "en": "A city in southern Kuwait at the centre of the oil industry.",
+    "reviewed": false
+  },
+  "c88319": {
+    "ar": "ثاني مدن ليبيا وأكبر مدن الشرق الليبي على البحر المتوسط.",
+    "en": "Libya's second city and the largest city in the east, on the Mediterranean.",
+    "reviewed": false
+  },
+  "c2530335": {
+    "ar": "مدينة على مضيق جبل طارق، بوابة المغرب نحو أوروبا، وفيها ميناء طنجة المتوسط.",
+    "en": "A city on the Strait of Gibraltar, Morocco's gateway to Europe, served by the Tanger Med port.",
+    "reviewed": false
+  },
+  "c2537763": {
+    "ar": "مدينة مقابل الرباط على الضفة الأخرى لنهر أبي رقراق.",
+    "en": "A city facing Rabat across the Bou Regreg river.",
+    "reviewed": false
+  },
+  "c2540483": {
+    "ar": "كبرى مدن شرق المغرب قرب الحدود الجزائرية.",
+    "en": "The largest city of eastern Morocco, near the Algerian border.",
+    "reviewed": false
+  },
+  "c2542715": {
+    "ar": "عاصمة المولى إسماعيل التاريخية، ومدينتها العتيقة مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The historic capital of Moulay Ismail; its old city is a World Heritage site.",
+    "reviewed": false
+  },
+  "c2542997": {
+    "ar": "المدينة الحمراء، عاصمة المرابطين والموحدين، وفيها ساحة جامع الفنا وصومعة الكتبية.",
+    "en": "The Red City, capital of the Almoravids and Almohads, home to Jemaa el-Fnaa square and the Koutoubia minaret.",
+    "reviewed": false
+  },
+  "c2548885": {
+    "ar": "أقدم العواصم الإمبراطورية في المغرب، وفيها جامعة القرويين، ومدينتها العتيقة مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The oldest of Morocco's imperial capitals, home to al-Qarawiyyin; its old city is a World Heritage site.",
+    "reviewed": false
+  },
+  "c2553604": {
+    "ar": "أكبر مدن المغرب وعاصمته الاقتصادية، وفيها مسجد الحسن الثاني على المحيط الأطلسي.",
+    "en": "Morocco's largest city and economic capital, home to the Hassan II Mosque on the Atlantic.",
+    "reviewed": false
+  },
+  "c2561668": {
+    "ar": "مدينة سياحية على ساحل المحيط الأطلسي في جنوب المغرب، أعيد بناؤها بعد زلزال ١٩٦٠.",
+    "en": "A seaside resort on Morocco's southern Atlantic coast, rebuilt after the 1960 earthquake.",
+    "reviewed": false
+  },
+  "c281133": {
+    "ar": "من أقدم مدن العالم على ساحل البحر المتوسط، وكانت محطة على طرق التجارة القديمة.",
+    "en": "One of the world's oldest cities, on the Mediterranean coast, and a stop on ancient trade routes.",
+    "reviewed": false
+  },
+  "c101628": {
+    "ar": "مدينة في شمال غرب السعودية، ومن معالمها قلعة تبوك.",
+    "en": "A city in northwestern Saudi Arabia; Tabuk Castle is one of its landmarks.",
+    "reviewed": false
+  },
+  "c101760": {
+    "ar": "حي كبير في المدينة المنورة.",
+    "en": "A large district of Madinah.",
+    "reviewed": false
+  },
+  "c104515": {
+    "ar": "أقدس مدن الإسلام، فيها المسجد الحرام والكعبة المشرفة، ويقصدها المسلمون للحج والعمرة.",
+    "en": "Islam's holiest city, home to the Masjid al-Haram and the Kaaba; Muslims travel here for Hajj and Umrah.",
+    "reviewed": false
+  },
+  "c105343": {
+    "ar": "ميناء السعودية الرئيسي على البحر الأحمر وبوابة الحجاج إلى مكة، ومنطقة جدة التاريخية مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "Saudi Arabia's main Red Sea port and the gateway for pilgrims to Makkah; Historic Jeddah is a World Heritage site.",
+    "reviewed": false
+  },
+  "c107304": {
+    "ar": "مركز منطقة القصيم، ويشتهر بسوق التمور.",
+    "en": "The seat of Al-Qassim region, known for its date market.",
+    "reviewed": false
+  },
+  "c107968": {
+    "ar": "مدينة جبلية قرب مكة تشتهر بالورد واعتدال مناخها صيفاً.",
+    "en": "A mountain city near Makkah known for its roses and mild summer climate.",
+    "reviewed": false
+  },
+  "c109223": {
+    "ar": "ثاني أقدس مدن الإسلام، فيها المسجد النبوي، وإليها هاجر النبي محمد ﷺ.",
+    "en": "Islam's second holiest city, home to the Prophet's Mosque; the Prophet Muhammad migrated here.",
+    "reviewed": false
+  },
+  "c109571": {
+    "ar": "مدينة في واحة الأحساء، وواحة الأحساء مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A city in the Al-Ahsa oasis, which is a World Heritage site.",
+    "reviewed": false
+  },
+  "c110336": {
+    "ar": "مركز المنطقة الشرقية على الخليج العربي، قرب منشآت النفط الكبرى.",
+    "en": "The seat of the Eastern Province on the Arabian Gulf, near major oil facilities.",
+    "reviewed": false
+  },
+  "c365137": {
+    "ar": "أكبر مدن السودان على الضفة الغربية للنيل مقابل الخرطوم، وفيها قبة المهدي.",
+    "en": "Sudan's largest city, on the Nile's west bank opposite Khartoum, home to the Mahdi's tomb.",
+    "reviewed": false
+  },
+  "c372753": {
+    "ar": "مدينة في شرق السودان عند سفح جبال التاكا.",
+    "en": "A city in eastern Sudan at the foot of the Taka Mountains.",
+    "reviewed": false
+  },
+  "c377039": {
+    "ar": "ميناء السودان الرئيسي على البحر الأحمر.",
+    "en": "Sudan's main port, on the Red Sea.",
+    "reviewed": false
+  },
+  "c379251": {
+    "ar": "إحدى مدن العاصمة المثلثة على الضفة الشمالية للنيل الأزرق.",
+    "en": "One of the three cities of the capital, on the north bank of the Blue Nile.",
+    "reviewed": false
+  },
+  "c64013": {
+    "ar": "ميناء على خليج عدن في شمال شرق الصومال.",
+    "en": "A port on the Gulf of Aden in northeastern Somalia.",
+    "reviewed": false
+  },
+  "c169577": {
+    "ar": "ثالث مدن سوريا على نهر العاصي، وفيها جامع خالد بن الوليد.",
+    "en": "Syria's third city, on the Orontes, home to the Khalid ibn al-Walid Mosque.",
+    "reviewed": false
+  },
+  "c170017": {
+    "ar": "مدينة على نهر العاصي تشتهر بنواعيرها الخشبية.",
+    "en": "A city on the Orontes River famous for its wooden waterwheels (norias).",
+    "reviewed": false
+  },
+  "c170063": {
+    "ar": "من أقدم المدن المأهولة في العالم، ومدينتها القديمة وقلعتها مسجّلتان في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "One of the oldest inhabited cities in the world; its old city and citadel are a World Heritage site.",
+    "reviewed": false
+  },
+  "c173576": {
+    "ar": "ميناء سوريا الرئيسي على البحر المتوسط.",
+    "en": "Syria's main port, on the Mediterranean.",
+    "reviewed": false
+  },
+  "c415189": {
+    "ar": "ميناء تاريخي على خليج عدن، يقع حي كريتر فيه داخل فوهة بركان خامد.",
+    "en": "A historic port on the Gulf of Aden; its Crater district lies inside an extinct volcano.",
+    "reviewed": false
+  },
+  "c70225": {
+    "ar": "مدينة في المرتفعات الجنوبية الغربية لليمن عند سفح جبل صبر.",
+    "en": "A city in Yemen's southwestern highlands at the foot of Mount Sabir.",
+    "reviewed": false
+  },
+  "c74477": {
+    "ar": "مدينة في المرتفعات الوسطى الخضراء لليمن.",
+    "en": "A city in the green central highlands of Yemen.",
+    "reviewed": false
+  },
+  "c78754": {
+    "ar": "ميناء على بحر العرب ومركز محافظة حضرموت.",
+    "en": "A port on the Arabian Sea and the seat of Hadramaut Governorate.",
+    "reviewed": false
+  },
+  "c79415": {
+    "ar": "ميناء اليمن الرئيسي على البحر الأحمر في سهل تهامة.",
+    "en": "Yemen's main Red Sea port, on the Tihama plain.",
+    "reviewed": false
+  },
+  "c91597": {
+    "ar": "عاصمة العباسيين في القرن التاسع، تشتهر بمئذنتها الملوية، ومسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The Abbasid capital in the 9th century, famous for its spiral minaret (al-Malwiya) and a World Heritage site.",
+    "reviewed": false
+  },
+  "c99135": {
+    "ar": "مدينة تاريخية قرب النجف كانت عاصمة الإمام علي، وأعطت اسمها للخط الكوفي.",
+    "en": "A historic city near Najaf that was the capital of Imam Ali and gave its name to the Kufic script.",
+    "reviewed": false
+  },
+  "c285066": {
+    "ar": "من أقدم مدن فلسطين، وفيها الحرم الإبراهيمي، والبلدة القديمة مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "One of Palestine's oldest cities, home to the Ibrahimi Mosque; its old town is a World Heritage site.",
+    "reviewed": false
+  },
+  "c284315": {
+    "ar": "مدينة جنوب القدس فيها كنيسة المهد، وهي مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A town south of Al-Quds with the Church of the Nativity, a World Heritage site.",
+    "reviewed": false
+  },
+  "c282615": {
+    "ar": "مدينة بين جبلي عيبال وجرزيم، تشتهر بصابونها والكنافة النابلسية.",
+    "en": "A city between Mount Ebal and Mount Gerizim, famous for its soap and knafeh.",
+    "reviewed": false
+  },
+  "c284899": {
+    "ar": "من أقدم المدن المأهولة في العالم، تقع في غور الأردن قرب البحر الميت.",
+    "en": "One of the oldest inhabited cities in the world, in the Jordan Valley near the Dead Sea.",
+    "reviewed": false
+  },
+  "c295721": {
+    "ar": "مدينة ساحلية مسورة، فيها جامع الجزار، والبلدة القديمة مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A walled coastal city with the al-Jazzar Mosque; its old city is a World Heritage site.",
+    "reviewed": false
+  },
+  "c293253": {
+    "ar": "ميناء قديم على البحر المتوسط اشتهر ببرتقاله.",
+    "en": "An ancient Mediterranean port famous for its oranges.",
+    "reviewed": false
+  },
+  "c294098": {
+    "ar": "مدينة في الجليل، فيها كنيسة البشارة.",
+    "en": "A city in Galilee, home to the Church of the Annunciation.",
+    "reviewed": false
+  },
+  "c294801": {
+    "ar": "ميناء على خليج حيفا عند سفح جبل الكرمل.",
+    "en": "A port on Haifa Bay at the foot of Mount Carmel.",
+    "reviewed": false
+  },
+  "c163808": {
+    "ar": "واحة في بادية الشام كانت عاصمة مملكة زنوبيا، وآثارها مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A desert oasis that was the capital of Queen Zenobia's kingdom; its ruins are a World Heritage site.",
+    "reviewed": false
+  },
+  "c171126": {
+    "ar": "بلدة في حوران فيها مسرح روماني من أفضل المسارح حفظاً، وهي مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A town in the Hauran with one of the best-preserved Roman theatres, a World Heritage site.",
+    "reviewed": false
+  },
+  "c266826": {
+    "ar": "ثاني مدن لبنان على البحر المتوسط، تشتهر بأسواقها المملوكية وقلعتها.",
+    "en": "Lebanon's second city on the Mediterranean, known for its Mamluk souqs and citadel.",
+    "reviewed": false
+  },
+  "c273203": {
+    "ar": "من أقدم المدن المأهولة باستمرار في العالم، وهي مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "One of the oldest continuously inhabited cities in the world, and a World Heritage site.",
+    "reviewed": false
+  },
+  "c277130": {
+    "ar": "مدينة في البقاع فيها معابد رومانية ضخمة مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A city in the Beqaa with huge Roman temples, a World Heritage site.",
+    "reviewed": false
+  },
+  "c267008": {
+    "ar": "مدينة فينيقية قديمة على الساحل الجنوبي للبنان، وآثارها مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "An ancient Phoenician city on Lebanon's southern coast; its ruins are a World Heritage site.",
+    "reviewed": false
+  },
+  "c268064": {
+    "ar": "مدينة فينيقية قديمة على الساحل الجنوبي للبنان، ومن معالمها قلعة صيدا البحرية.",
+    "en": "An ancient Phoenician city on Lebanon's southern coast; the Sea Castle is one of its landmarks.",
+    "reviewed": false
+  },
+  "c248875": {
+    "ar": "مدينة في شمال الأردن تضم آثار مدينة جراسا الرومانية.",
+    "en": "A town in northern Jordan with the ruins of the Roman city of Gerasa.",
+    "reviewed": false
+  },
+  "c246008": {
+    "ar": "المدينة الوردية المنحوتة في الصخر، عاصمة الأنباط، ومن عجائب الدنيا السبع الجديدة.",
+    "en": "The rose-red city carved into rock, capital of the Nabataeans and one of the New Seven Wonders of the World.",
+    "reviewed": false
+  },
+  "c360502": {
+    "ar": "مدينة طيبة القديمة، فيها معابد الكرنك والأقصر ووادي الملوك.",
+    "en": "Ancient Thebes, home to the temples of Karnak and Luxor and the Valley of the Kings.",
+    "reviewed": false
+  },
+  "c359792": {
+    "ar": "أقصى مدن مصر جنوباً على النيل، قرب السد العالي ومعبد فيلة.",
+    "en": "Egypt's southernmost city on the Nile, near the High Dam and the temple of Philae.",
+    "reviewed": false
+  },
+  "c2553455": {
+    "ar": "بلدة جبلية في جبال الريف تشتهر بجدرانها الزرقاء.",
+    "en": "A mountain town in the Rif known for its blue-washed walls.",
+    "reviewed": false
+  },
+  "c2473449": {
+    "ar": "أول مدينة إسلامية في المغرب العربي، أسسها عقبة بن نافع، وفيها جامعه الكبير، وهي مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The first Islamic city in the Maghreb, founded by Uqba ibn Nafi and home to his Great Mosque; it is a World Heritage site.",
+    "reviewed": false
+  },
+  "c2467454": {
+    "ar": "ثاني مدن تونس وميناء على خليج قابس، تشتهر بزيت الزيتون.",
+    "en": "Tunisia's second city and a port on the Gulf of Gabès, known for olive oil.",
+    "reviewed": false
+  },
+  "c2501152": {
+    "ar": "مدينة الجسور المعلقة فوق وادي الرمال في شرق الجزائر.",
+    "en": "The city of bridges over the Rhumel gorge in eastern Algeria.",
+    "reviewed": false
+  },
+  "c2475687": {
+    "ar": "عاصمة الدولة الزيانية، وتشتهر بجامعها الكبير ومسجد المنصورة.",
+    "en": "The capital of the Zayyanid kingdom, known for its Great Mosque and the ruins of Mansourah.",
+    "reviewed": false
+  },
+  "c2496049": {
+    "ar": "كبرى مدن وادي ميزاب، ومدنه القديمة مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The main town of the M'zab Valley, whose old towns are a World Heritage site.",
+    "reviewed": false
+  },
+  "c2217440": {
+    "ar": "لؤلؤة الصحراء، مدينة واحة قديمة على حدود تونس والجزائر، مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "The pearl of the desert, an old oasis town near the Tunisian and Algerian borders and a World Heritage site.",
+    "reviewed": false
+  },
+  "c2380519": {
+    "ar": "مدينة علم تاريخية على طرق القوافل، مسجّلة في قائمة التراث العالمي لمنظمة اليونسكو، وإليها نُسب الشناقطة.",
+    "en": "A historic centre of learning on the caravan routes and a World Heritage site; Mauritanians were long known as Shanaqita after it.",
+    "reviewed": false
+  },
+  "c70676": {
+    "ar": "مدينة في وادي حضرموت ببيوتها الطينية العالية، تلقب بمانهاتن الصحراء، ومسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A town in Wadi Hadramaut of tall mud-brick houses, nicknamed the Manhattan of the desert, and a World Heritage site.",
+    "reviewed": false
+  },
+  "c69500": {
+    "ar": "مدينة تاريخية في تهامة كانت مركزاً للعلم، ومسجّلة في قائمة التراث العالمي لمنظمة اليونسكو.",
+    "en": "A historic town in the Tihama that was a centre of learning, and a World Heritage site.",
+    "reviewed": false
+  },
+  "c70160": {
+    "ar": "مدينة في وادي حضرموت تشتهر بمساجدها الكثيرة ومكانتها العلمية.",
+    "en": "A town in Wadi Hadramaut known for its many mosques and its tradition of religious learning.",
+    "reviewed": false
+  },
+  "c286987": {
+    "ar": "عاصمة عمان التاريخية في الداخل، ومن معالمها قلعتها الدائرية وسوقها.",
+    "en": "Oman's historic inland capital, known for its round-towered fort and souq.",
+    "reviewed": false
+  },
+  "c286621": {
+    "ar": "كبرى مدن ظفار في جنوب عمان، تشتهر باللبان وموسم الخريف.",
+    "en": "The main city of Dhofar in southern Oman, known for frankincense and the khareef season.",
+    "reviewed": false
+  },
+  "c57289": {
+    "ar": "كبرى مدن شمال الصومال، وعلى مقربة منها نقوش لاس جيل الصخرية.",
+    "en": "The largest city of northern Somalia; the Laas Geel rock art lies nearby.",
+    "reviewed": false
+  },
+  "c52078": {
+    "ar": "ميناء تاريخي على خليج عدن قرب حدود جيبوتي، كان مركزاً لسلطنة عدل.",
+    "en": "A historic port on the Gulf of Aden near the Djibouti border, once a centre of the Adal Sultanate.",
+    "reviewed": false
+  }
+}

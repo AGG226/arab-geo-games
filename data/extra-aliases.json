@@ -1,0 +1,29 @@
+{
+  "_comment": "Extra accepted answers that are common but missing from Wikidata, keyed by country id, and display-name overrides. Used by scripts/07-output.js; an overridden display name stays an accepted answer.",
+  "countries": {
+    "SA": [
+      "KSA",
+      "المملكة العربية السعودية"
+    ],
+    "AE": [
+      "UAE",
+      "الإمارات"
+    ],
+    "KM": [
+      "Comores",
+      "Comoro Islands",
+      "جزر القمر المتحدة"
+    ],
+    "PS": [],
+    "OM": [
+      "عمان"
+    ]
+  },
+  "displayNames": {
+    "PS": {
+      "ar": "فلسطين",
+      "en": "Palestine",
+      "why": "Spec section 2: the country is called فلسطين (Wikidata's label is 'دولة فلسطين')."
+    }
+  }
+}

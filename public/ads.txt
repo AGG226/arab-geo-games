@@ -1,0 +1,3 @@
+# ads.txt — when you join an ad network, replace this line with the text it gives you.
+# For Google AdSense it looks like:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

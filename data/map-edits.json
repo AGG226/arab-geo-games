@@ -1,0 +1,320 @@
+{
+  "_comment": "Border edits applied by scripts/03-borders.js to the Natural Earth 10m 'Saudi Arabia point of view' countries. Codes are Natural Earth ADM0_A3 codes of the raw input. Edits run in the order listed. 'checks' are test points: the build stops if any point ends up in the wrong country.",
+  "merge": [
+    {
+      "rule": 2,
+      "from": "ISR",
+      "into": "PSX",
+      "note": "The only piece the Saudi edition leaves outside Palestine is the Mount Scopus enclave; merge it so Palestine is one unit."
+    },
+    {
+      "rule": 8,
+      "from": "BRT",
+      "into": "SDN",
+      "note": "Bir Tawil goes to Sudan (follows from Egypt's 1899 line once Hala'ib is Egyptian). Approved default."
+    }
+  ],
+  "removeParts": [
+    {
+      "rule": 6,
+      "from": "IRN",
+      "bbox": [
+        55.0,
+        25.84,
+        55.07,
+        25.9
+      ],
+      "note": "Abu Musa (Natural Earth's polygon); replaced by the more detailed OpenStreetMap outline below."
+    }
+  ],
+  "addPolygons": [
+    {
+      "rule": 6,
+      "source": "osm_GULF_ISLANDS.geojson",
+      "into": "ARE",
+      "note": "Abu Musa, Greater Tunb and Lesser Tunb (OpenStreetMap ways 468798441, 160056026, 160056054)."
+    }
+  ],
+  "checks": [
+    {
+      "rule": 1,
+      "name": "Laayoune",
+      "point": [
+        -13.2,
+        27.15
+      ],
+      "expect": "MAR"
+    },
+    {
+      "rule": 1,
+      "name": "Tifariti",
+      "point": [
+        -10.6,
+        26.1
+      ],
+      "expect": "MAR"
+    },
+    {
+      "rule": 1,
+      "name": "Guerguerat",
+      "point": [
+        -16.95,
+        21.37
+      ],
+      "expect": "MAR"
+    },
+    {
+      "rule": 2,
+      "name": "Al-Quds old city",
+      "point": [
+        35.23,
+        31.777
+      ],
+      "expect": "PSX"
+    },
+    {
+      "rule": 2,
+      "name": "Mount Scopus",
+      "point": [
+        35.243,
+        31.795
+      ],
+      "expect": "PSX"
+    },
+    {
+      "rule": 2,
+      "name": "Yafa",
+      "point": [
+        34.755,
+        32.05
+      ],
+      "expect": "PSX"
+    },
+    {
+      "rule": 2,
+      "name": "Haifa",
+      "point": [
+        34.99,
+        32.8
+      ],
+      "expect": "PSX"
+    },
+    {
+      "rule": 2,
+      "name": "Gaza",
+      "point": [
+        34.45,
+        31.5
+      ],
+      "expect": "PSX"
+    },
+    {
+      "rule": 2,
+      "name": "Umm al-Rashrash",
+      "point": [
+        34.95,
+        29.55
+      ],
+      "expect": "PSX"
+    },
+    {
+      "rule": 3,
+      "name": "Quneitra",
+      "point": [
+        35.82,
+        33.12
+      ],
+      "expect": "SYR"
+    },
+    {
+      "rule": 3,
+      "name": "Majdal Shams",
+      "point": [
+        35.77,
+        33.27
+      ],
+      "expect": "SYR"
+    },
+    {
+      "rule": 3,
+      "name": "Golan (centre)",
+      "point": [
+        35.75,
+        33.0
+      ],
+      "expect": "SYR"
+    },
+    {
+      "rule": 4,
+      "name": "Hargeisa",
+      "point": [
+        44.06,
+        9.56
+      ],
+      "expect": "SOM"
+    },
+    {
+      "rule": 4,
+      "name": "Las Anod",
+      "point": [
+        47.36,
+        8.48
+      ],
+      "expect": "SOM"
+    },
+    {
+      "rule": 4,
+      "name": "Borama",
+      "point": [
+        43.18,
+        9.94
+      ],
+      "expect": "SOM"
+    },
+    {
+      "rule": 5,
+      "name": "Halaib",
+      "point": [
+        36.6,
+        22.22
+      ],
+      "expect": "EGY"
+    },
+    {
+      "rule": 5,
+      "name": "Shalateen",
+      "point": [
+        35.58,
+        23.13
+      ],
+      "expect": "EGY"
+    },
+    {
+      "rule": 6,
+      "name": "Abu Musa",
+      "point": [
+        55.03,
+        25.877
+      ],
+      "expect": "ARE"
+    },
+    {
+      "rule": 6,
+      "name": "Greater Tunb",
+      "point": [
+        55.306,
+        26.265
+      ],
+      "expect": "ARE"
+    },
+    {
+      "rule": 6,
+      "name": "Lesser Tunb",
+      "point": [
+        55.1476,
+        26.2416
+      ],
+      "expect": "ARE"
+    },
+    {
+      "rule": 7,
+      "name": "Mayotte (centre)",
+      "point": [
+        45.14,
+        -12.83
+      ],
+      "expect": "FRA"
+    },
+    {
+      "rule": 7,
+      "name": "Moroni",
+      "point": [
+        43.26,
+        -11.7
+      ],
+      "expect": "COM"
+    },
+    {
+      "rule": 7,
+      "name": "Mutsamudu",
+      "point": [
+        44.4,
+        -12.17
+      ],
+      "expect": "COM"
+    },
+    {
+      "rule": 7,
+      "name": "Fomboni",
+      "point": [
+        43.74,
+        -12.29
+      ],
+      "expect": "COM"
+    },
+    {
+      "rule": 8,
+      "name": "Tiran",
+      "point": [
+        34.55,
+        27.94
+      ],
+      "expect": "SAU"
+    },
+    {
+      "rule": 8,
+      "name": "Sanafir",
+      "point": [
+        34.7,
+        27.93
+      ],
+      "expect": "SAU"
+    },
+    {
+      "rule": 8,
+      "name": "Bir Tawil",
+      "point": [
+        33.7,
+        21.85
+      ],
+      "expect": "SDN"
+    },
+    {
+      "rule": 8,
+      "name": "Abyei",
+      "point": [
+        28.45,
+        9.6
+      ],
+      "expect": "SDN"
+    },
+    {
+      "rule": 8,
+      "name": "Ceuta",
+      "point": [
+        -5.31,
+        35.89
+      ],
+      "expect": "ESP"
+    },
+    {
+      "rule": 8,
+      "name": "Melilla",
+      "point": [
+        -2.94,
+        35.29
+      ],
+      "expect": "ESP"
+    }
+  ],
+  "addDisputed": [
+    {
+      "rule": 8,
+      "match": {
+        "BRK_NAME": "Abyei"
+      },
+      "into": "SDN",
+      "note": "Abyei is part of Sudan (your decision, 2026-11-28). The Saudi edition leaves it unassigned, so its outline is taken from Natural Earth's disputed-areas layer."
+    }
+  ]
+}

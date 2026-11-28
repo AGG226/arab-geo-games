@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Map edits preview</title>
+  <!-- Developer page (milestone 1): shows every edited area so the map rules can be checked.
+       Open it with `npm run dev`, then go to http://localhost:5173/preview.html -->
+  <style>
+    :root { --bg: #000; --text: #ddd; --muted: #888; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+    header { padding: 16px 20px 0; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    p { margin: 0; color: var(--muted); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+    .legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -2px; background: var(--c); }
+    main { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; padding: 16px 20px 32px; }
+    figure { margin: 0; background: #0b0b0b; border: 1px solid #222; border-radius: 6px; overflow: hidden; }
+    figure.wide { grid-column: 1 / -1; }
+    figcaption { padding: 8px 12px; border-top: 1px solid #222; }
+    figcaption b { display: block; }
+    figcaption small { color: var(--muted); }
+    canvas { display: block; width: 100%; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Map edits preview</h1>
+    <p>Generated from <code>public/data/</code>. Amber = the country an edit applies to; thin lines = its subdivisions; dots = test points from <code>data/map-edits.json</code>.</p>
+    <div class="legend">
+      <span style="--c:#f5b942">edited country</span>
+      <span style="--c:#6e6e6e">other Arab country</span>
+      <span style="--c:#3c3c3c">non-Arab country</span>
+      <span style="--c:#2a4a3a">neutral land (no country)</span>
+    </div>
+  </header>
+  <main id="grid"></main>
+  <script type="module" src="/src/preview.js"></script>
+</body>
+</html>

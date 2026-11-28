@@ -1,0 +1,65 @@
+// Loading the generated data files from public/data/.
+//
+// Every loader caches its result, so asking twice for the same file only downloads
+// it once. Files are split per country, so a game only loads what it needs.
+
+import { feature } from 'topojson-client';
+
+const BASE = import.meta.env.BASE_URL + 'data/';
+const cache = new Map();
+
+/** Fetch a JSON file once and remember the promise. */
+function getJSON(path) {
+  if (!cache.has(path)) {
+    cache.set(path, fetch(BASE + path).then((res) => {
+      if (!res.ok) throw new Error(`Could not load ${path} (HTTP ${res.status})`);
+      return res.json();
+    }));
+  }
+  return cache.get(path);
+}
+
+/**
+ * The world map: every country's outline.
+ * Returns { topology, objectName, features } where
+ *   topology, objectName = the raw TopoJSON (the globe draws it at the right detail level)
+ *   features = one full-detail GeoJSON feature per country ({ id, arab } in properties),
+ *              for game logic such as "fly to this country"
+ */
+export async function loadWorld() {
+  const topology = await getJSON('world.topo.json');
+  return { topology, objectName: 'countries', features: feature(topology, topology.objects.countries).features };
+}
+
+/** The 22 Arab countries: names, aliases, population and capital. */
+export function loadCountries() {
+  return getJSON('countries.json');
+}
+
+/**
+ * One country's first-level subdivisions, in the same form as loadWorld():
+ * { topology, objectName, features }.
+ */
+export async function loadSubdivisions(countryId) {
+  const topology = await getJSON(`admin1/${countryId}.topo.json`);
+  return { topology, objectName: 'subdivisions', features: feature(topology, topology.objects.subdivisions).features };
+}
+
+/**
+ * One country's cities, as an array of objects
+ * { id, ar, en, lon, lat, population, populationYear, sub, aliasesAr, aliasesEn }.
+ * (The file stores rows as arrays to stay small; this turns them back into objects.)
+ */
+export async function loadCities(countryId) {
+  const { fields, rows } = await getJSON(`cities/${countryId}.json`);
+  return rows.map((row) => Object.fromEntries(fields.map((name, i) => [name, row[i]])));
+}
+
+/**
+ * Info-box texts: { "<place id>": { ar, en } }.
+ * file = 'countries' (the 22 countries and their capitals) or a country id (its
+ * subdivisions and cities).
+ */
+export function loadBlurbs(file) {
+  return getJSON(`blurbs/${file}.json`);
+}

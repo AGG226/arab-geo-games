@@ -1,0 +1,26 @@
+{
+  "_comment": "Rules for choosing cities from GeoNames cities500, used by scripts/06-cities.js.",
+
+  "excludeFeatureCodes": {
+    "PPLX": "section of a populated place (a neighbourhood, not a city)",
+    "PPLH": "historical populated place",
+    "PPLQ": "abandoned populated place",
+    "PPLW": "destroyed populated place",
+    "PPLCH": "historical capital"
+  },
+
+  "keep": {
+    "c293253": "Yafa (Jaffa): filed by GeoNames as a neighbourhood, but a historic city in its own right"
+  },
+
+  "excludeWikidataClasses": {
+    "Q582706": "settlement (answer 4: settlements in the West Bank and Golan are left out)",
+    "Q2908791": "outpost (same reason)"
+  },
+
+  "nameLanguages": {
+    "_comment": "GeoNames alternate-name languages used as accepted answers. 'ar' = Arabic; the others are Latin-script spellings. Hebrew ('he') and code entries (post, iata, link...) are never used.",
+    "arabic": ["ar", "arz", "ary", "acm", "apc", "ajp", "aeb"],
+    "latin": ["en", "fr", "", "de", "es", "it", "tr", "so"]
+  }
+}

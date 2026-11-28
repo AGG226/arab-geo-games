@@ -1,0 +1,40 @@
+{
+  "_comment": "Palestine's 16 sub-districts (أقضية) under the Administrative Divisions (Amendment) Proclamation of 1945. Boundaries are traced by scripts/03b-palestine-mandate.js from the map 'Mandatory Palestine 1945 subdistricts and districts.png' by Zero0000 on Wikimedia Commons (CC BY-SA 3.0); the traced boundary data is therefore CC BY-SA 3.0 too. 'seed' is a pixel [x, y] inside the sub-district on that map, where the flood fill starts; 'extraSeeds' are more starting pixels for pieces the fill cannot reach on its own. 'seat' is the sub-district's seat town (GeoNames id), used as its capital.",
+
+  "names": {
+    "stripArPrefix": "قضاء",
+    "why": "Your decision (2026-11-28): show 'عكا', not 'قضاء عكا'. The full form stays an accepted answer."
+  },
+
+  "population": {
+    "method": "sumOfCities",
+    "why": "Your decision (2026-11-28): modern population = the sum of the current populations of all cities and towns in our city data that fall inside each 1945 sub-district (point-in-polygon). Approximate: villages under 500 people and the settlements left out of the city list are not counted."
+  },
+
+  "source": {
+    "file": "mandate1945/map.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Mandatory_Palestine_1945_subdistricts_and_districts.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Mandatory_Palestine_1945_subdistricts_and_districts.png",
+    "author": "Zero0000",
+    "licence": "CC BY-SA 3.0"
+  },
+
+  "subdistricts": [
+    { "id": "PS-MAKK", "en": "Akka (Acre)",              "wikidata": "Q13575762", "seat": "c295721", "district": "Galilee",   "seed": [322, 140] },
+    { "id": "PS-MSAF", "en": "Safad",                    "wikidata": "Q5283473",  "seat": "c293100", "district": "Galilee",   "seed": [395, 120] },
+    { "id": "PS-MTIB", "en": "Tabariya (Tiberias)",      "wikidata": "Q12270324", "seat": "c293322", "district": "Galilee",   "seed": [400, 190] },
+    { "id": "PS-MNAZ", "en": "Al-Nasira (Nazareth)",     "wikidata": "Q5283459",  "seat": "c294098", "district": "Galilee",   "seed": [340, 205] },
+    { "id": "PS-MBEI", "en": "Baysan (Beisan)",          "wikidata": "Q5283392",  "seat": "c295435", "district": "Galilee",   "seed": [392, 245] },
+    { "id": "PS-MHAI", "en": "Haifa",                    "wikidata": "Q5283446",  "seat": "c294801", "district": "Haifa",     "seed": [280, 235] },
+    { "id": "PS-MJEN", "en": "Jenin",                    "wikidata": "Q5283447",  "seat": "c283506", "district": "Samaria",   "seed": [345, 275] },
+    { "id": "PS-MTUL", "en": "Tulkarm",                  "wikidata": "Q5283479",  "seat": "c281577", "district": "Samaria",   "seed": [285, 320], "ar": "طولكرم", "why": "Wikidata's Arabic label is 'قضاء طولكرم الانتدابي'" },
+    { "id": "PS-MNAB", "en": "Nablus",                   "wikidata": "Q20397526", "seat": "c282615", "district": "Samaria",   "seed": [380, 300] },
+    { "id": "PS-MJAF", "en": "Yafa (Jaffa)",             "wikidata": "Q5283448",  "seat": "c293253", "district": "Lydda",     "seed": [242, 352] },
+    { "id": "PS-MRAM", "en": "Al-Ramla (Ramle)",         "wikidata": "Q5283469",  "seat": "c293768", "district": "Lydda",     "seed": [225, 400] },
+    { "id": "PS-MRAL", "en": "Ramallah",                 "wikidata": "Q16119466", "seat": "c282239", "district": "Jerusalem", "seed": [370, 385] },
+    { "id": "PS-MQDS", "en": "Al-Quds (Jerusalem)",      "wikidata": "Q5283449",  "seat": "c281184", "district": "Jerusalem", "seed": [380, 430] },
+    { "id": "PS-MKHL", "en": "Al-Khalil (Hebron)",       "wikidata": "Q5283444",  "seat": "c285066", "district": "Jerusalem", "seed": [300, 540] },
+    { "id": "PS-MGAZ", "en": "Gaza",                     "wikidata": "Q5283445",  "seat": "c281133", "district": "Gaza",      "seed": [200, 445], "extraSeeds": [[131, 526]], "why": "the strip south to Rafah is cut off on the image where the sub-district line almost touches the coast" },
+    { "id": "PS-MBSB", "en": "Bir al-Sabi' (Beersheba)", "wikidata": "Q5283391",  "seat": "c295530", "district": "Gaza",      "seed": [237, 700] }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "_comment": "Rules for cleaning alternative names (aliases) from Wikidata and GeoNames before they become accepted answers. Used by scripts/lib/aliases.js in step 7. A dropped alias is simply not accepted; the place's main names always are.",
+  "dropExact": {
+    "_comment": "Aliases that are too vague: they could mean several places.",
+    "ar": [
+      "المملكة",
+      "المملكة العربية",
+      "الدولة",
+      "العاصمة",
+      "الجمهورية"
+    ],
+    "en": [
+      "the Kingdom",
+      "Kingdom",
+      "the Capital",
+      "Capital",
+      "City",
+      "the City"
+    ]
+  },
+  "dropStartingWith": {
+    "_comment": "Descriptions rather than names, and coin-mint names from numismatics.",
+    "ar": [
+      "عاصمة ",
+      "العاصمة "
+    ],
+    "en": [
+      "Mint of ",
+      "Capital of ",
+      "ISO 3166"
+    ]
+  },
+  "keepShort": {
+    "_comment": "Latin-script aliases of 3 letters or fewer are dropped (country codes like 'bh', 'omn', 'PSE'), except these well-known abbreviations. Short Arabic names (مكة، عمان) are always kept.",
+    "list": [
+      "UAE",
+      "KSA",
+      "U.A.E.",
+      "K.S.A."
+    ]
+  }
+}

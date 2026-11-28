@@ -1,0 +1,11 @@
+# Netlify settings (used automatically when you deploy this folder on Netlify).
+# The site is fully static: Netlify only runs `npm run build` and publishes `dist/`.
+# The map data in public/data/ is already generated and committed, so the data
+# pipeline (`npm run data`) does NOT run on Netlify.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
