@@ -66,8 +66,10 @@ Then open http://localhost:4173.
 
 ## 4. Put it online
 
-**The site is live at https://arab-geo-games.pages.dev** (Cloudflare Pages, built from
-https://github.com/AGG226/arab-geo-games). Every `git push` to `main` redeploys it in about a minute.
+**The site is live at https://arabgeogames.com** (Cloudflare Pages, built from
+https://github.com/AGG226/arab-geo-games; also reachable at https://arab-geo-games.pages.dev).
+Every `git push` to `main` redeploys it in about a minute. The domain is registered with Cloudflare and
+connected under **Workers & Pages → arab-geo-games → Custom domains**.
 The steps below are how it was set up, for reference or for moving to another host.
 
 The map data in `public/data/` is **already generated and committed**, so hosts only need to run
