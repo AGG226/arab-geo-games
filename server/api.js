@@ -172,10 +172,11 @@ const routes = {
   // Make the master account, or give it a new password. Needs the secret SETUP_CODE that
   // the site's owner set in Cloudflare.
   async 'POST setup'({ request, db, env, body }) {
+    const code = env.SETUP_CODE || '';
+    if (!code) throw new ApiError(403, 'setup-off');
+    if (code.length < 12) throw new ApiError(403, 'setup-short'); // too easy to guess: not accepted
     await limitAttempts(db, [`setup ${await visitorKey(request, db)}`], 5, HOUR);
     await limitAttempts(db, ['setup'], 20, HOUR);
-    const code = env.SETUP_CODE || '';
-    if (code.length < 12) throw new ApiError(403, 'setup-off');
     if (typeof body.code !== 'string' || !sameText(body.code, code)) throw new ApiError(401, 'wrong');
     needProof(body.proof);
     const { salt, hash } = await newHash(body.proof);

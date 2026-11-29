@@ -155,6 +155,8 @@ describe('account server', () => {
     expect((await b.post('setup', { code: CODE, proof: A })).user).toMatchObject({ name: 'Areeb', role: 'master', world: true });
     env.SETUP_CODE = undefined;
     expect((await browser('2.2.2.2').post('setup', { code: CODE, proof: B })).error).toBe('setup-off');
+    env.SETUP_CODE = 'short';
+    expect((await browser('4.4.4.4').post('setup', { code: 'short', proof: B })).error).toBe('setup-short');
     env.SETUP_CODE = '';
     expect((await browser('3.3.3.3').post('setup', { code: '', proof: B })).error).toBe('setup-off');
     expect((await browser('2.2.2.2').post('signin', { name: 'areeb', proof: A })).user.role).toBe('master');
