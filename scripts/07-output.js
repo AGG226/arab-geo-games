@@ -204,7 +204,7 @@ for (const c of ARAB_COUNTRIES) {
 // ---------- flags ----------
 // The 22 flags from the flag-icons package (MIT licence), 4:3 SVGs, to public/flags/,
 const FLAGS = path.resolve('public/flags');
-fs.rmSync(FLAGS, { recursive: true, force: true });
+// (the folder is not emptied: scripts/09-world.js keeps more flags there)
 fs.mkdirSync(FLAGS, { recursive: true });
 // ...plus the flag of the League of Arab States (arab.svg), for "the whole Arab world"
 for (const code of [...ARAB_COUNTRIES.map((c) => c.iso2.toLowerCase()), 'arab']) {
