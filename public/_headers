@@ -2,7 +2,8 @@
 #
 # /assets/ files have a fingerprint in their name (e.g. play-Bglhhbsx.js) that changes
 # whenever their content changes, so browsers may keep them for a year.
-# Map data and flags change only when you re-run the pipeline, so keep them for a day.
+# Map data: the site asks for each file with a code that changes when the file does
+# (see dataUrl in src/data.js), so an update is used right away.
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

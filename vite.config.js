@@ -6,10 +6,12 @@
 
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import { dataVersions } from './scripts/lib/data-versions.js';
 
 export default defineConfig({
   // Relative paths, so the built site works from any folder or domain
   base: './',
+  plugins: [dataVersions()],
   build: {
     rollupOptions: {
       input: {

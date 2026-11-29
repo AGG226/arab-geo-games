@@ -4,14 +4,21 @@
 // it once. Files are split per country, so a game only loads what it needs.
 
 import { feature } from 'topojson-client';
+import versions from 'virtual:data-versions';
 
 const BASE = import.meta.env.BASE_URL + 'data/';
 const cache = new Map();
 
+/**
+ * The address of a data file. It ends in a short code that changes whenever the file does
+ * ("cities/SA.json?v=1a2b3c4d"), so browsers never use an old saved copy after an update.
+ */
+export const dataUrl = (path) => BASE + path + (versions[path] ? `?v=${versions[path]}` : '');
+
 /** Fetch a JSON file once and remember the promise. */
 function getJSON(path) {
   if (!cache.has(path)) {
-    cache.set(path, fetch(BASE + path).then((res) => {
+    cache.set(path, fetch(dataUrl(path)).then((res) => {
       if (!res.ok) throw new Error(`Could not load ${path} (HTTP ${res.status})`);
       return res.json();
     }).catch((err) => {

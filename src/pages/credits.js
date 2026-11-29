@@ -2,10 +2,10 @@
 // public/data/sources.json, so it always matches the data actually published.
 
 import { nameOf, onLangChange, t } from '../i18n.js';
-import { loadCountries } from '../data.js';
+import { loadCountries, dataUrl } from '../data.js';
 
 const [sources, countries] = await Promise.all([
-  fetch(`${import.meta.env.BASE_URL}data/sources.json`).then((r) => r.json()),
+  fetch(dataUrl('sources.json')).then((r) => r.json()),
   loadCountries(),
 ]);
 const geoBoundaries = sources.find((s) => s.name === 'geoBoundaries');
