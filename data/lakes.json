@@ -1,0 +1,8 @@
+{
+  "_comment": "Which lakes the globe shows (scripts/07b-lakes.js), from Natural Earth.",
+  "minimumKm2": 3000,
+  "leaveOut": {
+    "_comment": "Salt lakes that are dry most of the time.",
+    "names": ["Lake Eyre North", "Lake Torrens", "Lake Gairdner", "Lake Mackay"]
+  }
+}

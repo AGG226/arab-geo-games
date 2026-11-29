@@ -28,10 +28,14 @@ function getJSON(path) {
  *   topology, objectName = the raw TopoJSON (the globe draws it at the right detail level)
  *   features = one full-detail GeoJSON feature per country ({ id, arab } in properties),
  *              for game logic such as "fly to this country"
+ *   lakes = the large lakes, { topology, objectName } (null if they could not be loaded)
  */
 export async function loadWorld(file = 'world.topo.json') {
-  const topology = await getJSON(file);
-  return { topology, objectName: 'countries', features: feature(topology, topology.objects.countries).features };
+  const [topology, lakes] = await Promise.all([
+    getJSON(file),
+    getJSON('lakes.topo.json').catch(() => null), // only decoration: the game works without
+  ]);
+  return { lakes: lakes && { topology: lakes, objectName: 'lakes' }, topology, objectName: 'countries', features: feature(topology, topology.objects.countries).features };
 }
 
 /** The 22 Arab countries: names, aliases, population and capital. */

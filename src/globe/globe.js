@@ -36,6 +36,7 @@ export class Globe {
     // What to draw
     this.world = null;               // { lod } built from loadWorld()
     this.subdivisions = new Map();   // countryId -> { lod } built from loadSubdivisions()
+    this.lakes = null;               // { lod } the large lakes, part of setWorld()
     this.lines = null;               // { lod } more lines inside countries, see setLines()
     this.highlights = new Map();     // feature id -> colour
     this.points = [];                // [{ lon, lat, color, radius, label }]
@@ -61,6 +62,7 @@ export class Globe {
   /** The world map from loadWorld(). */
   setWorld(world) {
     this.world = { lod: makeLOD(world.topology, world.objectName) };
+    this.lakes = world.lakes && { lod: makeLOD(world.lakes.topology, world.lakes.objectName) };
     this.redraw();
   }
 
@@ -264,6 +266,16 @@ export class Globe {
       ctx.lineWidth = THEME.subBorderWidth;
       ctx.strokeStyle = THEME.subBorder;
       ctx.stroke();
+    }
+
+    // ... then the lakes, black like the sea, under the borders between countries
+    if (this.lakes) {
+      ctx.fillStyle = THEME.background;
+      ctx.beginPath();
+      for (const f of this.#level(this.lakes, pixelsPerRadian).features) {
+        if (this.#mayBeVisible(f, maxAngle)) path(f);
+      }
+      ctx.fill();
     }
 
     // 4. Borders between countries

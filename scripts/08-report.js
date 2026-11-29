@@ -17,7 +17,7 @@ const countries = readJSON('public/data/countries.json');
 
 // ---------- sources and licences (for the Credits page) ----------
 const sources = [
-  { name: 'Natural Earth', what: 'Country borders (admin-0, Saudi Arabia point of view, 10m); Oman governorates (admin-1)', licence: 'Public domain', url: 'https://www.naturalearthdata.com/' },
+  { name: 'Natural Earth', what: 'Country borders (admin-0, Saudi Arabia point of view, 10m); Oman governorates (admin-1); lakes', licence: 'Public domain', url: 'https://www.naturalearthdata.com/' },
   { name: 'GeoNames', what: 'Cities, their coordinates, alternative names and populations', licence: 'CC BY 4.0', url: 'https://www.geonames.org/', attributionRequired: true },
   { name: 'Wikidata', what: 'Arabic and English names, aliases, capitals and populations', licence: 'CC0 1.0', url: 'https://www.wikidata.org/' },
   { name: 'OpenStreetMap contributors', what: 'Algeria and Mauritania wilayas; outlines of Abu Musa and the Greater and Lesser Tunbs', licence: 'ODbL 1.0', url: 'https://www.openstreetmap.org/copyright', attributionRequired: true },

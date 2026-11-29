@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { feature } from 'topojson-client';
-import { geoArea, geoContains } from 'd3-geo';
+import { geoArea, geoBounds, geoContains } from 'd3-geo';
 import { Matcher } from '../src/game/matcher.js';
 import { countryEntries, capitalEntries, subdivisionEntries, cityEntries, countryQualifiers } from '../src/game/entries.js';
 
@@ -141,5 +141,32 @@ describe('file sizes stay reasonable', () => {
   });
   it('all data together is under 3 MB (before compression)', () => {
     expect(files.reduce((n, [, s]) => n + s, 0)).toBeLessThan(3 * 1024 * 1024);
+  });
+});
+
+describe('lakes', () => {
+  const t = read('lakes.topo.json');
+  const lakes = feature(t, t.objects.lakes).features;
+  const isLake = (p) => lakes.some((f) => geoContains(f, p));
+  it('are all drawable (none covers the rest of the world)', () => {
+    for (const f of lakes) expect(geoArea(f)).toBeLessThan(0.01);
+  });
+  it.each([
+    ['Superior', [-88, 47.7]], ['Michigan', [-87, 43.5]], ['Huron', [-82.5, 44.8]], ['Georgian Bay', [-80.8, 45.2]],
+    ['Erie', [-81, 42.2]], ['Ontario', [-77.8, 43.6]], ['Victoria', [33, -1]], ['Tanganyika', [29.5, -6]],
+    ['Malawi', [34.5, -12]], ['Baikal', [108.2, 53.8]], ['Nasser', [32.7, 23]],
+  ])('%s is water', (name, point) => { expect(isLake(point)).toBe(true); });
+  it.each([
+    ['Manitoulin Island', [-82.2, 45.7]], ['Olkhon Island', [107.4, 53.15]], ['Toronto', [-79.4, 43.75]], ['Chicago', [-87.8, 41.9]],
+    ['Kampala', [32.58, 0.35]], ['Mwanza', [33.0, -2.6]], ['Aswan', [32.9, 24.09]],
+  ])('%s is land', (name, point) => { expect(isLake(point)).toBe(false); });
+  it('hardly any Arab city is drawn in a lake', () => {
+    const boxes = lakes.map((f) => geoBounds(f)); // a quick test first
+    const nearLake = (r) => boxes.some(([[w, b], [e, n]]) => r[3] >= w && r[3] <= e && r[4] >= b && r[4] <= n);
+    const wet = countries.flatMap((c) => {
+      const { rows } = read(`cities/${c.id}.json`);
+      return rows.filter((r) => nearLake(r) && isLake([r[3], r[4]])).map((r) => `${c.id} ${r[2]}`);
+    });
+    expect(wet.length, wet.join(', ')).toBeLessThan(5);
   });
 });

@@ -24,6 +24,8 @@ const FILES = [
   ['ne_10m_admin_0_disputed_areas.zip', `${NE}/ne_10m_admin_0_disputed_areas.zip`],
   // Natural Earth admin-1 (states/provinces), used as an alternative to geoBoundaries
   ['ne_10m_admin_1_states_provinces.zip', `${NE}/ne_10m_admin_1_states_provinces.zip`],
+  // Natural Earth lakes (public domain)
+  ['ne_10m_lakes.zip', 'https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes.zip'],
   // GeoNames (CC BY 4.0): populated places with population >= 500, and all alternate names
   ['cities500.zip', 'https://download.geonames.org/export/dump/cities500.zip'],
   ['alternateNamesV2.zip', 'https://download.geonames.org/export/dump/alternateNamesV2.zip'],

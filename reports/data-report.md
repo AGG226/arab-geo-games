@@ -1,6 +1,6 @@
 # Data pipeline report
 
-Generated 2026-11-28 by `npm run data`. Re-run the pipeline to refresh it.
+Generated 2026-11-29 by `npm run data`. Re-run the pipeline to refresh it.
 
 ## Subdivision sources
 
