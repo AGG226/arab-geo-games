@@ -20,6 +20,7 @@ export default defineConfig({
         howToPlay: resolve(import.meta.dirname, 'how-to-play.html'),
         privacy: resolve(import.meta.dirname, 'privacy.html'),
         credits: resolve(import.meta.dirname, 'credits.html'),
+        world: resolve(import.meta.dirname, 'atlas-c96fb603adb8.html'), // unlisted: no page links to it
       },
     },
   },

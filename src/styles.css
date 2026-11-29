@@ -196,7 +196,7 @@ body {
   gap: 10px;
   padding: 7px 14px 8px;
 }
-.country-counts .flag { width: 26px; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.country-counts .flag { width: 26px; height: auto; aspect-ratio: 4 / 3; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
 .country-counts .name { flex: 1; min-width: 0; }
 .country-counts .n { font-weight: 700; font-variant-numeric: tabular-nums; }
 .country-counts .bar { /* thin line under the row, compared with the country found most */

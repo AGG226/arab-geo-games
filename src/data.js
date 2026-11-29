@@ -26,8 +26,8 @@ function getJSON(path) {
  *   features = one full-detail GeoJSON feature per country ({ id, arab } in properties),
  *              for game logic such as "fly to this country"
  */
-export async function loadWorld() {
-  const topology = await getJSON('world.topo.json');
+export async function loadWorld(file = 'world.topo.json') {
+  const topology = await getJSON(file);
   return { topology, objectName: 'countries', features: feature(topology, topology.objects.countries).features };
 }
 
@@ -54,6 +54,12 @@ export async function loadCities(countryId) {
   const { fields, rows } = await getJSON(`cities/${countryId}.json`);
   return rows.map((row) => Object.fromEntries(fields.map((name, i) => [name, row[i]])));
 }
+
+/** The world cities game: every UN state (names, territories, capital city id). */
+export const loadStates = () => getJSON('world/states.json');
+
+/** The world cities game: one state's cities as short rows (see worldCityEntries in game/entries.js). */
+export const loadWorldCities = (stateId) => getJSON(`world/cities/${stateId}.json`);
 
 /**
  * Info-box texts: { "<place id>": { ar, en } }.

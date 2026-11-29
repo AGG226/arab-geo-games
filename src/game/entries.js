@@ -86,3 +86,34 @@ export function cityEntries(countryId, cities) {
 export function countryQualifiers(countries) {
   return countries.map((c) => ({ id: c.id, names: [c.ar, c.en, ...c.aliasesAr, ...c.aliasesEn] }));
 }
+
+/** World cities game: one state's cities, from loadWorldCities(). */
+export function worldCityEntries(stateId, rows) {
+  return rows.map(([number, ar, en, lon, lat, population, others = [], territory]) => ({
+    id: `c${number}`,
+    kind: 'city',
+    ar: ar || en, // many small places have no Arabic name: show the Latin one
+    en,
+    names: ar ? [ar, en, ...others] : [en, ...others],
+    population: population || null,
+    populationYear: null,
+    populationApprox: true,
+    group: territory || stateId, // "San Juan, Puerto Rico" narrows by the territory
+    country: stateId,            // but it counts for its state
+    lon,
+    lat,
+  }));
+}
+
+/** World cities game: states and their territories as qualifiers for "city, country" input. */
+export function stateQualifiers(states) {
+  return states.flatMap((s) => {
+    const names = [s.ar, s.en, ...s.names];
+    const territories = s.territories || [];
+    return [
+      { id: s.id, names },
+      // "San Juan, USA" finds the one in Puerto Rico too
+      ...territories.map((t) => ({ id: t.id, names: [...names, ...t.names] })),
+    ];
+  });
+}

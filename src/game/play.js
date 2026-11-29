@@ -5,12 +5,13 @@
 //   startGame(document.body, { mode: 'cities', scope: 'all' });
 //
 // mode:  'countries' | 'capitals' | 'subdivisions' | 'cities'
-// scope: a country id (e.g. 'SA') or 'all' (whole Arab world); used by subdivisions and cities
+// scope: a country id (e.g. 'SA') or 'all' (whole Arab world); used by subdivisions and cities.
+//        'world' = every country on Earth (cities only; see src/pages/world.js)
 
 import { Globe } from '../globe/globe.js';
 import { THEME } from '../theme.js';
-import { loadWorld, loadCountries, loadSubdivisions, loadCities, loadBlurbs } from '../data.js';
-import { countryEntries, capitalEntries, subdivisionEntries, cityEntries, countryQualifiers } from './entries.js';
+import { loadWorld, loadCountries, loadSubdivisions, loadCities, loadBlurbs, loadStates, loadWorldCities } from '../data.js';
+import { countryEntries, capitalEntries, subdivisionEntries, cityEntries, countryQualifiers, worldCityEntries, stateQualifiers } from './entries.js';
 import { GameSession } from './session.js';
 import { isCompleteCommand } from './commands.js';
 import { createAnswerInput } from '../ui/answer-input.js';
@@ -37,11 +38,22 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   loading.className = 'loading';
   loading.textContent = t('loading');
   root.append(loading);
-  const [world, countries] = await Promise.all([loadWorld(), loadCountries()]);
+  const wholeWorld = scope === 'world';
+  const [world, arabCountries, states] = await Promise.all([
+    loadWorld(wholeWorld ? 'world/map.topo.json' : undefined),
+    loadCountries(),
+    wholeWorld ? loadStates() : [],
+  ]);
+  // In the world game "countries" are all the UN states, with the Arab ones as in the other games
+  const countries = wholeWorld
+    ? states.map((s) => ({ ...s, capital: { id: s.capital } }))
+    : arabCountries;
+  globe.evenLand = wholeWorld; // the Arab world is not lighter than the rest there
   globe.setWorld(world);
   const countryById = new Map(countries.map((c) => [c.id, c]));
   const featureById = new Map(world.features.map((f) => [f.properties.id, f]));
-  const scopeIds = scope === 'all' ? countries.map((c) => c.id) : [scope];
+  const everything = scope === 'all' || wholeWorld;
+  const scopeIds = everything ? countries.map((c) => c.id) : [scope];
 
   // ---- the answers for this game
   const endless = mode === 'cities';
@@ -55,24 +67,32 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
       return subdivisionEntries(scopeIds[i], subs.features);
     });
   } else if (mode === 'cities') {
-    const lists = await Promise.all(scopeIds.map((id) => loadCities(id)));
-    entries = lists.flatMap((cities, i) => cityEntries(scopeIds[i], cities));
+    const isArab = new Set(arabCountries.map((c) => c.id));
+    const lists = await Promise.all(scopeIds.map(async (id) => (isArab.has(id)
+      ? cityEntries(id, await loadCities(id))
+      : worldCityEntries(id, await loadWorldCities(id)))));
+    entries = lists.flat();
     // National capitals get a star next to their name in the cities game
     const capitalIds = new Set(countries.map((c) => c.capital.id));
     for (const e of entries) e.isCapital = capitalIds.has(e.id);
   } else throw new Error(`Unknown game mode: ${mode}`);
 
   // Info-box texts for the answer list (blurbs), joined to the entries by place id
-  const blurbFiles = mode === 'countries' || mode === 'capitals' ? ['countries'] : scopeIds;
+  const blurbFiles = mode === 'countries' || mode === 'capitals' ? ['countries'] : scopeIds.filter((id) => arabCountries.some((c) => c.id === id));
   const blurbs = Object.assign({}, ...(await Promise.all(blurbFiles.map((f) => loadBlurbs(f).catch(() => ({}))))));
   for (const entry of entries) entry.blurb = blurbs[entry.id] || null;
 
+  await new Promise((r) => setTimeout(r, 0)); // let the page draw before preparing the names
+  const session = new GameSession({
+    entries,
+    qualifiers: wholeWorld ? stateQualifiers(states) : countryQualifiers(countries),
+    endless,
+  });
   loading.remove();
-  const session = new GameSession({ entries, qualifiers: countryQualifiers(countries), endless });
 
   // ---- the page around the globe (list first: the phone layout relies on this order)
-  // Cities of the whole Arab world: a second tab counts the cities found in each country
-  const countryCounts = endless && scope === 'all' ? createCountryCounts(countries) : null;
+  // Cities of the whole Arab world (or the world): a second tab counts the cities found in each country
+  const countryCounts = endless && everything ? createCountryCounts(countries) : null;
   const list = createGuessList({ countryCounts });
   const hud = createHud({
     endless,
@@ -132,10 +152,12 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     // The Comoros are far south: leaving them out of the framing keeps the view centred.
     features: world.features.filter((f) => f.properties.arab && (scope !== 'all' || f.properties.id !== 'KM')),
   };
-  const home = scope === 'all' || mode === 'countries' || mode === 'capitals'
+  const home = wholeWorld ? [20, 20] : scope === 'all' || mode === 'countries' || mode === 'capitals'
     ? arabWorld
     : featureById.get(scope);
-  globe.flyTo(home, { duration: 900 });
+  const homeZoom = wholeWorld ? { zoom: 1 } : {};
+  const goHome = () => globe.flyTo(home, homeZoom);
+  globe.flyTo(home, { duration: 900, ...homeZoom });
 
   // ---- what the globe shows for each answer
   const points = new Map(); // entry id -> point (capitals and cities)
@@ -185,16 +207,23 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     }
   }
 
-  session.on('found', ({ entry, restored }) => {
+  session.on('found', ({ entry }) => {
     showOnGlobe([entry], THEME.found);
     list.add(entry, { context: () => contextOf(entry), showFlag: mode === 'countries' });
     hud.setCount(session.count, session.total);
-    if (!restored) {
-      countryCounts?.update(session.countByCountry(), { flash: entry.country });
-      globe.showBriefly(targetOf(entry));
-      saveProgress();
-    }
+    countryCounts?.update(session.countByCountry(), { flash: entry.country });
+    globe.showBriefly(targetOf(entry));
+    saveProgress();
   });
+
+  // Many answers at once, the first one at the top of the list
+  const addAtOnce = (many) => {
+    showOnGlobe(many, THEME.found);
+    list.addMany(many, (entry) => ({ context: () => contextOf(entry), showFlag: mode === 'countries' }));
+    hud.setCount(session.count, session.total);
+    countryCounts?.update(session.countByCountry());
+  };
+  session.on('restore', ({ entries: saved }) => addAtOnce([...saved].reverse()));
 
   session.on('reveal', ({ entries: missing }) => {
     showOnGlobe(missing, THEME.revealed);
@@ -203,17 +232,14 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     }
     hud.setGameOver(true);
     input.disable();
-    globe.flyTo(home);
+    goHome();
     endCard.show({ found: session.count, total: session.total, ms: hud.stopTimer() });
   });
 
   // "/complete": everything filled in. Not saved, so the cities game's real progress stays.
   session.on('fill', ({ entries: missing }) => {
-    showOnGlobe(missing, THEME.found);
-    list.addMany(missing, (entry) => ({ context: () => contextOf(entry), showFlag: mode === 'countries' }));
-    hud.setCount(session.count, session.total);
-    countryCounts?.update(session.countByCountry());
-    globe.flyTo(home);
+    addAtOnce(missing);
+    goHome();
   });
 
   session.on('complete', () => {
@@ -287,7 +313,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     input.clear();
     input.say('');
     input.focus();
-    globe.flyTo(home);
+    goHome();
     if (wasFilled) loadProgress();
   }
 

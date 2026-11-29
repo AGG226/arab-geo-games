@@ -26,7 +26,7 @@ export class Matcher {
       for (const key of keysFor(entry.names)) addTo(this.index, key, entry);
     }
     for (const list of this.index.values()) {
-      list.sort((a, b) => (b.population || 0) - (a.population || 0));
+      if (list.length > 1) list.sort((a, b) => (b.population || 0) - (a.population || 0));
     }
     for (const q of qualifiers) {
       for (const key of keysFor(q.names)) {
@@ -34,7 +34,12 @@ export class Matcher {
         this.qualifierIndex.get(key).add(q.id);
       }
     }
-    this.sortedKeys = [...this.index.keys()].sort();
+  }
+
+  /** All keys in order, for couldBeLonger(). Made when first needed (the world game has 400,000). */
+  get sortedKeys() {
+    this.keysInOrder ??= [...this.index.keys()].sort();
+    return this.keysInOrder;
   }
 
   /**

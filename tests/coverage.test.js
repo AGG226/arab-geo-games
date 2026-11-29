@@ -127,10 +127,11 @@ describe('every city is guessable', () => {
 });
 
 describe('file sizes stay reasonable', () => {
-  const files = [];
+  const files = []; // the Arab games (the unlisted world game, in data/world, has its own limits below)
   const walk = (dir) => {
     for (const f of fs.readdirSync(dir)) {
       const p = path.join(dir, f);
+      if (p === path.join(DATA, 'world')) continue;
       if (fs.statSync(p).isDirectory()) walk(p); else files.push([p, fs.statSync(p).size]);
     }
   };

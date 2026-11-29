@@ -4,6 +4,7 @@
 //   const session = new GameSession({ entries, matcher, endless: false });
 //   session.on('found', ({ entry }) => ...);   // a correct answer
 //   session.on('reveal', ({ entries }) => ...); // "give up": the missing answers
+//   session.on('restore', ({ entries }) => ...); // saved progress put back, oldest first
 //   session.on('fill', ({ entries }) => ...);   // "/complete": all answers filled in at once
 //   session.submit('الرياض', { final: true });  // Enter pressed
 
@@ -94,12 +95,14 @@ export class GameSession {
   /** Mark answers as found again (saved progress), e.g. after reloading the page. */
   restore(ids) {
     const byId = new Map(this.entries.map((e) => [e.id, e]));
+    const restored = [];
     for (const id of ids) {
       const entry = byId.get(id);
       if (!entry || this.found.has(id)) continue;
       this.found.set(id, { entry, revealed: false, order: this.order++ });
-      this.#emit('found', { entry, restored: true });
+      restored.push(entry);
     }
+    if (restored.length) this.#emit('restore', { entries: restored });
   }
 
   /** The ids found so far, in the order they were found (for saving progress). */

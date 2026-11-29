@@ -52,6 +52,9 @@ function words(s) {
     .filter(Boolean);
 }
 
+const GENERIC_AR = new Set(GENERIC_WORDS.ar.map(unifyArabicLetters));
+const GENERIC_EN = new Set(GENERIC_WORDS.en);
+
 const ARABIC_ARTICLE = /^ال(?=..)/;          // "ال" at the start of a word (if 2+ letters follow)
 const LATIN_ARTICLE = /^(al|el|ad|adh|as|ash|at|ath|az|ar|an|ed|es|et|ez|er|en)$/;
 
@@ -62,8 +65,8 @@ const LATIN_ARTICLE = /^(al|el|ad|adh|as|ash|at|ath|az|ar|an|ed|es|et|ez|er|en)$
  * @param {boolean} [options.dropGenericWords]  also leave out words like "محافظة" / "Governorate"
  */
 export function normalize(text, { dropGenericWords = false } = {}) {
-  const genericAr = dropGenericWords ? new Set(GENERIC_WORDS.ar.map(unifyArabicLetters)) : null;
-  const genericEn = dropGenericWords ? new Set(GENERIC_WORDS.en) : null;
+  const genericAr = dropGenericWords ? GENERIC_AR : null;
+  const genericEn = dropGenericWords ? GENERIC_EN : null;
   const parts = [];
   const ws = words(unifyArabicLetters(String(text)));
   ws.forEach((w, i) => {

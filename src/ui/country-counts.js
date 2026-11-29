@@ -19,7 +19,7 @@ export function createCountryCounts(countries) {
     const row = document.createElement('li');
     row.dataset.id = country.id;
     row.innerHTML = `
-      <img class="flag" alt="" src="${import.meta.env.BASE_URL}flags/${country.id.toLowerCase()}.svg">
+      <img class="flag" alt="" loading="lazy" src="${import.meta.env.BASE_URL}flags/${country.id.toLowerCase()}.svg">
       <span class="name"></span>
       <span class="n"></span>
       <span class="bar"></span>`;

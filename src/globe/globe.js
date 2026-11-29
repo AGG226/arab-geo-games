@@ -38,6 +38,7 @@ export class Globe {
     this.subdivisions = new Map();   // countryId -> { lod } built from loadSubdivisions()
     this.highlights = new Map();     // feature id -> colour
     this.points = [];                // [{ lon, lat, color, radius, label }]
+    this.evenLand = false;           // true: the Arab world is drawn like the rest (world game)
 
     this.animation = null;           // the running fly-to, if any
     this.needsDraw = false;
@@ -223,7 +224,7 @@ export class Globe {
       ctx.beginPath();
       path(f);
       ctx.fillStyle = this.highlights.get(f.properties.id)
-        || (f.properties.arab ? THEME.landArab : THEME.landOther);
+        || (f.properties.arab || this.evenLand ? THEME.landArab : THEME.landOther);
       ctx.fill();
     }
 
@@ -301,13 +302,40 @@ export class Globe {
     return shapes;
   }
 
+  /**
+   * Where a dot is on screen: a function (point) -> [x, y], or null on the far side of the
+   * globe. The same result as this.projection, but much faster, because there can be
+   * 200,000 dots. Each dot remembers its direction from the centre of the globe.
+   */
+  #dotPlacer() {
+    const [cx, cy] = this.projection.translate();
+    const r = this.radius * this.zoom;
+    const front = direction(this.center);                          // towards the player
+    const right = direction([this.center[0] + 90, 0]);             // to the right on screen
+    const up = direction([this.center[0], this.center[1] + 90]);   // upwards on screen
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    return (p) => {
+      const d = (p.direction ??= direction([p.lon, p.lat]));
+      if (dot(d, front) < 0.01) return null;
+      return [cx + r * dot(d, right), cy - r * dot(d, up)];
+    };
+  }
+
   #drawPoints() {
     const { ctx } = this;
     const visible = [];
+    const place = this.#dotPlacer();
+    // Tens of thousands of dots: one per 2×2 pixels looks the same and draws much faster
+    const cols = (this.width + 20) >> 1;
+    const taken = this.points.length > 5000 ? new Uint8Array((cols + 1) * (((this.height + 20) >> 1) + 1)) : null;
     for (const p of this.points) {
-      if (geoDistance([p.lon, p.lat], this.center) > Math.PI / 2 - 0.01) continue; // far side
-      const xy = this.projection([p.lon, p.lat]);
+      const xy = place(p);
       if (!xy || xy[0] < -10 || xy[1] < -10 || xy[0] > this.width + 10 || xy[1] > this.height + 10) continue;
+      if (taken) {
+        const cell = ((xy[1] + 10) >> 1) * cols + ((xy[0] + 10) >> 1);
+        if (taken[cell]) continue;
+        taken[cell] = 1;
+      }
       visible.push([p, xy]);
     }
     // Draw all dots of one colour as a single shape: thousands of city dots stay fast.
@@ -338,6 +366,7 @@ export class Globe {
     ctx.textAlign = 'left';
     ctx.direction = 'ltr';
     ctx.lineJoin = 'round';
+    if (!visible.some(([p]) => p.label)) return;
     const placed = []; // boxes of labels drawn so far
     const dots = visible.map(([p, [x, y]]) => [x - (p.radius || 3), y - (p.radius || 3), x + (p.radius || 3), y + (p.radius || 3)]);
     const overlaps = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
@@ -490,9 +519,9 @@ export class Globe {
     // 1. The nearest dot within pointRadius pixels, on the visible side
     let best = null;
     let bestD = pointRadius * pointRadius;
+    const place = this.#dotPlacer();
     for (const p of this.points) {
-      if (geoDistance([p.lon, p.lat], this.center) > Math.PI / 2 - 0.01) continue;
-      const xy = this.projection([p.lon, p.lat]);
+      const xy = place(p);
       if (!xy) continue;
       const d = (xy[0] - x) ** 2 + (xy[1] - y) ** 2;
       if (d < bestD) { bestD = d; best = p; }
@@ -651,3 +680,10 @@ function addCullingInfo(f) {
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const wrapLon = (lon) => ((((lon + 180) % 360) + 360) % 360) - 180;
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+/** A point on the globe as a direction [x, y, z] of length 1. */
+function direction([lon, lat]) {
+  const a = (lon * Math.PI) / 180;
+  const b = (lat * Math.PI) / 180;
+  return [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)];
+}

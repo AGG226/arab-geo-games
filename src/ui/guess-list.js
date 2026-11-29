@@ -15,6 +15,8 @@ import { formatPopulation, formatNumber } from './format.js';
  * @param {object} [o]
  * @param {object} [o.countryCounts]   from createCountryCounts(): shown as a second tab, "By country"
  */
+const PAGE = 200; // answers shown at first; more appear when scrolling down (the world game can have thousands)
+
 export function createGuessList({ countryCounts = null } = {}) {
   const aside = document.createElement('aside');
   aside.className = 'guess-list collapsed';
@@ -32,7 +34,22 @@ export function createGuessList({ countryCounts = null } = {}) {
   const title = aside.querySelector('.title');
   const toggle = aside.querySelector('.toggle');
   const items = aside.querySelector('.guess-items');
-  const added = []; // every answer shown, oldest first: [{ entry, options }]
+  const added = []; // every answer, oldest first: [{ entry, options }]
+  let shown = 0;    // how many of them (the newest) are in the page now
+
+  // Draw the newest `count` answers; scrolling to the bottom adds older ones
+  const drawItem = ({ entry, options }) => renderItem(entry, options, false);
+  const drawPage = (count) => {
+    shown = Math.min(count, added.length);
+    items.replaceChildren(...added.slice(added.length - shown).reverse().map(drawItem));
+  };
+  items.addEventListener('scroll', () => {
+    if (shown >= added.length || items.scrollTop + items.clientHeight < items.scrollHeight - 600) return;
+    const end = added.length - shown;
+    const older = added.slice(Math.max(0, end - PAGE), end).reverse();
+    shown += older.length;
+    items.append(...older.map(drawItem));
+  });
 
   const tabs = [...aside.querySelectorAll('.tab')];
   let shownTab = 'answers';
@@ -79,6 +96,7 @@ export function createGuessList({ countryCounts = null } = {}) {
     add(entry, options = {}) {
       added.push({ entry, options });
       items.prepend(renderItem(entry, options, true));
+      shown++;
       updateHeader();
       items.scrollTop = 0;
     },
@@ -90,11 +108,9 @@ export function createGuessList({ countryCounts = null } = {}) {
      * @param {(entry) => object} optionsFor   the options for each one, as in add()
      */
     addMany(entries, optionsFor) {
-      const fragment = document.createDocumentFragment();
-      for (const entry of entries) fragment.append(renderItem(entry, optionsFor(entry), false));
       // `added` is oldest first, and the top of the list is the newest
       for (const entry of [...entries].reverse()) added.push({ entry, options: optionsFor(entry) });
-      items.prepend(fragment);
+      drawPage(PAGE);
       updateHeader();
       items.scrollTop = 0;
     },
@@ -102,7 +118,7 @@ export function createGuessList({ countryCounts = null } = {}) {
     /** Redraw every answer in the current language (keeps the order and scroll position). */
     relabel() {
       const scroll = items.scrollTop;
-      items.replaceChildren(...added.map(({ entry, options }) => renderItem(entry, options, false)).reverse());
+      drawPage(shown);
       items.scrollTop = scroll;
       countryCounts?.relabel();
       updateHeader();
@@ -110,7 +126,7 @@ export function createGuessList({ countryCounts = null } = {}) {
 
     clear() {
       added.length = 0;
-      items.innerHTML = '';
+      drawPage(0);
       updateHeader();
     },
   };

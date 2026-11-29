@@ -18,7 +18,8 @@ walk(DATA);
 
 describe('generated data', () => {
   it('never contains the name "Israel" in any language (rule 2)', () => {
-    const banned = /israel|إسرائيل|اسرائيل|ישראל/i;
+    // (not the Canadian town Disraeli, in the world cities game)
+    const banned = /(?<!d)israel|إسرائيل|اسرائيل|ישראל/i;
     const offenders = files.filter((f) => banned.test(fs.readFileSync(f, 'utf8')));
     expect(offenders).toEqual([]);
   });
