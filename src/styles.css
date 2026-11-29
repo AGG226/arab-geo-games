@@ -172,6 +172,46 @@ body {
 .guess-item .meta { font-size: 13px; color: #cfcfcf; margin-top: 4px; }
 .guess-item .meta div + div { margin-top: 1px; }
 .guess-item .tag { display: inline-block; font-size: 11.5px; color: var(--revealed); margin-inline-start: 6px; font-weight: 600; }
+.guess-list [hidden] { display: none; }
+
+/* Cities game (whole Arab world): the panel's two tabs, and the cities found per country */
+.guess-list .tabs { display: flex; gap: 14px; min-width: 0; }
+.guess-list .tab {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.guess-list .tab:hover { color: var(--text); }
+.guess-list .tab[aria-selected="true"] { color: var(--text); border-color: var(--found); }
+.country-counts { list-style: none; margin: 0; padding: 4px 0; overflow-y: auto; flex: 1; overscroll-behavior: contain; }
+.country-counts li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 8px;
+}
+.country-counts .flag { width: 26px; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.country-counts .name { flex: 1; min-width: 0; }
+.country-counts .n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.country-counts .bar { /* thin line under the row, compared with the country found most */
+  position: absolute;
+  inset-inline-start: 14px;
+  bottom: 2px;
+  width: calc((100% - 28px) * var(--share, 0));
+  height: 2px;
+  border-radius: 1px;
+  background: var(--found);
+  transition: width 0.3s;
+}
+.country-counts li.none { color: var(--muted); }
+.country-counts li.none .flag { opacity: 0.45; }
+.country-counts li.fresh { animation: arrive 1.2s ease-out; }
 .guess-empty { padding: 16px 14px; color: var(--muted); font-size: 13px; }
 
 /* ---------------------------------------------------------------- phones */
@@ -191,7 +231,8 @@ body {
     width: min(320px, calc(100vw - 20px));
     max-height: 46vh;
   }
-  .guess-list.collapsed .guess-items { display: none; }
+  .guess-list.collapsed .guess-items,
+  .guess-list.collapsed .country-counts { display: none; }
   .guess-list.collapsed header { border-bottom: 0; }
   .guess-list .toggle { display: inline-block; }
   .guess-item .flag { height: 48px; }

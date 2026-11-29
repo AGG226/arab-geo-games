@@ -50,6 +50,15 @@ export class GameSession {
     return n;
   }
 
+  /** How many answers were found in each country: Map of country id -> number. */
+  countByCountry() {
+    const counts = new Map();
+    for (const { entry, revealed } of this.found.values()) {
+      if (!revealed) counts.set(entry.country, (counts.get(entry.country) || 0) + 1);
+    }
+    return counts;
+  }
+
   get total() {
     return this.endless ? null : this.entries.length;
   }

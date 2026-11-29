@@ -66,6 +66,22 @@ describe('GameSession: cities game (endless)', () => {
   });
 });
 
+describe('cities found per country', () => {
+  it('counts found answers by country, without revealed ones', () => {
+    const city = (id, country) => ({ id, country, names: [id], population: 1 });
+    const s = new GameSession({ entries: [city('riyadh', 'SA'), city('jeddah', 'SA'), city('cairo', 'EG')], endless: true });
+    expect(s.countByCountry().size).toBe(0);
+    for (const name of ['riyadh', 'cairo', 'jeddah']) s.submit(name, { final: true });
+    expect([...s.countByCountry()]).toEqual([['SA', 2], ['EG', 1]]);
+    s.reset();
+    expect(s.countByCountry().size).toBe(0);
+    const finite = new GameSession({ entries: [city('riyadh', 'SA'), city('cairo', 'EG')] });
+    finite.submit('riyadh', { final: true });
+    finite.giveUp();
+    expect([...finite.countByCountry()]).toEqual([['SA', 1]]);
+  });
+});
+
 describe('the /complete command', () => {
   it('is recognised only when typed in full', () => {
     expect(isCompleteCommand('/complete')).toBe(true);

@@ -5,16 +5,27 @@
 //   list.add(entry, { revealed: false, context: () => 'السعودية', showFlag: true })
 //   list.relabel()   // after a language change: redraw every answer in the new language
 //   list.clear()
+//
+// The cities game can give it a second tab: createGuessList({ countryCounts }), see country-counts.js.
 
 import { t, nameOf, getLang } from '../i18n.js';
 import { formatPopulation, formatNumber } from './format.js';
 
-export function createGuessList() {
+/**
+ * @param {object} [o]
+ * @param {object} [o.countryCounts]   from createCountryCounts(): shown as a second tab, "By country"
+ */
+export function createGuessList({ countryCounts = null } = {}) {
   const aside = document.createElement('aside');
   aside.className = 'guess-list collapsed';
   aside.innerHTML = `
     <header>
-      <span class="title"></span>
+      ${countryCounts
+    ? `<div class="tabs" role="tablist">
+        <button class="tab title" type="button" role="tab" data-tab="answers"></button>
+        <button class="tab" type="button" role="tab" data-tab="countries"></button>
+      </div>`
+    : '<span class="title"></span>'}
       <button class="btn toggle" type="button" aria-expanded="false"></button>
     </header>
     <ol class="guess-items" aria-live="polite"></ol>`;
@@ -23,8 +34,18 @@ export function createGuessList() {
   const items = aside.querySelector('.guess-items');
   const added = []; // every answer shown, oldest first: [{ entry, options }]
 
+  const tabs = [...aside.querySelectorAll('.tab')];
+  let shownTab = 'answers';
+  if (countryCounts) aside.append(countryCounts.element);
+
   const updateHeader = () => {
     title.textContent = `${t('answers')} (${formatNumber(added.length)})`;
+    if (countryCounts) {
+      aside.querySelector('[data-tab="countries"]').textContent = t('byCountry');
+      for (const tab of tabs) tab.setAttribute('aria-selected', String(tab.dataset.tab === shownTab));
+      items.hidden = shownTab !== 'answers';
+      countryCounts.element.hidden = shownTab !== 'countries';
+    }
     const open = !aside.classList.contains('collapsed');
     toggle.textContent = open ? '▾' : '▴';
     toggle.setAttribute('aria-expanded', String(open));
@@ -33,6 +54,14 @@ export function createGuessList() {
     aside.classList.toggle('collapsed');
     updateHeader();
   });
+  for (const tab of tabs) {
+    tab.addEventListener('mousedown', (e) => e.preventDefault()); // keep the cursor in the answer box
+    tab.addEventListener('click', () => {
+      shownTab = tab.dataset.tab;
+      aside.classList.remove('collapsed'); // on phones, choosing a tab also opens the panel
+      updateHeader();
+    });
+  }
   updateHeader();
 
   return {
@@ -75,6 +104,7 @@ export function createGuessList() {
       const scroll = items.scrollTop;
       items.replaceChildren(...added.map(({ entry, options }) => renderItem(entry, options, false)).reverse());
       items.scrollTop = scroll;
+      countryCounts?.relabel();
       updateHeader();
     },
 

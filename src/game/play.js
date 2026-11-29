@@ -15,6 +15,7 @@ import { GameSession } from './session.js';
 import { isCompleteCommand } from './commands.js';
 import { createAnswerInput } from '../ui/answer-input.js';
 import { createGuessList } from '../ui/guess-list.js';
+import { createCountryCounts } from '../ui/country-counts.js';
 import { createHud } from '../ui/hud.js';
 import { createEndCard } from '../ui/end-card.js';
 import { createMapTooltip } from '../ui/map-tooltip.js';
@@ -70,7 +71,9 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   const session = new GameSession({ entries, qualifiers: countryQualifiers(countries), endless });
 
   // ---- the page around the globe (list first: the phone layout relies on this order)
-  const list = createGuessList();
+  // Cities of the whole Arab world: a second tab counts the cities found in each country
+  const countryCounts = endless && scope === 'all' ? createCountryCounts(countries) : null;
+  const list = createGuessList({ countryCounts });
   const hud = createHud({
     endless,
     menuHref,
@@ -187,6 +190,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     list.add(entry, { context: () => contextOf(entry), showFlag: mode === 'countries' });
     hud.setCount(session.count, session.total);
     if (!restored) {
+      countryCounts?.update(session.countByCountry(), { flash: entry.country });
       globe.showBriefly(targetOf(entry));
       saveProgress();
     }
@@ -208,6 +212,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     showOnGlobe(missing, THEME.found);
     list.addMany(missing, (entry) => ({ context: () => contextOf(entry), showFlag: mode === 'countries' }));
     hud.setCount(session.count, session.total);
+    countryCounts?.update(session.countByCountry());
     globe.flyTo(home);
   });
 
@@ -226,6 +231,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   function loadProgress() {
     if (finite) return;
     try { session.restore(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch { /* nothing saved */ }
+    countryCounts?.update(session.countByCountry());
   }
   loadProgress();
 
@@ -274,6 +280,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     points.clear();
     globe.setPoints([]);
     list.clear();
+    countryCounts?.update(session.countByCountry());
     hud.setCount(0, session.total);
     hud.setGameOver(false);
     input.disable(false);
