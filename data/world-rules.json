@@ -2,13 +2,13 @@
   "_comment": "Rules for the world cities game (scripts/09-world.js). The 22 Arab countries are copied unchanged from the Arab games; everything else follows the United Nations' position. GeoNames already files most disputed areas the UN's way (Crimea: Ukraine, Abkhazia and South Ossetia: Georgia, Karabakh: Azerbaijan, northern Cyprus: Cyprus).",
 
   "underState": {
-    "_comment": "GeoNames code of a territory -> the UN member state it counts for. Kosovo: UN Security Council resolution 1244; Taiwan: General Assembly resolution 2758; Chagos (IO): resolution 73/295. Mayotte (YT) is French, as in the Arab games. Where the UN calls sovereignty unsettled (Kashmir, Falklands/Malvinas, Kurils), towns count for the state that administers them.",
+    "_comment": "GeoNames code of a territory -> the UN member state it counts for. Kosovo is not here: it is its own country in this game (the owner's choice, an exception to the UN position). Taiwan: General Assembly resolution 2758; Chagos (IO): resolution 73/295. Mayotte (YT) is French, as in the Arab games. Where the UN calls sovereignty unsettled (Kashmir, Falklands/Malvinas, Kurils), towns count for the state that administers them.",
     "AI": "GB", "AS": "US", "AW": "NL", "AX": "FI", "BL": "FR", "BM": "GB", "BQ": "NL", "CC": "AU", "CK": "NZ", "CW": "NL",
     "CX": "AU", "FK": "GB", "FO": "DK", "GF": "FR", "GG": "GB", "GI": "GB", "GL": "DK", "GP": "FR", "GS": "GB", "GU": "US",
     "HK": "CN", "HM": "AU", "IM": "GB", "IO": "MU", "JE": "GB", "KY": "GB", "MF": "FR", "MO": "CN", "MP": "US", "MQ": "FR",
     "MS": "GB", "NC": "FR", "NF": "AU", "NU": "NZ", "PF": "FR", "PM": "FR", "PN": "GB", "PR": "US", "RE": "FR", "SH": "GB",
     "SJ": "NO", "SX": "NL", "TC": "GB", "TF": "FR", "TK": "NZ", "TW": "CN", "UM": "US", "VG": "GB", "VI": "US", "WF": "FR",
-    "XK": "RS", "YT": "FR"
+    "YT": "FR"
   },
 
   "skipCodes": {
@@ -18,7 +18,7 @@
 
   "mapShapes": {
     "_comment": "Natural Earth shapes that have no two-letter code of their own -> the state they belong to on this map.",
-    "ALD": "FI", "ATC": "AU", "BRI": "BR", "CLP": "FR", "CSI": "AU", "ESB": "GB", "WSB": "GB", "IOA": "AU", "KOS": "RS",
+    "ALD": "FI", "ATC": "AU", "BRI": "BR", "CLP": "FR", "CSI": "AU", "ESB": "GB", "WSB": "GB", "IOA": "AU", "KOS": "XK",
     "SDS": "SS", "USG": "CU", "SCR": null, "PGA": null, "FRA": "FR", "NOR": "NO"
   },
 

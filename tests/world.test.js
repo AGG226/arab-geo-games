@@ -36,7 +36,9 @@ describe('world map', () => {
   it.each([
     // the UN position outside the Arab world
     ['Simferopol', 34.1, 44.95, 'UA'], ['Sukhumi', 41.01, 43.0, 'GE'], ['Khankendi', 46.75, 39.82, 'AZ'],
-    ['Famagusta', 33.9, 35.15, 'CY'], ['Pristina', 21.16, 42.66, 'RS'], ['Taipei', 121.5, 25.04, 'CN'],
+    ['Famagusta', 33.9, 35.15, 'CY'], ['Taipei', 121.5, 25.04, 'CN'],
+    // Kosovo is its own country here (the one exception)
+    ['Pristina', 21.16, 42.66, 'XK'], ['Belgrade', 20.46, 44.81, 'RS'],
     // territories are part of their state
     ['San Juan', -66.1, 18.4, 'US'], ['central Greenland', -42, 72, 'DK'], ['Cayenne', -52.3, 4.9, 'FR'],
     // the Arab world as in the Arab games
@@ -48,8 +50,8 @@ describe('world map', () => {
 });
 
 describe('world cities', () => {
-  it('covers the 193 UN members and 2 observers, apart from the one the map rules leave out', () => {
-    expect(states).toHaveLength(194);
+  it('covers the 193 UN members and 2 observers, apart from the one the map rules leave out, plus Kosovo', () => {
+    expect(states).toHaveLength(195);
     for (const s of states) expect(entriesOf(s.id).length, s.id).toBeGreaterThan(0);
   });
   it('has exactly the same Arab cities as the Arab games', () => {
@@ -77,7 +79,9 @@ describe('world cities', () => {
     expect(find('طرابلس، لبنان')).toMatch(/LB$/);
     expect(find('San Juan, Puerto Rico')).toMatch(/US$/);
     expect(find('Taipei, China')).toMatch(/CN$/);
-    expect(find('Pristina, Serbia')).toMatch(/RS$/);
+    expect(find('Pristina, Kosovo')).toBe('Pristina XK');
+    expect(find('بريشتينا، كوسوفو')).toBe('Pristina XK');
+    expect(find('Belgrade, Serbia')).toBe('Belgrade RS');
     expect(matcher.match('San Juan, Puerto Rico').entry.group).toBe('PR');
   });
   it('files stay within the size limits (a host file may be 25 MB at most)', () => {

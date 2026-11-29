@@ -189,7 +189,7 @@ for (const f of dissolved.features) f.properties.arab = arabShapes.has(f.propert
 const locate = makeLocator(dissolved.features);
 for (const [name, lon, lat, expect] of [
   ['Simferopol', 34.1, 44.95, 'UA'], ['Donetsk', 37.8, 48.0, 'UA'], ['Sukhumi', 41.01, 43.0, 'GE'], ['Tskhinvali', 43.96, 42.22, 'GE'],
-  ['Khankendi', 46.75, 39.82, 'AZ'], ['Tiraspol', 29.6, 46.84, 'MD'], ['Famagusta', 33.9, 35.15, 'CY'], ['Pristina', 21.16, 42.66, 'RS'],
+  ['Khankendi', 46.75, 39.82, 'AZ'], ['Tiraspol', 29.6, 46.84, 'MD'], ['Famagusta', 33.9, 35.15, 'CY'], ['Pristina', 21.16, 42.66, 'XK'], ['Belgrade', 20.46, 44.81, 'RS'],
   ['Taipei', 121.5, 25.04, 'CN'], ['Hong Kong', 114.15, 22.35, 'CN'], ['San Juan', -66.1, 18.4, 'US'], ['central Greenland', -42, 72, 'DK'],
   ['Cayenne', -52.3, 4.9, 'FR'], ['Lethem', -59.8, 3.38, 'GY'], ['Diego Garcia', 72.42, -7.31, 'MU'], ['Mamoudzou', 45.15, -12.82, 'FR'],
   ['Laayoune', -13.2, 27.15, 'MA'], ['Haifa', 34.99, 32.8, 'PS'], ['Majdal Shams', 35.77, 33.27, 'SY'], ['Hargeisa', 44.06, 9.56, 'SO'],
