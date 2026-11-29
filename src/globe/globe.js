@@ -242,14 +242,22 @@ export class Globe {
       const subs = this.#level(layer, pixelsPerRadian);
       // Skip a country whose subdivisions are all off-screen (big saving when zoomed in)
       if (!subs.features.some((f) => this.#mayBeVisible(f, maxAngle))) continue;
+      const byColor = new Map(); // one shape per colour: much faster than filling each on its own
+      let plain = 0;
       for (const f of subs.features) {
         const color = this.highlights.get(f.properties.id);
-        if (!color || !this.#mayBeVisible(f, maxAngle)) continue;
+        if (!color) { plain++; continue; }
+        if (!this.#mayBeVisible(f, maxAngle)) continue;
+        if (!byColor.has(color)) byColor.set(color, []);
+        byColor.get(color).push(f);
+      }
+      for (const [color, list] of byColor) {
         ctx.beginPath();
-        path(f);
+        for (const f of list) path(f);
         ctx.fillStyle = color;
         ctx.fill();
       }
+      if (!plain) continue; // all coloured: the dark outlines (below) replace the grey lines
       ctx.beginPath();
       path(subs.borders);
       ctx.lineWidth = THEME.subBorderWidth;

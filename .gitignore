@@ -3,3 +3,6 @@ dist/
 scripts/.cache/
 .DS_Store
 .claude/
+.wrangler/
+.dev.vars
+server/world-folder.js

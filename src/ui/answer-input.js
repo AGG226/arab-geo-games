@@ -91,6 +91,8 @@ export function createAnswerInput({ hint, onType, onEnter }) {
     /** A message that stays (e.g. "you found them all"). */
     say(message) {
       clearTimeout(timer);
+      input.classList.remove('ok', 'bad', 'already');
+      delete feedback.dataset.kind;
       feedback.textContent = message;
     },
   };

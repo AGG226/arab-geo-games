@@ -54,8 +54,8 @@ export function loadCountries() {
  * One country's first-level subdivisions, in the same form as loadWorld():
  * { topology, objectName, features }.
  */
-export async function loadSubdivisions(countryId) {
-  const topology = await getJSON(`admin1/${countryId}.topo.json`);
+export async function loadSubdivisions(countryId, { world = false } = {}) {
+  const topology = await getJSON(`${world ? 'world/' : ''}admin1/${countryId}.topo.json`);
   return { topology, objectName: 'subdivisions', features: feature(topology, topology.objects.subdivisions).features };
 }
 
@@ -68,6 +68,12 @@ export async function loadCities(countryId) {
   const { fields, rows } = await getJSON(`cities/${countryId}.json`);
   return rows.map((row) => Object.fromEntries(fields.map((name, i) => [name, row[i]])));
 }
+
+/** The world games: every country, in the same form as loadCountries(). */
+export const loadWorldCountries = () => getJSON('world/countries.json');
+
+/** How many countries, capitals, subdivisions and cities the world games have (for the menu cards). */
+export const loadWorldTotals = () => getJSON('world-totals.json');
 
 /** The world cities game: every UN state (names, territories, capital city id). */
 export const loadStates = () => getJSON('world/states.json');

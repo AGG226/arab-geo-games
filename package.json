@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "server": "wrangler pages dev dist --port 8788 --d1 DB --compatibility-date 2026-11-01",
     "test": "vitest run",
     "data": "node scripts/build-all.js"
   },
@@ -25,9 +26,10 @@
     "topojson-server": "^3.0.1",
     "vite": "^8.4.0",
     "vitest": "^5.1.2",
+    "wrangler": "^4.169.1",
     "yauzl": "^3.4.0"
   },
-  "description": "Arabic-first geography quiz games about the 22 Arab League countries (static site).",
+  "description": "Arabic-first geography quiz games about the Arab world and the whole world.",
   "engines": {
     "node": ">=20"
   }

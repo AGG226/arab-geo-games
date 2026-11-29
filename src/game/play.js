@@ -6,11 +6,11 @@
 //
 // mode:  'countries' | 'capitals' | 'subdivisions' | 'cities'
 // scope: a country id (e.g. 'SA') or 'all' (whole Arab world); used by subdivisions and cities.
-//        'world' = every country on Earth (cities only; see src/pages/world.js)
+//        'world' = every country on Earth, in any game (only for accounts with access)
 
 import { Globe } from '../globe/globe.js';
 import { THEME } from '../theme.js';
-import { loadWorld, loadCountries, loadSubdivisions, loadCities, loadBlurbs, loadStates, loadWorldCities, loadWorldSubdivisionLines, loadSubdivisionNames, loadWorldSubdivisionNames } from '../data.js';
+import { loadWorld, loadCountries, loadSubdivisions, loadCities, loadBlurbs, loadStates, loadWorldCountries, loadWorldCities, loadWorldSubdivisionLines, loadSubdivisionNames, loadWorldSubdivisionNames } from '../data.js';
 import { countryEntries, capitalEntries, subdivisionEntries, cityEntries, countryQualifiers, worldCityEntries, stateQualifiers } from './entries.js';
 import { GameSession } from './session.js';
 import { isCompleteCommand } from './commands.js';
@@ -23,11 +23,14 @@ import { createMapTooltip } from '../ui/map-tooltip.js';
 import { adSlot } from '../ads/ads.js';
 import { t, nameOf, onLangChange } from '../i18n.js';
 import { createBordersToggle } from '../ui/borders-toggle.js';
+import { getAccount } from '../account/account.js';
+import { openProgress } from '../account/progress.js';
 import { createLangToggle } from '../ui/lang-toggle.js';
 import { formatNumber } from '../ui/format.js';
 
 export async function startGame(root, { mode, scope = 'all', menuHref = './' }) {
   const finite = mode !== 'cities';
+  const accountPromise = finite ? null : getAccount(); // asked early, used when the data is here
   // ---- globe
   const canvas = document.createElement('canvas');
   canvas.id = 'globe';
@@ -40,15 +43,14 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   loading.textContent = t('loading');
   root.append(loading);
   const wholeWorld = scope === 'world';
-  const [world, arabCountries, states] = await Promise.all([
+  const [world, arabCountries, worldCountries, states] = await Promise.all([
     loadWorld(wholeWorld ? 'world/map.topo.json' : undefined),
     loadCountries(),
-    wholeWorld ? loadStates() : [],
+    wholeWorld ? loadWorldCountries() : null,
+    wholeWorld && mode === 'cities' ? loadStates() : [],
   ]);
-  // In the world game "countries" are all the UN states, with the Arab ones as in the other games
-  const countries = wholeWorld
-    ? states.map((s) => ({ ...s, capital: { id: s.capital } }))
-    : arabCountries;
+  const countries = worldCountries || arabCountries;
+  const isArab = new Set(arabCountries.map((c) => c.id));
   globe.evenLand = wholeWorld; // the Arab world is not lighter than the rest there
   globe.setWorld(world);
   const countryById = new Map(countries.map((c) => [c.id, c]));
@@ -62,13 +64,14 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   if (mode === 'countries') entries = countryEntries(countries, world.features);
   else if (mode === 'capitals') entries = capitalEntries(countries);
   else if (mode === 'subdivisions') {
-    const lists = await Promise.all(scopeIds.map((id) => loadSubdivisions(id)));
+    // (a few tiny countries have no subdivisions)
+    const withSubs = scopeIds.filter((id) => countryById.get(id).subdivisions > 0);
+    const lists = await Promise.all(withSubs.map((id) => loadSubdivisions(id, { world: !isArab.has(id) })));
     entries = lists.flatMap((subs, i) => {
-      globe.addSubdivisions(scopeIds[i], subs);
-      return subdivisionEntries(scopeIds[i], subs.features);
+      globe.addSubdivisions(withSubs[i], subs);
+      return subdivisionEntries(withSubs[i], subs.features);
     });
   } else if (mode === 'cities') {
-    const isArab = new Set(arabCountries.map((c) => c.id));
     const [subNames, worldSubNames] = await Promise.all([
       loadSubdivisionNames(),
       wholeWorld ? loadWorldSubdivisionNames() : {},
@@ -83,14 +86,16 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   } else throw new Error(`Unknown game mode: ${mode}`);
 
   // Info-box texts for the answer list (blurbs), joined to the entries by place id
-  const blurbFiles = mode === 'countries' || mode === 'capitals' ? ['countries'] : scopeIds.filter((id) => arabCountries.some((c) => c.id === id));
+  const blurbFiles = mode === 'countries' || mode === 'capitals' ? ['countries'] : scopeIds.filter((id) => isArab.has(id));
   const blurbs = Object.assign({}, ...(await Promise.all(blurbFiles.map((f) => loadBlurbs(f).catch(() => ({}))))));
   for (const entry of entries) entry.blurb = blurbs[entry.id] || null;
 
+  const account = finite ? null : await accountPromise;
+  const store = finite ? null : await openProgress(scope, account);
   await new Promise((r) => setTimeout(r, 0)); // let the page draw before preparing the names
   const session = new GameSession({
     entries,
-    qualifiers: wholeWorld ? stateQualifiers(states) : countryQualifiers(countries),
+    qualifiers: states.length ? stateQualifiers(states) : countryQualifiers(countries),
     endless,
   });
   loading.remove();
@@ -113,8 +118,8 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   // The hint line: cities game (spec), and the whole-Arab-world subdivisions game,
   // where names like "العاصمة" repeat across countries (agreed rule 13).
   const hint = mode === 'cities'
-    ? () => `${t('citiesHint')} · ${t('progressSaved')}`
-    : mode === 'subdivisions' && scope === 'all' ? () => t('namesHint') : '';
+    ? () => `${t('citiesHint')} · ${t(account ? 'progressSavedAccount' : 'progressSaved')}`
+    : mode === 'subdivisions' && everything ? () => t('namesHint') : '';
   const input = createAnswerInput({
     hint,
     onType: (text) => answer(text, { final: false }),
@@ -125,7 +130,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   // Cities games: a button to show or hide the subdivision borders
   const bordersToggle = mode === 'cities' && createBordersToggle({
     load: async () => {
-      const ids = scopeIds.filter((id) => arabCountries.some((c) => c.id === id));
+      const ids = scopeIds.filter((id) => isArab.has(id));
       const [lines, ...subdivisions] = await Promise.all([
         wholeWorld ? loadWorldSubdivisionLines() : null,
         ...ids.map((id) => loadSubdivisions(id)),
@@ -209,7 +214,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
       const parts = [entry.subdivision, country].filter(Boolean).map((place) => nameOf(place));
       return [...new Set(parts)].join(t('listComma'));
     }
-    if (entry.kind === 'subdivision' && scope === 'all') return nameOf(country);
+    if (entry.kind === 'subdivision' && everything) return nameOf(country);
     return '';
   };
 
@@ -226,7 +231,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   function handle(result) {
     if (result.status === 'correct') {
       input.clear();
-      input.flash('ok');
+      if (!session.complete) input.flash('ok'); // (the "found them all" message stays)
     } else if (result.status === 'already') {
       input.flash('already', t('already', { name: nameOf(result.entry) }));
     } else if (result.status === 'wrong') {
@@ -254,9 +259,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
 
   session.on('reveal', ({ entries: missing }) => {
     showOnGlobe(missing, THEME.revealed);
-    for (const entry of missing) {
-      list.add(entry, { revealed: true, context: () => contextOf(entry), showFlag: mode === 'countries' });
-    }
+    list.addMany([...missing].reverse(), (entry) => ({ revealed: true, context: () => contextOf(entry), showFlag: mode === 'countries' }));
     hud.setGameOver(true);
     input.disable();
     goHome();
@@ -275,15 +278,14 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     endCard.show({ found: session.count, total: session.total, ms: hud.stopTimer() });
   });
 
-  // ---- cities game: progress is kept on this device (agreed rule 16)
-  const storageKey = `progress:${mode}:${scope}`;
+  // ---- cities game: progress is kept in the account, or on this device when signed out
   function saveProgress() {
-    if (finite) return;
-    try { localStorage.setItem(storageKey, JSON.stringify(session.foundIds())); } catch { /* storage full or blocked */ }
+    if (!finite) store.save(session.foundIds());
   }
   function loadProgress() {
     if (finite) return;
-    try { session.restore(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch { /* nothing saved */ }
+    // (after "/complete" and Restart: the saved cities, plus nothing from the command)
+    session.restore(store.ids);
     countryCounts?.update(session.countByCountry());
   }
   loadProgress();
@@ -327,7 +329,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     tooltip.hide();
     const wasFilled = session.filled; // after "/complete", restart brings the saved progress back
     session.reset();
-    if (!finite && !wasFilled) { try { localStorage.removeItem(storageKey); } catch { /* ignore */ } }
+    if (!finite && !wasFilled) store.clear();
     endCard.hide();
     if (finite) hud.startTimer();
     globe.clearHighlights();

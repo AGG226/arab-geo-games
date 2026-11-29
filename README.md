@@ -5,8 +5,8 @@ the Arab League. Players type names from memory, and each correct answer lights 
 There are four games: **Countries**, **Capitals**, **Subdivisions** (one country or the whole Arab world)
 and **Cities** (no limit).
 
-It is a **static site**: plain HTML, CSS and JavaScript files with no server or database, so it
-can be hosted for free on Cloudflare Pages, Netlify or GitHub Pages.
+The games are a **static site** (HTML, CSS and JavaScript). **Accounts** and the locked whole-world games also
+need the small server in `functions/` and `server/`, which runs on Cloudflare Pages with a D1 database (see §9 and §10).
 
 ---
 
@@ -36,13 +36,26 @@ Developer-only pages (not part of the published site):
 | http://localhost:5173/globe-demo.html | The globe on its own, with a speed readout |
 | http://localhost:5173/engine-demo.html | A quick launcher for every game type |
 
+Accounts don't work in `npm run dev` on its own. To try them, build the site and start Cloudflare's local server
+(it keeps its own test database in `.wrangler/`; put `SETUP_CODE=some-test-code-123` in a file called `.dev.vars`):
+
+```bash
+npm run build
+```
+
+```bash
+npm run server
+```
+
+Then open http://localhost:8788.
+
 ## 2. Test it
 
 ```bash
 npm test
 ```
 
-There are about 200 automated checks, including:
+There are about 290 automated checks, including:
 
 - **Answer matching:** Arabic spelling variants, English prefixes, shared names, and "city, country" input with both commas.
 - **Countries and subdivisions:** every one of them can be drawn and guessed.
@@ -56,7 +69,7 @@ There are about 200 automated checks, including:
 npm run build
 ```
 
-This writes the finished site to `dist/`. To try that exact version locally, run:
+This writes the finished site to `dist/`. To try that exact version locally (without accounts), run:
 
 ```bash
 npm run preview
@@ -217,7 +230,27 @@ brings back the real progress. The command's text is set in `src/game/commands.j
   Wikidata marks as preferred. Most city figures have no year; these are shown as approximate.
 - **Palestine's sub-districts:** the 1945 lines are traced from a map image, so they are accurate to about a kilometre.
 
-## 9. Licences
+## 9. Accounts and the locked games
+
+- **Server code:** `server/` (accounts, saved cities, master menu), connected to addresses in `functions/`. Page code: `src/account/`.
+- **Names:** two accounts can't share a name, also when only the spelling differs (`Sara` / `s-a-r-a`, `أحمد` / `احمد`).
+- **Passwords** never reach the server. The browser turns them into a code, and the database keeps only a salted hash of it.
+- **Master account:** it is called `Areeb` (`src/account/names.js`). It is made, or given a new password, on `/setup`,
+  which works only while the secret `SETUP_CODE` is set in Cloudflare. Remove that secret when you don't need the page.
+- **Master menu:** `/admin` gives accounts free access to the whole-world games, removes it, and sets temporary passwords.
+- **The lock:** the whole-world data is served only to accounts with access. Every build hides the files in a folder with a
+  random name (`scripts/lib/world-folder.js`). The same data is visible in this repository while it is public.
+- **Payment (later):** the placeholder is `locked.html`. When a payment succeeds, the server should set the account's
+  `world` to 1 and `world_by` to `paid`.
+
+## 10. Setting up accounts on Cloudflare (once)
+
+1. **Storage & databases → D1 SQL Database → Create**, name it `arab-geo-games`. (The tables are made automatically.)
+2. **Workers & Pages → arab-geo-games → Settings → Bindings → Add → D1 database:** variable name `DB`, database `arab-geo-games`.
+3. **Settings → Variables and secrets → Add**, type **Secret**, name `SETUP_CODE`, value: a long code only you know (12 characters or more).
+4. Redeploy (push a commit, or **Deployments → Retry**), then open `/setup` on the site and make the master account.
+
+## 11. Licences
 
 Code: yours. Data and assets come from open sources, each under its own licence; see `credits.html`.
 The main ones are Natural Earth (public domain), GeoNames (CC BY 4.0), Wikidata (CC0),

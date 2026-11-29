@@ -1,9 +1,10 @@
 // The home page: a slowly turning globe behind the menu of the four games.
 
-import { GAMES, playUrl, esc } from './common.js';
+import { GAMES, esc } from './common.js';
 import { t, onLangChange } from '../i18n.js';
 import { formatNumber } from '../ui/format.js';
 import { createLangToggle } from '../ui/lang-toggle.js';
+import { createAccountLink } from '../ui/account-link.js';
 import { createFooter } from '../ui/footer.js';
 import { adSlot } from '../ads/ads.js';
 import { showConsentBanner } from '../consent.js';
@@ -17,7 +18,7 @@ document.body.innerHTML = `
   <div class="lang-corner"></div>
   <main class="menu"></main>
   <div class="ad-row"></div>`;
-document.querySelector('.lang-corner').append(createLangToggle());
+document.querySelector('.lang-corner').append(createAccountLink(), createLangToggle());
 const main = document.querySelector('main');
 // Ad banner and footer sit outside <main>, so a language switch does not reload the ad
 const ad = adSlot('home-banner');
@@ -48,7 +49,7 @@ function render() {
     </header>
     <nav class="game-grid" aria-label="${esc(t('play'))}">
       ${GAMES.map((g) => `
-        <a class="game-card" href="${g.scoped ? `choose.html?game=${g.id}` : playUrl(g.id)}">
+        <a class="game-card" href="choose.html?game=${g.id}">
           <span class="game-icon">${g.icon}</span>
           <span class="game-title">${esc(t(`games.${g.id}`))}</span>
           <span class="game-info">${esc(t(`gameInfo.${g.id}`))}</span>

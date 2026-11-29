@@ -7,7 +7,7 @@ import path from 'node:path';
 import { feature } from 'topojson-client';
 import { geoArea, geoContains } from 'd3-geo';
 import { Matcher } from '../src/game/matcher.js';
-import { cityEntries, worldCityEntries, stateQualifiers } from '../src/game/entries.js';
+import { capitalEntries, cityEntries, countryEntries, countryQualifiers, stateQualifiers, subdivisionEntries, worldCityEntries } from '../src/game/entries.js';
 
 const read = (p) => JSON.parse(fs.readFileSync(path.join('public/data', p), 'utf8'));
 const states = read('world/states.json');
@@ -138,13 +138,48 @@ describe('world cities', () => {
     expect(sizes.reduce((a, b) => a + b, 0)).toBeLessThan(25 * 1024 * 1024);
     expect(fs.statSync('public/data/world/map.topo.json').size).toBeLessThan(4 * 1024 * 1024);
   });
-  it('is not linked from any other page', () => {
-    const page = fs.readdirSync('.').find((f) => /^atlas-.*\.html$/.test(f));
-    expect(page).toBeTruthy();
-    const slug = page.replace('.html', '');
-    const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-    const linked = [...fs.readdirSync('.').filter((f) => f.endsWith('.html') && f !== page), ...walk('src'), 'README.md']
-      .filter((f) => /\.(html|js|css|md)$/.test(f) && fs.readFileSync(f, 'utf8').includes(slug));
-    expect(linked).toEqual([]);
+});
+
+describe('the other world games', () => {
+  const countries = read('world/countries.json');
+  const totals = read('world-totals.json');
+  const world = new Matcher(countryEntries(countries, map));
+  const capitals = new Matcher(capitalEntries(countries));
+  it('countries: each can be drawn and guessed in both languages, and has a flag and a population', () => {
+    expect(countries).toHaveLength(195);
+    const bad = countries.filter((c) => world.match(c.ar).entry?.id !== c.id || world.match(c.en).entry?.id !== c.id || !c.population
+      || !map.some((f) => f.properties.id === c.id) || !fs.existsSync(`public/flags/${c.id.toLowerCase()}.svg`));
+    expect(bad.map((c) => c.en)).toEqual([]);
+    expect(world.match('USA').entry?.id).toBe('US');
+    expect(world.match('Congo').entry?.id).toBe('CG');
+    expect(world.match('England').status).toBe('none');
+  });
+  it('capitals: each can be guessed in both languages', () => {
+    const bad = countries.filter((c) => capitals.match(c.capital.ar).status !== 'new' || capitals.match(c.capital.en).status !== 'new' || typeof c.capital.lon !== 'number');
+    expect(bad.map((c) => `${c.en}: ${c.capital.ar} / ${c.capital.en}`)).toEqual([]);
+    expect(capitals.match('La Paz').entry?.country).toBe('BO');
+    expect(capitals.match('Washington').entry?.country).toBe('US');
+  });
+  it('subdivisions: each can be drawn and guessed with its country', () => {
+    const entries = countries.flatMap((c) => {
+      if (!c.subdivisions) return [];
+      const t = read(`${isArab.has(c.id) ? '' : 'world/'}admin1/${c.id}.topo.json`);
+      const list = subdivisionEntries(c.id, feature(t, t.objects.subdivisions).features);
+      expect(list.length, c.id).toBe(c.subdivisions);
+      return list;
+    });
+    expect(entries.length).toBe(totals.subdivisions);
+    expect(new Set(entries.map((e) => e.id)).size).toBe(entries.length);
+    const m = new Matcher(entries, { qualifiers: countryQualifiers(countries) });
+    const bad = entries.filter((e) => {
+      const c = countries.find((x) => x.id === e.country);
+      const a = geoArea(e.feature);
+      // a shared name may lead to a namesake in the same country first
+      return !(a > 0 && a < 2 * Math.PI) || m.match(`${e.ar}، ${c.ar}`).entry?.country !== c.id || m.match(`${e.en}, ${c.en}`).entry?.country !== c.id;
+    });
+    expect(bad.map((e) => `${e.country} ${e.ar} / ${e.en}`)).toEqual([]);
+  });
+  it('the menu totals match', () => {
+    expect(totals).toMatchObject({ countries: 195, capitals: 195, cities: all.length });
   });
 });

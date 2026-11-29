@@ -9,6 +9,7 @@
 import './common.js';
 import { t, getLang, onLangChange } from '../i18n.js';
 import { createLangToggle } from '../ui/lang-toggle.js';
+import { createAccountLink } from '../ui/account-link.js';
 import { createFooter } from '../ui/footer.js';
 import { showConsentBanner } from '../consent.js';
 
@@ -19,7 +20,10 @@ header.className = 'text-header';
 const home = document.createElement('a');
 home.className = 'site-link';
 home.href = './';
-header.append(home, createLangToggle());
+const corner = document.createElement('div');
+corner.className = 'header-buttons';
+corner.append(createAccountLink(), createLangToggle());
+header.append(home, corner);
 document.body.prepend(header);
 document.body.append(createFooter());
 

@@ -381,5 +381,139 @@
     "tr",
     "pt",
     "nl"
-  ]
+  ],
+  "qualifierOnly": {
+    "_comment": "Names accepted after the comma, but not as answers in the countries game.",
+    "names": [
+      "England",
+      "Scotland",
+      "Wales",
+      "إنجلترا",
+      "انجلترا",
+      "Red China",
+      "Communist China"
+    ]
+  },
+  "ambiguousNames": {
+    "_comment": "Aliases that would mean two countries: dropped from the one listed.",
+    "CD": [
+      "Congo",
+      "الكونغو"
+    ]
+  },
+  "capitals": {
+    "_comment": "World capitals game: names shown ([Arabic, English]), and extra accepted answers where a country has more than one capital.",
+    "names": {
+      "MC": [
+        "موناكو",
+        "Monaco"
+      ],
+      "KI": [
+        "تاراوا",
+        "Tarawa"
+      ],
+      "TJ": [
+        "دوشنبه",
+        "Dushanbe"
+      ],
+      "VA": [
+        "مدينة الفاتيكان",
+        "Vatican City"
+      ],
+      "MT": [
+        "فاليتا",
+        "Valletta"
+      ],
+      "GY": [
+        "جورجتاون",
+        "Georgetown"
+      ],
+      "NR": [
+        "يارين",
+        "Yaren"
+      ],
+      "SI": [
+        "ليوبليانا",
+        "Ljubljana"
+      ],
+      "KZ": [
+        "أستانا",
+        "Astana"
+      ],
+      "MK": [
+        "سكوبيه",
+        "Skopje"
+      ],
+      "SM": [
+        "سان مارينو",
+        "San Marino"
+      ],
+      "US": [
+        "واشنطن العاصمة",
+        "Washington D.C."
+      ],
+      "CI": [
+        "ياموسوكرو",
+        "Yamoussoukro"
+      ],
+      "MM": [
+        "نايبيداو",
+        "Naypyidaw"
+      ]
+    },
+    "alsoAccept": {
+      "BO": [
+        "La Paz",
+        "لاباز"
+      ],
+      "ZA": [
+        "Cape Town",
+        "كيب تاون",
+        "Bloemfontein",
+        "بلومفونتين"
+      ],
+      "LK": [
+        "Sri Jayawardenepura Kotte",
+        "Kotte",
+        "سري جاياواردنابورا كوتي"
+      ],
+      "SZ": [
+        "Lobamba",
+        "لوبامبا"
+      ],
+      "ID": [
+        "Nusantara",
+        "نوسانتارا"
+      ],
+      "NL": [
+        "The Hague",
+        "لاهاي"
+      ],
+      "MY": [
+        "Putrajaya",
+        "بوتراجايا"
+      ],
+      "BJ": [
+        "Cotonou",
+        "كوتونو"
+      ],
+      "CI": [
+        "Abidjan",
+        "أبيدجان"
+      ],
+      "TZ": [
+        "Dar es Salaam",
+        "دار السلام"
+      ],
+      "GQ": [
+        "Malabo",
+        "مالابو"
+      ],
+      "US": [
+        "Washington",
+        "Washington DC",
+        "واشنطن"
+      ]
+    }
+  }
 }

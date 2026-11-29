@@ -7,11 +7,14 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { dataVersions } from './scripts/lib/data-versions.js';
+import { worldFolder } from './scripts/lib/world-folder.js';
 
 export default defineConfig({
   // Relative paths, so the built site works from any folder or domain
   base: './',
-  plugins: [dataVersions()],
+  plugins: [dataVersions(), worldFolder()],
+  // Accounts need the server: while developing, /api goes to `npm run server` (see README)
+  server: { proxy: { '/api': 'http://localhost:8788' } },
   build: {
     rollupOptions: {
       input: {
@@ -22,7 +25,10 @@ export default defineConfig({
         howToPlay: resolve(import.meta.dirname, 'how-to-play.html'),
         privacy: resolve(import.meta.dirname, 'privacy.html'),
         credits: resolve(import.meta.dirname, 'credits.html'),
-        world: resolve(import.meta.dirname, 'atlas-c96fb603adb8.html'), // unlisted: no page links to it
+        account: resolve(import.meta.dirname, 'account.html'),
+        locked: resolve(import.meta.dirname, 'locked.html'),
+        admin: resolve(import.meta.dirname, 'admin.html'),
+        setup: resolve(import.meta.dirname, 'setup.html'),
       },
     },
   },

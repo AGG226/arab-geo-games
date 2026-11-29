@@ -210,10 +210,13 @@ t.objects = { countries: Object.values(t.objects)[0] };
 writeJSON(path.join(OUT, 'map.topo.json'), t);
 
 // ---------- 5. flags ----------
-for (const id of stateIds) {
+for (const id of [...stateIds, 'UN']) {
   const to = path.resolve('public/flags', `${id.toLowerCase()}.svg`);
   if (!fs.existsSync(to)) fs.copyFileSync(path.resolve('node_modules/flag-icons/flags/4x3', `${id.toLowerCase()}.svg`), to);
 }
 // ---------- 6. subdivision lines ----------
 await import('./10-world-subdivisions.js');
+
+// ---------- 7. the other world games ----------
+await import('./11-world-games.js');
 console.log('Done.');
