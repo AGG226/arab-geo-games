@@ -4,7 +4,7 @@
 //   - everywhere else: the United Nations' position (data/world-rules.json)
 //   - cities: GeoNames cities500 (about 500 people and up), Arabic names from GeoNames and Wikidata
 //
-// Needs the cache of steps 1-7. Writes public/data/world/:
+// Needs the cache of steps 1-7, and once: node scripts/01b-download-world.js. Writes public/data/world/:
 //   map.topo.json       every UN state's outline (territories joined to their state)
 //   states.json         names of the states and of their territories
 //   subdivisions.topo.json   subdivision lines (step 10)

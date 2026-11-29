@@ -1,0 +1,197 @@
+{
+  "_comment": "Countries outside the Arab world whose subdivisions come from geoBoundaries, because Natural Earth's are out of date (scripts/lib/world-subdivisions.js). ADM1: used as they are. ADM2 with 'move': districts are first given to the Natural Earth unit they lie in, and 'move' names the districts of newer units (\"old unit: districts\", * = any); 'gaps' says what to do with areas the file leaves empty, and 'keep' lists Natural Earth units kept as they are. 'split': Natural Earth's units are kept, and the named one is cut up, each rule taking its share of what is left (the Ethiopian file has merged zones, so boxes of longitude/latitude help).",
+  "countries": {
+    "KE": {
+      "iso3": "KEN",
+      "level": "ADM1"
+    },
+    "NP": {
+      "iso3": "NPL",
+      "level": "ADM1"
+    },
+    "GH": {
+      "iso3": "GHA",
+      "level": "ADM1"
+    },
+    "CD": {
+      "iso3": "COD",
+      "level": "ADM1"
+    },
+    "CI": {
+      "iso3": "CIV",
+      "level": "ADM1"
+    },
+    "PG": {
+      "iso3": "PNG",
+      "level": "ADM1"
+    },
+    "BD": {
+      "iso3": "BGD",
+      "level": "ADM1"
+    },
+    "KH": {
+      "iso3": "KHM",
+      "level": "ADM1"
+    },
+    "LA": {
+      "iso3": "LAO",
+      "level": "ADM1"
+    },
+    "TD": {
+      "iso3": "TCD",
+      "level": "ADM1"
+    },
+    "PA": {
+      "iso3": "PAN",
+      "level": "ADM1"
+    },
+    "TZ": {
+      "iso3": "TZA",
+      "level": "ADM1"
+    },
+    "LU": {
+      "iso3": "LUX",
+      "level": "ADM1"
+    },
+    "ID": {
+      "iso3": "IDN",
+      "level": "ADM2",
+      "move": {
+        "North Kalimantan": [
+          "Kalimantan Timur: Bulungan, Malinau, Nunukan, Kota Tarakan, Tana Tidung"
+        ],
+        "South Papua": [
+          "Papua: Asmat, Boven Digoel, Mappi, Merauke"
+        ],
+        "Central Papua": [
+          "Papua: Deiyai, Dogiyai, Intan Jaya, Mimika, Nabire, Paniai, Puncak, Puncak Jaya"
+        ],
+        "Highland Papua": [
+          "Papua: Jayawijaya, Lanny Jaya, Mamberamo Tengah, Nduga, Pegunungan Bintang, Tolikara, Yahukimo, Yalimo"
+        ],
+        "Southwest Papua": [
+          "Papua Barat: Kota Sorong, Maybrat, Raja Ampat, Sorong, Sorong Selatan, Tambrauw"
+        ],
+        "Jakarta Raya": [
+          "*: Kepulauan Seribu"
+        ]
+      }
+    },
+    "ET": {
+      "iso3": "ETH",
+      "level": "ADM2",
+      "split": {
+        "Southern Nations, Nationalities and Peoples": [
+          {
+            "district": "Sidama",
+            "to": "Sidama"
+          },
+          {
+            "district": "Bench Maji",
+            "to": "Southwest Ethiopia"
+          },
+          {
+            "district": "Sheka",
+            "to": "Southwest Ethiopia"
+          },
+          {
+            "district": "Jimma",
+            "box": [
+              34,
+              5,
+              37.05,
+              9
+            ],
+            "to": "Southwest Ethiopia"
+          },
+          {
+            "district": "South Omo",
+            "box": [
+              36,
+              6.65,
+              37.45,
+              8
+            ],
+            "to": "Southwest Ethiopia"
+          },
+          {
+            "district": "KT",
+            "to": "Central Ethiopia"
+          },
+          {
+            "district": "Jimma",
+            "to": "Central Ethiopia"
+          },
+          {
+            "district": "West Arsi",
+            "box": [
+              37.3,
+              7.1,
+              38.45,
+              8.4
+            ],
+            "to": "Central Ethiopia"
+          },
+          {
+            "district": "South West Shewa",
+            "box": [
+              37.3,
+              7.5,
+              39,
+              9
+            ],
+            "to": "Central Ethiopia"
+          },
+          {
+            "district": "*",
+            "box": [
+              37.3,
+              7.2,
+              38.4,
+              9
+            ],
+            "to": "Central Ethiopia"
+          },
+          {
+            "district": "*",
+            "to": "South Ethiopia"
+          }
+        ]
+      }
+    },
+    "KZ": {
+      "iso3": "KAZ",
+      "level": "ADM2",
+      "move": {
+        "Abai": [
+          "East Kazakhstan: Abayskiy, Ayagozskiy, Beskaragayskiy, Borodulikhinskiy, Kokpektinskiy, Semipalatinskiy, Urdzharskiy, Zharminskiy"
+        ],
+        "Jetisu": [
+          "Almaty: Aksuskiy, Alakolskiy, Karatal`skiy, Kerbulakskiy, Koksuskiy, Panfilovskiy, Sarkandskiy, Taldyqorghan"
+        ],
+        "Ulytau": [
+          "Qaraghandy: Ulytauskiy, Zhanaarkinskiy"
+        ],
+        "Shymkent": [
+          "South Kazakhstan: Shymkent"
+        ]
+      },
+      "gaps": {
+        "Qaraghandy": [
+          {
+            "to": "Ulytau",
+            "box": [
+              60,
+              45,
+              71.5,
+              50
+            ]
+          }
+        ]
+      },
+      "keep": [
+        "Astana"
+      ]
+    }
+  }
+}

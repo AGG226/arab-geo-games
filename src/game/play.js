@@ -10,7 +10,7 @@
 
 import { Globe } from '../globe/globe.js';
 import { THEME } from '../theme.js';
-import { loadWorld, loadCountries, loadSubdivisions, loadCities, loadBlurbs, loadStates, loadWorldCities, loadWorldSubdivisionLines } from '../data.js';
+import { loadWorld, loadCountries, loadSubdivisions, loadCities, loadBlurbs, loadStates, loadWorldCities, loadWorldSubdivisionLines, loadSubdivisionNames, loadWorldSubdivisionNames } from '../data.js';
 import { countryEntries, capitalEntries, subdivisionEntries, cityEntries, countryQualifiers, worldCityEntries, stateQualifiers } from './entries.js';
 import { GameSession } from './session.js';
 import { isCompleteCommand } from './commands.js';
@@ -69,9 +69,13 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     });
   } else if (mode === 'cities') {
     const isArab = new Set(arabCountries.map((c) => c.id));
+    const [subNames, worldSubNames] = await Promise.all([
+      loadSubdivisionNames(),
+      wholeWorld ? loadWorldSubdivisionNames() : {},
+    ]);
     const lists = await Promise.all(scopeIds.map(async (id) => (isArab.has(id)
-      ? cityEntries(id, await loadCities(id))
-      : worldCityEntries(id, await loadWorldCities(id)))));
+      ? cityEntries(id, await loadCities(id), subNames)
+      : worldCityEntries(id, await loadWorldCities(id), worldSubNames))));
     entries = lists.flat();
     // National capitals get a star next to their name in the cities game
     const capitalIds = new Set(countries.map((c) => c.capital.id));
@@ -201,7 +205,11 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   const contextOf = (entry) => {
     const country = countryById.get(entry.country);
     if (entry.kind === 'capital') return t('capitalOf', { country: nameOf(country) });
-    if (entry.kind === 'city' || (entry.kind === 'subdivision' && scope === 'all')) return nameOf(country);
+    if (entry.kind === 'city') { // "California, United States"
+      const parts = [entry.subdivision, country].filter(Boolean).map((place) => nameOf(place));
+      return [...new Set(parts)].join(t('listComma'));
+    }
+    if (entry.kind === 'subdivision' && scope === 'all') return nameOf(country);
     return '';
   };
 

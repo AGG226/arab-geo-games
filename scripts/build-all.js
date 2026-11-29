@@ -14,6 +14,7 @@ const STEPS = [
   '05-wikidata.js',      // names, aliases, capitals, populations
   '06-cities.js',        // cities by point-in-polygon
   '07-output.js',        // simplify and write public/data/
+  '07c-subdivision-names.js', // short list for the cities games
   '07b-lakes.js',        // the large lakes
   '08-report.js',        // list everything still missing
 ];

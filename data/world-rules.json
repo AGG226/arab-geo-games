@@ -1,62 +1,385 @@
 {
   "_comment": "Rules for the world cities game (scripts/09-world.js). The 22 Arab countries are copied unchanged from the Arab games; everything else follows the United Nations' position. GeoNames already files most disputed areas the UN's way (Crimea: Ukraine, Abkhazia and South Ossetia: Georgia, Karabakh: Azerbaijan, northern Cyprus: Cyprus).",
-
   "underState": {
     "_comment": "GeoNames code of a territory -> the UN member state it counts for. Kosovo is not here: it is its own country in this game (the owner's choice, an exception to the UN position). Taiwan: General Assembly resolution 2758; Chagos (IO): resolution 73/295. Mayotte (YT) is French, as in the Arab games. Where the UN calls sovereignty unsettled (Kashmir, Falklands/Malvinas, Kurils), towns count for the state that administers them.",
-    "AI": "GB", "AS": "US", "AW": "NL", "AX": "FI", "BL": "FR", "BM": "GB", "BQ": "NL", "CC": "AU", "CK": "NZ", "CW": "NL",
-    "CX": "AU", "FK": "GB", "FO": "DK", "GF": "FR", "GG": "GB", "GI": "GB", "GL": "DK", "GP": "FR", "GS": "GB", "GU": "US",
-    "HK": "CN", "HM": "AU", "IM": "GB", "IO": "MU", "JE": "GB", "KY": "GB", "MF": "FR", "MO": "CN", "MP": "US", "MQ": "FR",
-    "MS": "GB", "NC": "FR", "NF": "AU", "NU": "NZ", "PF": "FR", "PM": "FR", "PN": "GB", "PR": "US", "RE": "FR", "SH": "GB",
-    "SJ": "NO", "SX": "NL", "TC": "GB", "TF": "FR", "TK": "NZ", "TW": "CN", "UM": "US", "VG": "GB", "VI": "US", "WF": "FR",
+    "AI": "GB",
+    "AS": "US",
+    "AW": "NL",
+    "AX": "FI",
+    "BL": "FR",
+    "BM": "GB",
+    "BQ": "NL",
+    "CC": "AU",
+    "CK": "NZ",
+    "CW": "NL",
+    "CX": "AU",
+    "FK": "GB",
+    "FO": "DK",
+    "GF": "FR",
+    "GG": "GB",
+    "GI": "GB",
+    "GL": "DK",
+    "GP": "FR",
+    "GS": "GB",
+    "GU": "US",
+    "HK": "CN",
+    "HM": "AU",
+    "IM": "GB",
+    "IO": "MU",
+    "JE": "GB",
+    "KY": "GB",
+    "MF": "FR",
+    "MO": "CN",
+    "MP": "US",
+    "MQ": "FR",
+    "MS": "GB",
+    "NC": "FR",
+    "NF": "AU",
+    "NU": "NZ",
+    "PF": "FR",
+    "PM": "FR",
+    "PN": "GB",
+    "PR": "US",
+    "RE": "FR",
+    "SH": "GB",
+    "SJ": "NO",
+    "SX": "NL",
+    "TC": "GB",
+    "TF": "FR",
+    "TK": "NZ",
+    "TW": "CN",
+    "UM": "US",
+    "VG": "GB",
+    "VI": "US",
+    "WF": "FR",
     "YT": "FR"
   },
-
   "skipCodes": {
     "_comment": "GeoNames codes inside the Arab map. Their towns come only from the Arab cities data, so nothing there changes.",
-    "list": ["EH", "IL"]
+    "list": [
+      "EH",
+      "IL"
+    ]
   },
-
   "mapShapes": {
     "_comment": "Natural Earth shapes that have no two-letter code of their own -> the state they belong to on this map.",
-    "ALD": "FI", "ATC": "AU", "BRI": "BR", "CLP": "FR", "CSI": "AU", "ESB": "GB", "WSB": "GB", "IOA": "AU", "KOS": "XK",
-    "SDS": "SS", "USG": "CU", "SCR": null, "PGA": null, "FRA": "FR", "NOR": "NO"
+    "ALD": "FI",
+    "ATC": "AU",
+    "BRI": "BR",
+    "CLP": "FR",
+    "CSI": "AU",
+    "ESB": "GB",
+    "WSB": "GB",
+    "IOA": "AU",
+    "KOS": "XK",
+    "SDS": "SS",
+    "USG": "CU",
+    "SCR": null,
+    "PGA": null,
+    "FRA": "FR",
+    "NOR": "NO"
   },
-
   "subdivisionShapes": {
     "_comment": "Natural Earth subdivisions whose country code needs a decision: the state they belong to, or null to leave them out (inside the Arab map).",
-    "UA-43": "UA", "UA-40": "UA", "CYN": "CY", "KAS": "IN", "KAB": "KZ", "ISR": null, "PSX": null, "SAH": null, "SOL": null, "ATA": null
+    "UA-43": "UA",
+    "UA-40": "UA",
+    "CYN": "CY",
+    "KAS": "IN",
+    "KAB": "KZ",
+    "ISR": null,
+    "PSX": null,
+    "SAH": null,
+    "SOL": null,
+    "ATA": null
   },
-
   "subdivisionGroups": {
     "_comment": "Countries where Natural Earth goes below the first level (UK boroughs, French departments...): the field to group by instead.",
-    "GBR": "geonunit", "FRA": "region", "ITA": "region", "ESP": "region", "PHL": "region", "SVN": "region", "LVA": "region",
-    "MKD": "region", "AZE": "region", "BFA": "region", "KOS": "region", "UGA": "region", "GIN": "region", "MLT": "region"
+    "GBR": "geonunit",
+    "FRA": "region",
+    "ITA": "region",
+    "ESP": "region",
+    "PHL": "region",
+    "SVN": "region",
+    "LVA": "region",
+    "MKD": "region",
+    "AZE": "region",
+    "KOS": "region",
+    "UGA": "region",
+    "GIN": "region",
+    "MLT": "region",
+    "LKA": "region"
   },
-
+  "subdivisionRenames": {
+    "_comment": "Natural Earth subdivisions that were merged or renamed since: old name -> the key of the new one in world-subdivision-names.json (several old ones with the same new one are joined).",
+    "NOR": {
+      "Hedmark": "Innlandet",
+      "Oppland": "Innlandet",
+      "Aust-Agder": "Agder",
+      "Vest-Agder": "Agder",
+      "Hordaland": "Vestland",
+      "Sogn og Fjordane": "Vestland",
+      "Nord-Trøndelag": "Trøndelag",
+      "Sør-Trøndelag": "Trøndelag"
+    },
+    "VNM": {
+      "Hà Giang": "Tuyên Quang",
+      "Yên Bái": "Lào Cai",
+      "Đông Bắc": "Thái Nguyên",
+      "Vĩnh Phúc": "Phú Thọ",
+      "Hòa Bình": "Phú Thọ",
+      "Bắc Giang": "Bắc Ninh",
+      "Đồng Bằng Sông Hồng": "Hưng Yên",
+      "Thái Bình": "Hưng Yên",
+      "Hải Dương": "Hải Phòng",
+      "Hà Nam": "Ninh Bình",
+      "Nam Định": "Ninh Bình",
+      "Quảng Bình": "Quảng Trị",
+      "Quàng Nam": "Đà Nẵng",
+      "Kon Tum": "Quảng Ngãi",
+      "Bình Định": "Gia Lai",
+      "Ninh Thuận": "Khánh Hòa",
+      "Đắk Nông": "Lâm Đồng",
+      "Bình Thuận": "Lâm Đồng",
+      "Phú Yên": "Đắk Lắk",
+      "Hồ Chí Minh city": "Hồ Chí Minh City",
+      "Bình Dương": "Hồ Chí Minh City",
+      "Bà Rịa - Vũng Tàu": "Hồ Chí Minh City",
+      "Đông Nam Bộ": "Đồng Nai",
+      "Bình Phước": "Đồng Nai",
+      "Long An": "Tây Ninh",
+      "Can Tho": "Cần Thơ",
+      "Sóc Trăng": "Cần Thơ",
+      "Hau Giang": "Cần Thơ",
+      "Bến Tre": "Vĩnh Long",
+      "Trà Vinh": "Vĩnh Long",
+      "Ðong Tháp": "Đồng Tháp",
+      "Tiền Giang": "Đồng Tháp",
+      "Bạc Liêu": "Cà Mau",
+      "Kiên Giang": "An Giang"
+    },
+    "BDI": {
+      "Cankuzo": "Buhumuza",
+      "Muyinga": "Buhumuza",
+      "Ruyigi": "Buhumuza",
+      "Bujumbura Mairie": "Bujumbura",
+      "Bujumbura Rural": "Bujumbura",
+      "Bubanza": "Bujumbura",
+      "Cibitoke": "Bujumbura",
+      "Bururi": "Burunga",
+      "Makamba": "Burunga",
+      "Rutana": "Burunga",
+      "Kayanza": "Butanyerera",
+      "Kirundo": "Butanyerera",
+      "Ngozi": "Butanyerera",
+      "Karuzi": "Gitega",
+      "Muramvya": "Gitega",
+      "Mwaro": "Gitega"
+    },
+    "BFA": {
+      "Balé": "Bankui",
+      "Banwa": "Bankui",
+      "Mou Houn": "Bankui",
+      "Kossi": "Sourou",
+      "Nayala": "Sourou",
+      "Komoé": "Tannounyan",
+      "Léraba": "Tannounyan",
+      "Boulgou": "Nakambé",
+      "Koulpélogo": "Nakambé",
+      "Kouritenga": "Nakambé",
+      "Bam": "Kuilsé",
+      "Namentenga": "Kuilsé",
+      "Sanmatenga": "Kuilsé",
+      "Boulkiemdé": "Nando",
+      "Sanguié": "Nando",
+      "Sissili": "Nando",
+      "Ziro": "Nando",
+      "Bazéga": "Nazinon",
+      "Nahouri": "Nazinon",
+      "Zoundwéogo": "Nazinon",
+      "Gourma": "Goulmou",
+      "Kompienga": "Goulmou",
+      "Gnagna": "Sirba",
+      "Komondjari": "Sirba",
+      "Houet": "Guiriko",
+      "Kénédougou": "Guiriko",
+      "Tuy": "Guiriko",
+      "Loroum": "Yaadga",
+      "Passoré": "Yaadga",
+      "Yatenga": "Yaadga",
+      "Zondoma": "Yaadga",
+      "Ganzourgou": "Oubri",
+      "Kourwéogo": "Oubri",
+      "Oubritenga": "Oubri",
+      "Oudalan": "Liptako",
+      "Séno": "Liptako",
+      "Yagha": "Liptako",
+      "Bougouriba": "Djôrô",
+      "Ioba": "Djôrô",
+      "Noumbiel": "Djôrô",
+      "Poni": "Djôrô",
+      "Kadiogo": "Kadiogo",
+      "Tapoa": "Tapoa",
+      "Soum": "Soum"
+    },
+    "HUN": {
+      "Sopron": "Gyor-Moson-Sopron",
+      "Gyôr": "Gyor-Moson-Sopron",
+      "Szeged": "Csongrád",
+      "Hódmezôvásárhely": "Csongrád",
+      "Salgótarján": "Nógrád",
+      "Szolnok": "Jász-Nagykun-Szolnok",
+      "Érd": "Pest",
+      "Eger": "Heves",
+      "Miskolc": "Borsod-Abaúj-Zemplén",
+      "Dunaújváros": "Fejér",
+      "Székesfehérvár": "Fejér",
+      "Kecskemét": "Bács-Kiskun",
+      "Tatabánya": "Komárom-Esztergom",
+      "Szombathely": "Vas",
+      "Zalaegerszeg": "Zala",
+      "Nagykanizsa": "Zala",
+      "Veszprém": "Veszprém",
+      "Kaposvár": "Somogy",
+      "Pécs": "Baranya",
+      "Szekszárd": "Tolna",
+      "Békéscsaba": "Békés",
+      "Debrecen": "Hajdú-Bihar",
+      "Nyíregyháza": "Szabolcs-Szatmár-Bereg"
+    },
+    "IRL": {
+      "Dún Laoghaire–Rathdown": "Dublin",
+      "Fingal": "Dublin",
+      "South Dublin": "Dublin",
+      "North Tipperary": "Tipperary",
+      "South Tipperary": "Tipperary",
+      "Cork": "Cork",
+      "Galway": "Galway",
+      "Waterford": "Waterford",
+      "Limerick": "Limerick",
+      "Laoighis": "Laoighis"
+    },
+    "PAK": {
+      "K.P.": "Khyber Pakhtunkhwa",
+      "F.A.T.A.": "Khyber Pakhtunkhwa"
+    },
+    "PHL": {
+      "Negros Occidental": "Negros Island Region",
+      "Negros Oriental": "Negros Island Region",
+      "Siquijor": "Negros Island Region",
+      "Bacolod": "Negros Island Region",
+      "Sulu": "Zamboanga Peninsula (Region IX)"
+    }
+  },
   "displayNames": {
     "_comment": "Names shown instead of the standard (CLDR) ones: [Arabic, English].",
-    "CD": ["جمهورية الكونغو الديمقراطية", "DR Congo"],
-    "CG": ["الكونغو", "Congo"],
-    "MM": ["ميانمار", "Myanmar"],
-    "CV": ["الرأس الأخضر", "Cabo Verde"],
-    "TL": ["تيمور ليشتي", "Timor-Leste"]
+    "CD": [
+      "جمهورية الكونغو الديمقراطية",
+      "DR Congo"
+    ],
+    "CG": [
+      "الكونغو",
+      "Congo"
+    ],
+    "MM": [
+      "ميانمار",
+      "Myanmar"
+    ],
+    "CV": [
+      "الرأس الأخضر",
+      "Cabo Verde"
+    ],
+    "TL": [
+      "تيمور ليشتي",
+      "Timor-Leste"
+    ]
   },
-
   "qualifiers": {
     "_comment": "Extra short country names accepted after the comma (\"Boston, UK\").",
-    "US": ["USA", "U.S.", "US", "America", "أمريكا", "امريكا"],
-    "GB": ["UK", "U.K.", "Britain", "Great Britain", "England", "Scotland", "Wales", "بريطانيا", "إنجلترا", "انجلترا"],
-    "TR": ["Turkey", "Türkiye", "Turkiye"],
-    "CZ": ["Czech Republic", "Czechia"],
-    "KR": ["Korea", "South Korea"],
-    "KP": ["North Korea"],
-    "RU": ["Russia"],
-    "NL": ["Holland", "هولندا"],
-    "CI": ["Ivory Coast", "Cote d'Ivoire"],
-    "CD": ["DRC", "DR Congo", "Democratic Republic of the Congo", "الكونغو الديمقراطية"],
-    "CG": ["Congo", "الكونغو"],
-    "MM": ["Burma"], "SZ": ["Swaziland"], "CV": ["Cape Verde"], "TL": ["East Timor"], "VA": ["Vatican"], "MK": ["Macedonia"]
+    "US": [
+      "USA",
+      "U.S.",
+      "US",
+      "America",
+      "أمريكا",
+      "امريكا"
+    ],
+    "GB": [
+      "UK",
+      "U.K.",
+      "Britain",
+      "Great Britain",
+      "England",
+      "Scotland",
+      "Wales",
+      "بريطانيا",
+      "إنجلترا",
+      "انجلترا"
+    ],
+    "TR": [
+      "Turkey",
+      "Türkiye",
+      "Turkiye"
+    ],
+    "CZ": [
+      "Czech Republic",
+      "Czechia"
+    ],
+    "KR": [
+      "Korea",
+      "South Korea"
+    ],
+    "KP": [
+      "North Korea"
+    ],
+    "RU": [
+      "Russia"
+    ],
+    "NL": [
+      "Holland",
+      "هولندا"
+    ],
+    "CI": [
+      "Ivory Coast",
+      "Cote d'Ivoire"
+    ],
+    "CD": [
+      "DRC",
+      "DR Congo",
+      "Democratic Republic of the Congo",
+      "الكونغو الديمقراطية"
+    ],
+    "CG": [
+      "Congo",
+      "الكونغو"
+    ],
+    "MM": [
+      "Burma"
+    ],
+    "SZ": [
+      "Swaziland"
+    ],
+    "CV": [
+      "Cape Verde"
+    ],
+    "TL": [
+      "East Timor"
+    ],
+    "VA": [
+      "Vatican"
+    ],
+    "MK": [
+      "Macedonia"
+    ]
   },
-
-  "latinNameLanguages": ["en", "fr", "", "de", "es", "it", "tr", "pt", "nl"]
+  "latinNameLanguages": [
+    "en",
+    "fr",
+    "",
+    "de",
+    "es",
+    "it",
+    "tr",
+    "pt",
+    "nl"
+  ]
 }

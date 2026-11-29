@@ -15,10 +15,12 @@ const topo = read('world/map.topo.json');
 const map = feature(topo, topo.objects.countries).features;
 const arab = read('countries.json');
 const isArab = new Set(arab.map((c) => c.id));
+const subNames = read('subdivision-names.json');
+const worldSubNames = read('world/subdivision-names.json');
 const entriesOf = (id) => {
-  if (!isArab.has(id)) return worldCityEntries(id, read(`world/cities/${id}.json`));
+  if (!isArab.has(id)) return worldCityEntries(id, read(`world/cities/${id}.json`), worldSubNames);
   const { fields, rows } = read(`cities/${id}.json`);
-  return cityEntries(id, rows.map((r) => Object.fromEntries(fields.map((f, i) => [f, r[i]]))));
+  return cityEntries(id, rows.map((r) => Object.fromEntries(fields.map((f, i) => [f, r[i]]))), subNames);
 };
 const all = states.flatMap((s) => entriesOf(s.id));
 const matcher = new Matcher(all, { qualifiers: stateQualifiers(states) });
@@ -87,6 +89,36 @@ describe('world cities', () => {
     expect(find('القاهرة')).toBe('Cairo EG');
     expect(find('Munich')).toBe('Munich DE');
     expect(find('São Paulo')).toBe(find('sao paulo'));
+  });
+  it('knows which subdivision each city is in', () => {
+    const of = (text) => { const e = matcher.match(text).entry; return `${e.subdivision?.ar} / ${e.subdivision?.en}`; };
+    expect(of('Los Angeles')).toBe('كاليفورنيا / California');
+    expect(of('Munich')).toBe('بافاريا / Bavaria');
+    expect(of('London')).toBe('إنجلترا / England');
+    expect(of('Lyon')).toBe('أوفيرن رون ألب / Auvergne-Rhône-Alpes');
+    expect(of('Toronto')).toBe('أونتاريو / Ontario');
+    expect(of('San Juan, Puerto Rico')).toBe('بورتوريكو / Puerto Rico');
+    // countries whose subdivisions were brought up to date
+    expect(of('Mombasa')).toBe('مومباسا / Mombasa');
+    expect(of('Kumasi')).toBe('أشانتي / Ashanti');
+    expect(of('Pokhara, Nepal')).toBe('غانداكي / Gandaki');
+    expect(of('Merauke')).toBe('بابوا الجنوبية / South Papua');
+    expect(of('Semey')).toBe('أباي / Abai');
+    expect(of('Bonga, Ethiopia')).toBe('جنوب غرب إثيوبيا / Southwest Ethiopia');
+    expect(of('Vung Tau')).toMatch(/Hồ Chí Minh City/);
+    expect(of('Djibo')).toBe('سوم / Soum');
+    const counts = { KE: 47, NP: 7, GH: 16, CD: 26, CI: 14, PG: 22, BD: 8, KH: 25, LA: 18, TD: 23, PA: 13, TZ: 31, LU: 12, ID: 38, ET: 14, KZ: 20, VN: 34, BI: 5, BF: 17, HU: 20, IE: 26, PH: 18, LK: 9 };
+    for (const [id, n] of Object.entries(counts)) expect(worldSubNames[id].length, id).toBe(n);
+    expect(of('Bergen')).toBe('فستلاند / Vestland');
+    expect(of('Astana')).toBe('أستانا / Astana');
+    expect(of('Taipei')).toBe('تايوان / Taiwan');
+    expect(of('Jeddah')).toBe(`${subNames['SA-02'].join(' / ')}`);
+    expect(of('Haifa')).toMatch(/حيفا/);
+    const without = all.filter((e) => !e.subdivision);
+    expect(without.filter((e) => isArab.has(e.country)).map((e) => e.en)).toEqual([]);
+    expect(without.length).toBeLessThan(100);
+    const bad = all.filter((e) => e.subdivision && !isArab.has(e.country) && (!e.subdivision.ar || !e.subdivision.en || /[,،()]/.test(e.subdivision.ar + e.subdivision.en)));
+    expect([...new Set(bad.map((e) => `${e.country} ${e.subdivision.ar} / ${e.subdivision.en}`))]).toEqual([]);
   });
   it('narrows by country, and by territory', () => {
     expect(find('London, Canada')).toBe('London CA');

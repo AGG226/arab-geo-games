@@ -68,6 +68,12 @@ export const loadStates = () => getJSON('world/states.json');
 /** The world cities game: one state's cities as short rows (see worldCityEntries in game/entries.js). */
 export const loadWorldCities = (stateId) => getJSON(`world/cities/${stateId}.json`);
 
+/** Names of the Arab countries' subdivisions: { "SA-01": [Arabic, English], ... } */
+export const loadSubdivisionNames = () => getJSON('subdivision-names.json');
+
+/** The world cities game: names of the other countries' subdivisions (see worldCityEntries). */
+export const loadWorldSubdivisionNames = () => getJSON('world/subdivision-names.json');
+
 /** The world cities game: subdivision lines outside the Arab world, for globe.setLines(). */
 export const loadWorldSubdivisionLines = async () => ({ topology: await getJSON('world/subdivisions.topo.json'), objectName: 'lines' });
 

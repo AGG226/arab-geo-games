@@ -64,8 +64,11 @@ export function subdivisionEntries(countryId, features) {
     });
 }
 
-/** One country's cities (cities game), from loadCities(). */
-export function cityEntries(countryId, cities) {
+/**
+ * One country's cities (cities game), from loadCities().
+ * subNames = loadSubdivisionNames(), for the "state, country" line.
+ */
+export function cityEntries(countryId, cities, subNames = {}) {
   return cities.map((c) => ({
     id: c.id,
     kind: 'city',
@@ -77,6 +80,7 @@ export function cityEntries(countryId, cities) {
     populationApprox: !c.populationYear,
     group: countryId,
     country: countryId,
+    subdivision: asName(subNames[c.sub]),
     lon: c.lon,
     lat: c.lat,
   }));
@@ -87,19 +91,27 @@ export function countryQualifiers(countries) {
   return countries.map((c) => ({ id: c.id, names: [c.ar, c.en, ...c.aliasesAr, ...c.aliasesEn] }));
 }
 
-/** World cities game: one state's cities, from loadWorldCities(). */
-export function worldCityEntries(stateId, rows) {
-  return rows.map(([number, ar, en, lon, lat, population, others = [], territory]) => ({
+const asName = (pair) => (pair ? { ar: pair[0], en: pair[1] } : null);
+
+/**
+ * World cities game: one state's cities, from loadWorldCities().
+ * subNames = loadWorldSubdivisionNames(), for the "state, country" line.
+ */
+export function worldCityEntries(stateId, rows, subNames = {}) {
+  const subdivisions = (subNames[stateId] || []).map(asName);
+  const territories = Object.fromEntries(Object.entries(subNames.territories || {}).map(([id, pair]) => [id, asName(pair)]));
+  return rows.map(([number, ar, en, lon, lat, population, others, territory, sub]) => ({
     id: `c${number}`,
     kind: 'city',
     ar: ar || en, // many small places have no Arabic name: show the Latin one
     en,
-    names: ar ? [ar, en, ...others] : [en, ...others],
+    names: ar ? [ar, en, ...(others || [])] : [en, ...(others || [])],
     population: population || null,
     populationYear: null,
     populationApprox: true,
     group: territory || stateId, // "San Juan, Puerto Rico" narrows by the territory
     country: stateId,            // but it counts for its state
+    subdivision: (territory ? territories[territory] : subdivisions[sub]) || null,
     lon,
     lat,
   }));

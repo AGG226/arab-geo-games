@@ -30,11 +30,19 @@ for (const c of ARAB_COUNTRIES) {
   const meta = readJSON(path.join(CACHE, `gb_${c.iso3}_${cfg.level}.meta.json`));
   gbUsed.push({ country: c.iso2, source: meta.boundarySource, licence: meta.boundaryLicense, year: meta.boundaryYearRepresented });
 }
+// ... and for countries outside the Arab world (scripts/01b-download-world.js)
+const stateNames = new Map(readJSON('public/data/world/states.json').map((s) => [s.id, s]));
+const gbOther = Object.entries(readJSON('data/world-subdivision-sources.json').countries).map(([id, { iso3, level }]) => {
+  const meta = readJSON(path.join(CACHE, `gbw_${iso3}_${level}.meta.json`));
+  const { ar, en } = stateNames.get(id);
+  return { ar, en, source: meta.boundarySource, licence: meta.boundaryLicense, year: meta.boundaryYearRepresented };
+});
 sources.push({
   name: 'geoBoundaries', what: 'First-level subdivisions (most countries)', licence: 'Per country, see below',
   url: 'https://www.geoboundaries.org/', attributionRequired: true,
   citation: 'Runfola, D. et al. (2020) geoBoundaries: A global database of political administrative boundaries. PLoS ONE 15(4): e0231866.',
   perCountry: gbUsed,
+  otherCountries: gbOther,
 });
 const mandate = readJSON('data/palestine-mandate.json').source;
 sources.push({

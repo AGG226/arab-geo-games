@@ -8,7 +8,8 @@ const [sources, countries] = await Promise.all([
   fetch(`${import.meta.env.BASE_URL}data/sources.json`).then((r) => r.json()),
   loadCountries(),
 ]);
-const gb = new Map((sources.find((s) => s.name === 'geoBoundaries')?.perCountry || []).map((x) => [x.country, x]));
+const geoBoundaries = sources.find((s) => s.name === 'geoBoundaries');
+const gb = new Map((geoBoundaries?.perCountry || []).map((x) => [x.country, x]));
 
 // Countries whose subdivisions come from somewhere other than geoBoundaries
 const OTHER = {
@@ -19,13 +20,17 @@ const OTHER = {
 };
 
 function draw() {
-  const rows = [...countries]
-    .sort((a, b) => nameOf(a).localeCompare(nameOf(b)))
+  const byName = (list) => [...list].sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+  const row = (name, src) => `<tr><td>${name}</td><td>${src?.source ?? ''}</td><td>${src?.licence ?? ''}</td></tr>`;
+  const fromGb = (g) => ({ source: `geoBoundaries · ${g.source} (${g.year})`, licence: g.licence });
+  const rows = byName(countries)
     .map((c) => {
       const g = gb.get(c.id);
-      const src = g ? { source: `geoBoundaries · ${g.source} (${g.year})`, licence: g.licence } : OTHER[c.id];
-      return `<tr><td>${nameOf(c)}</td><td>${src?.source ?? ''}</td><td>${src?.licence ?? ''}</td></tr>`;
-    }).join('');
+      return row(nameOf(c), g ? fromGb(g) : OTHER[c.id]);
+    })
+    // countries outside the Arab world whose boundaries come from geoBoundaries
+    .concat(byName(geoBoundaries?.otherCountries || []).map((g) => row(nameOf(g), fromGb(g))))
+    .join('');
   const head = document.documentElement.lang === 'ar'
     ? '<tr><th>الدولة</th><th>المصدر</th><th>الترخيص</th></tr>'
     : '<tr><th>Country</th><th>Source</th><th>Licence</th></tr>';
