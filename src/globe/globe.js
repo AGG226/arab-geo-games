@@ -254,14 +254,40 @@ export class Globe {
     ctx.strokeStyle = THEME.border;
     ctx.stroke();
 
-    // 5. The globe's outline
+    // 5. Dark outlines around the coloured places, so neighbours that are both coloured
+    //    can be told apart. All in one path, so shared lines are not drawn twice.
+    if (this.highlights.size) {
+      ctx.strokeStyle = THEME.foundBorder;
+      ctx.lineJoin = 'round';
+      const isColoured = (f) => this.highlights.has(f.properties.id);
+      const outline = (features, width) => {
+        ctx.beginPath();
+        for (const f of features) if (this.#mayBeVisible(f, maxAngle)) path(f);
+        ctx.lineWidth = width;
+        ctx.stroke();
+      };
+      const subWidth = Math.min(THEME.foundBorderWidth,
+        Math.max(THEME.foundSubBorderMinWidth, THEME.foundBorderWidth * (pixelsPerRadian / 1500)));
+      const subs = [];
+      const fullCountries = new Set(); // every subdivision coloured: the country gets a heavier outline
+      for (const [countryId, layer] of this.subdivisions) {
+        const { features } = this.#level(layer, pixelsPerRadian);
+        const coloured = features.filter(isColoured);
+        if (coloured.length === features.length) fullCountries.add(countryId);
+        subs.push(...coloured);
+      }
+      outline(subs, subWidth);
+      outline(world.features.filter((f) => isColoured(f) || fullCountries.has(f.properties.id)), THEME.foundBorderWidth);
+    }
+
+    // 6. The globe's outline
     ctx.beginPath();
     path({ type: 'Sphere' });
     ctx.lineWidth = 1;
     ctx.strokeStyle = THEME.rim;
     ctx.stroke();
 
-    // 6. Dots (cities, capitals) on the visible side of the globe, then their labels
+    // 7. Dots (cities, capitals) on the visible side of the globe, then their labels
     this.#drawPoints();
   }
 
