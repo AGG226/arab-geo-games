@@ -44,12 +44,26 @@ export function createCountryCounts(countries) {
     }
   };
 
-  // Alphabetical order in the current language, ignoring "ال" as Arabic dictionaries do
+  // Most cities found first; equal numbers in alphabetical order, ignoring "ال" as Arabic
+  // dictionaries do
   const sort = () => {
+    const count = ({ country }) => counts.get(country.id) || 0;
     const key = ({ country }) => nameOf(country).replace(/^ال/, '');
-    list.replaceChildren(...[...rows.values()]
-      .sort((a, b) => key(a).localeCompare(key(b), getLang()))
-      .map(({ row }) => row));
+    const order = [...rows.values()]
+      .sort((a, b) => count(b) - count(a) || key(a).localeCompare(key(b), getLang()))
+      .map(({ row }) => row);
+    if (order.every((row, i) => list.children[i] === row)) return; // nothing moves
+
+    // Rows slide to their new places instead of jumping
+    const before = new Map(order.map((row) => [row, row.offsetTop]));
+    const scroll = list.scrollTop;
+    list.replaceChildren(...order);
+    list.scrollTop = scroll;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const row of order) {
+      const moved = before.get(row) - row.offsetTop;
+      if (moved) row.animate([{ transform: `translateY(${moved}px)` }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
+    }
   };
 
   sort();
@@ -61,6 +75,7 @@ export function createCountryCounts(countries) {
     update(newCounts, { flash = null } = {}) {
       counts = newCounts;
       draw();
+      sort();
       const row = flash && rows.get(flash)?.row;
       if (!row) return;
       row.classList.remove('fresh');
