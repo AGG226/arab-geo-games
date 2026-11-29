@@ -12,6 +12,7 @@ import { THEME } from '../theme.js';
 import { loadWorld, loadCountries, loadSubdivisions, loadCities, loadBlurbs } from '../data.js';
 import { countryEntries, capitalEntries, subdivisionEntries, cityEntries, countryQualifiers } from './entries.js';
 import { GameSession } from './session.js';
+import { isCompleteCommand } from './commands.js';
 import { createAnswerInput } from '../ui/answer-input.js';
 import { createGuessList } from '../ui/guess-list.js';
 import { createHud } from '../ui/hud.js';
@@ -76,7 +77,8 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     onGiveUp: () => session.giveUp(),
     onRestart: () => {
       // The cities game can hold hundreds of saved answers: ask before deleting them
-      if (!finite && session.count > 0 && !window.confirm(t('confirmRestart', { n: formatNumber(session.count) }))) return;
+      // (after "/complete" nothing real is lost, so there is nothing to ask)
+      if (!finite && !session.filled && session.count > 0 && !window.confirm(t('confirmRestart', { n: formatNumber(session.count) }))) return;
       restart();
     },
   });
@@ -87,8 +89,8 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     : mode === 'subdivisions' && scope === 'all' ? () => t('namesHint') : '';
   const input = createAnswerInput({
     hint,
-    onType: (text) => handle(session.submit(text)),
-    onEnter: (text) => handle(session.submit(text, { final: true })),
+    onType: (text) => answer(text, { final: false }),
+    onEnter: (text) => answer(text, { final: true }),
   });
   input.row.append(hud.counter);
   input.element.append(hud.buttons);
@@ -134,10 +136,12 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
 
   // ---- what the globe shows for each answer
   const points = new Map(); // entry id -> point (capitals and cities)
-  function showOnGlobe(entry, color) {
-    if (entry.kind === 'country' || entry.kind === 'subdivision') {
-      globe.setHighlight(entry.id, color);
-    } else {
+  function showOnGlobe(entries, color) {
+    for (const entry of entries) {
+      if (entry.kind === 'country' || entry.kind === 'subdivision') {
+        globe.setHighlight(entry.id, color);
+        continue;
+      }
       points.set(entry.id, {
         lon: entry.lon,
         lat: entry.lat,
@@ -146,8 +150,8 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
         label: entry.kind === 'capital' ? nameOf(entry) : '',
         entry,
       });
-      globe.setPoints([...points.values()]);
     }
+    if (points.size) globe.setPoints([...points.values()]);
   }
   const targetOf = (entry) => entry.feature || [entry.lon, entry.lat];
   const contextOf = (entry) => {
@@ -158,6 +162,15 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   };
 
   // ---- reacting to the player
+  function answer(text, { final }) {
+    if (isCompleteCommand(text)) {
+      input.clear();
+      session.fillAll();
+    } else {
+      handle(session.submit(text, { final }));
+    }
+  }
+
   function handle(result) {
     if (result.status === 'correct') {
       input.clear();
@@ -170,7 +183,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   }
 
   session.on('found', ({ entry, restored }) => {
-    showOnGlobe(entry, THEME.found);
+    showOnGlobe([entry], THEME.found);
     list.add(entry, { context: () => contextOf(entry), showFlag: mode === 'countries' });
     hud.setCount(session.count, session.total);
     if (!restored) {
@@ -180,14 +193,22 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   });
 
   session.on('reveal', ({ entries: missing }) => {
+    showOnGlobe(missing, THEME.revealed);
     for (const entry of missing) {
-      showOnGlobe(entry, THEME.revealed);
       list.add(entry, { revealed: true, context: () => contextOf(entry), showFlag: mode === 'countries' });
     }
     hud.setGameOver(true);
     input.disable();
     globe.flyTo(home);
     endCard.show({ found: session.count, total: session.total, ms: hud.stopTimer() });
+  });
+
+  // "/complete": everything filled in. Not saved, so the cities game's real progress stays.
+  session.on('fill', ({ entries: missing }) => {
+    showOnGlobe(missing, THEME.found);
+    list.addMany(missing, (entry) => ({ context: () => contextOf(entry), showFlag: mode === 'countries' }));
+    hud.setCount(session.count, session.total);
+    globe.flyTo(home);
   });
 
   session.on('complete', () => {
@@ -202,9 +223,11 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     if (finite) return;
     try { localStorage.setItem(storageKey, JSON.stringify(session.foundIds())); } catch { /* storage full or blocked */ }
   }
-  if (!finite) {
+  function loadProgress() {
+    if (finite) return;
     try { session.restore(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch { /* nothing saved */ }
   }
+  loadProgress();
 
   // ---- hover card: pointing at (or tapping) a place already guessed shows its card,
   // in the same format as the answer list (with the flag in the countries game)
@@ -242,8 +265,9 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
 
   function restart() {
     tooltip.hide();
+    const wasFilled = session.filled; // after "/complete", restart brings the saved progress back
     session.reset();
-    if (!finite) { try { localStorage.removeItem(storageKey); } catch { /* ignore */ } }
+    if (!finite && !wasFilled) { try { localStorage.removeItem(storageKey); } catch { /* ignore */ } }
     endCard.hide();
     if (finite) hud.startTimer();
     globe.clearHighlights();
@@ -257,6 +281,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     input.say('');
     input.focus();
     globe.flyTo(home);
+    if (wasFilled) loadProgress();
   }
 
   return { globe, session };

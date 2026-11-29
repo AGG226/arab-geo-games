@@ -54,6 +54,22 @@ export function createGuessList() {
       items.scrollTop = 0;
     },
 
+    /**
+     * Add many answers at once (the "/complete" command), the first one at the top.
+     * Much faster than calling add() for each: the page is updated only once.
+     * @param {Array} entries
+     * @param {(entry) => object} optionsFor   the options for each one, as in add()
+     */
+    addMany(entries, optionsFor) {
+      const fragment = document.createDocumentFragment();
+      for (const entry of entries) fragment.append(renderItem(entry, optionsFor(entry), false));
+      // `added` is oldest first, and the top of the list is the newest
+      for (const entry of [...entries].reverse()) added.push({ entry, options: optionsFor(entry) });
+      items.prepend(fragment);
+      updateHeader();
+      items.scrollTop = 0;
+    },
+
     /** Redraw every answer in the current language (keeps the order and scroll position). */
     relabel() {
       const scroll = items.scrollTop;

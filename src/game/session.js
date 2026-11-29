@@ -4,6 +4,7 @@
 //   const session = new GameSession({ entries, matcher, endless: false });
 //   session.on('found', ({ entry }) => ...);   // a correct answer
 //   session.on('reveal', ({ entries }) => ...); // "give up": the missing answers
+//   session.on('fill', ({ entries }) => ...);   // "/complete": all answers filled in at once
 //   session.submit('الرياض', { final: true });  // Enter pressed
 
 import { Matcher } from './matcher.js';
@@ -28,6 +29,7 @@ export class GameSession {
     this.found = new Map();   // entry id -> { entry, revealed: boolean, order }
     this.order = 0;
     this.gaveUp = false;
+    this.filled = false;      // true after fillAll(): these answers are not real progress
     this.#emit('reset', {});
   }
 
@@ -94,6 +96,19 @@ export class GameSession {
   /** The ids found so far, in the order they were found (for saving progress). */
   foundIds() {
     return [...this.found.values()].filter((f) => !f.revealed).sort((a, b) => a.order - b.order).map((f) => f.entry.id);
+  }
+
+  /**
+   * The "/complete" command (see commands.js): every missing answer counts as found.
+   * Sends one 'fill' event for all of them, because the cities game has thousands.
+   */
+  fillAll() {
+    if (this.gaveUp || this.filled || this.complete) return;
+    this.filled = true;
+    const missing = this.entries.filter((e) => !this.found.has(e.id));
+    for (const entry of missing) this.found.set(entry.id, { entry, revealed: false, order: this.order++ });
+    this.#emit('fill', { entries: missing });
+    if (this.complete) this.#emit('complete', {});
   }
 
   /** "Give up / show answers": everything not found is revealed. */

@@ -188,6 +188,12 @@ To add new blurbs in bulk, write them to a JSON file and merge them in. Existing
 python3 scripts/tools/merge-blurbs.py my-new-blurbs.json
 ```
 
+### The `/complete` command
+
+Typing `/complete` in the answer box of any game fills in every answer as if it had been found (useful for
+screenshots and videos). In the Cities game the filled-in answers are not saved: **Restart** or reloading the page
+brings back the real progress. The command's text is set in `src/game/commands.js`.
+
 ## 7. How the map rules are applied
 
 1. **Borders:** `scripts/03-borders.js` starts from Natural Earth's Saudi Arabia point-of-view edition

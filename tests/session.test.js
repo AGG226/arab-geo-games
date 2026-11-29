@@ -2,6 +2,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { GameSession } from '../src/game/session.js';
+import { isCompleteCommand } from '../src/game/commands.js';
 import { formatPopulation, roundedPopulation } from '../src/ui/format.js';
 
 const darfurN = { id: 'dn', names: ['شمال دارفور', 'North Darfur'], population: 2 };
@@ -62,6 +63,42 @@ describe('GameSession: cities game (endless)', () => {
     expect(s.total).toBe(null);
     s.giveUp();
     expect(s.gaveUp).toBe(false);
+  });
+});
+
+describe('the /complete command', () => {
+  it('is recognised only when typed in full', () => {
+    expect(isCompleteCommand('/complete')).toBe(true);
+    expect(isCompleteCommand('  /Complete ')).toBe(true);
+    for (const text of ['', '/', '/complet', 'complete', '/complete x']) expect(isCompleteCommand(text)).toBe(false);
+  });
+  it('counts every missing answer as found and completes a finite game once', () => {
+    const s = new GameSession({ entries: [darfurN, kordofanN, khartoum] });
+    s.submit('Khartoum', { final: true });
+    const events = [];
+    s.on('found', () => events.push('found'))
+      .on('fill', ({ entries }) => events.push(entries.map((e) => e.id).join()))
+      .on('complete', () => events.push('complete'));
+    s.fillAll();
+    s.fillAll(); // a second time changes nothing
+    expect(events).toEqual(['dn,kn', 'complete']);
+    expect(s.count).toBe(3);
+    expect([...s.found.values()].some((f) => f.revealed)).toBe(false);
+  });
+  it('fills the cities game without ending it', () => {
+    const s = new GameSession({ entries: [darfurN, khartoum], endless: true });
+    let completed = false;
+    s.on('complete', () => { completed = true; });
+    s.fillAll();
+    expect([s.count, s.filled, completed]).toEqual([2, true, false]);
+    s.reset();
+    expect([s.count, s.filled]).toEqual([0, false]);
+  });
+  it('does nothing after giving up', () => {
+    const s = new GameSession({ entries: [darfurN, khartoum] });
+    s.giveUp();
+    s.fillAll();
+    expect(s.count).toBe(0);
   });
 });
 

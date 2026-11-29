@@ -291,7 +291,7 @@ export class Globe {
       if (!byColor.has(color)) byColor.set(color, []);
       byColor.get(color).push(item);
     }
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 2; // half of it is covered by the dot
     ctx.strokeStyle = 'rgba(0, 0, 0, 0.6)';
     for (const [color, items] of byColor) {
       ctx.beginPath();
@@ -300,9 +300,10 @@ export class Globe {
         ctx.moveTo(x + r, y);
         ctx.arc(x, y, r, 0, 2 * Math.PI);
       }
+      // Outlines first: where dots overlap, a dot is never darkened by its neighbours' outlines
+      ctx.stroke();
       ctx.fillStyle = color;
       ctx.fill();
-      ctx.stroke();
     }
     // Labels: placed to the right of the dot (whatever the page direction), and skipped
     // when they would overlap a label already placed; zooming in makes room for them.
