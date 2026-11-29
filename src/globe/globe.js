@@ -36,6 +36,7 @@ export class Globe {
     // What to draw
     this.world = null;               // { lod } built from loadWorld()
     this.subdivisions = new Map();   // countryId -> { lod } built from loadSubdivisions()
+    this.lines = null;               // { lod } more lines inside countries, see setLines()
     this.highlights = new Map();     // feature id -> colour
     this.points = [];                // [{ lon, lat, color, radius, label }]
     this.evenLand = false;           // true: the Arab world is drawn like the rest (world game)
@@ -71,6 +72,12 @@ export class Globe {
 
   clearSubdivisions() {
     this.subdivisions.clear();
+    this.redraw();
+  }
+
+  /** Show a layer of lines inside countries (from loadWorldSubdivisionLines()), or hide it (null). */
+  setLines(layer) {
+    this.lines = layer && { lod: makeLOD(layer.topology, layer.objectName) };
     this.redraw();
   }
 
@@ -243,6 +250,17 @@ export class Globe {
       }
       ctx.beginPath();
       path(subs.borders);
+      ctx.lineWidth = THEME.subBorderWidth;
+      ctx.strokeStyle = THEME.subBorder;
+      ctx.stroke();
+    }
+
+    // ... and the subdivision lines of the world cities game
+    if (this.lines) {
+      ctx.beginPath();
+      for (const f of this.#level(this.lines, pixelsPerRadian).features) {
+        if (this.#mayBeVisible(f, maxAngle)) path(f);
+      }
       ctx.lineWidth = THEME.subBorderWidth;
       ctx.strokeStyle = THEME.subBorder;
       ctx.stroke();

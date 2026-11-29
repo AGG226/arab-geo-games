@@ -22,6 +22,17 @@
     "SDS": "SS", "USG": "CU", "SCR": null, "PGA": null, "FRA": "FR", "NOR": "NO"
   },
 
+  "subdivisionShapes": {
+    "_comment": "Natural Earth subdivisions whose country code needs a decision: the state they belong to, or null to leave them out (inside the Arab map).",
+    "UA-43": "UA", "UA-40": "UA", "CYN": "CY", "KAS": "IN", "KAB": "KZ", "ISR": null, "PSX": null, "SAH": null, "SOL": null, "ATA": null
+  },
+
+  "subdivisionGroups": {
+    "_comment": "Countries where Natural Earth goes below the first level (UK boroughs, French departments...): the field to group by instead.",
+    "GBR": "geonunit", "FRA": "region", "ITA": "region", "ESP": "region", "PHL": "region", "SVN": "region", "LVA": "region",
+    "MKD": "region", "AZE": "region", "BFA": "region", "KOS": "region", "UGA": "region", "GIN": "region", "MLT": "region"
+  },
+
   "displayNames": {
     "_comment": "Names shown instead of the standard (CLDR) ones: [Arabic, English].",
     "CD": ["جمهورية الكونغو الديمقراطية", "DR Congo"],

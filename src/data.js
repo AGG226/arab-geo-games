@@ -14,6 +14,9 @@ function getJSON(path) {
     cache.set(path, fetch(BASE + path).then((res) => {
       if (!res.ok) throw new Error(`Could not load ${path} (HTTP ${res.status})`);
       return res.json();
+    }).catch((err) => {
+      cache.delete(path); // a failed download may be tried again
+      throw err;
     }));
   }
   return cache.get(path);
@@ -60,6 +63,9 @@ export const loadStates = () => getJSON('world/states.json');
 
 /** The world cities game: one state's cities as short rows (see worldCityEntries in game/entries.js). */
 export const loadWorldCities = (stateId) => getJSON(`world/cities/${stateId}.json`);
+
+/** The world cities game: subdivision lines outside the Arab world, for globe.setLines(). */
+export const loadWorldSubdivisionLines = async () => ({ topology: await getJSON('world/subdivisions.topo.json'), objectName: 'lines' });
 
 /**
  * Info-box texts: { "<place id>": { ar, en } }.

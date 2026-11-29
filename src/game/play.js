@@ -10,7 +10,7 @@
 
 import { Globe } from '../globe/globe.js';
 import { THEME } from '../theme.js';
-import { loadWorld, loadCountries, loadSubdivisions, loadCities, loadBlurbs, loadStates, loadWorldCities } from '../data.js';
+import { loadWorld, loadCountries, loadSubdivisions, loadCities, loadBlurbs, loadStates, loadWorldCities, loadWorldSubdivisionLines } from '../data.js';
 import { countryEntries, capitalEntries, subdivisionEntries, cityEntries, countryQualifiers, worldCityEntries, stateQualifiers } from './entries.js';
 import { GameSession } from './session.js';
 import { isCompleteCommand } from './commands.js';
@@ -22,6 +22,7 @@ import { createEndCard } from '../ui/end-card.js';
 import { createMapTooltip } from '../ui/map-tooltip.js';
 import { adSlot } from '../ads/ads.js';
 import { t, nameOf, onLangChange } from '../i18n.js';
+import { createBordersToggle } from '../ui/borders-toggle.js';
 import { createLangToggle } from '../ui/lang-toggle.js';
 import { formatNumber } from '../ui/format.js';
 
@@ -117,6 +118,24 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   });
   input.row.append(hud.counter);
   input.element.append(hud.buttons);
+  // Cities games: a button to show or hide the subdivision borders
+  const bordersToggle = mode === 'cities' && createBordersToggle({
+    load: async () => {
+      const ids = scopeIds.filter((id) => arabCountries.some((c) => c.id === id));
+      const [lines, ...subdivisions] = await Promise.all([
+        wholeWorld ? loadWorldSubdivisionLines() : null,
+        ...ids.map((id) => loadSubdivisions(id)),
+      ]);
+      return { lines, ids, subdivisions };
+    },
+    show: (data) => {
+      globe.clearSubdivisions();
+      globe.setLines(data?.lines || null);
+      data?.ids.forEach((id, i) => globe.addSubdivisions(id, data.subdivisions[i]));
+    },
+    onError: () => input.flash('bad', t('loadFailed')),
+  });
+  if (bordersToggle) hud.addButton(bordersToggle.element);
   hud.addButton(createLangToggle());
   const endCard = createEndCard({ onPlayAgain: () => restart(), otherGameHref: menuHref });
   root.append(list.element, input.element, endCard.element);
@@ -287,6 +306,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     canvas.setAttribute('aria-label', t(`games.${mode}`));
     input.relabel();
     hud.relabel();
+    if (bordersToggle) bordersToggle.relabel();
     list.relabel();
     endCard.relabel();
     for (const p of points.values()) if (p.label) p.label = nameOf(p.entry);

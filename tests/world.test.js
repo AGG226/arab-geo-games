@@ -49,6 +49,21 @@ describe('world map', () => {
   });
 });
 
+describe('world subdivision lines', () => {
+  const t = read('world/subdivisions.topo.json');
+  const lines = feature(t, t.objects.lines).features;
+  it('covers the states outside the Arab world, and none inside it', () => {
+    const ids = lines.map((f) => f.properties.id);
+    expect(ids.filter((id) => isArab.has(id))).toEqual([]);
+    expect(ids).toEqual(expect.arrayContaining(['US', 'BR', 'CN', 'IN', 'RU', 'FR', 'GB', 'DE', 'TR', 'XK', 'UA', 'ZA', 'AU']));
+    expect(ids.every((id) => states.some((s) => s.id === id))).toBe(true);
+    expect(ids.length).toBeGreaterThan(155);
+  });
+  it('is a reasonable size', () => {
+    expect(fs.statSync('public/data/world/subdivisions.topo.json').size).toBeLessThan(1.5 * 1024 * 1024);
+  });
+});
+
 describe('world cities', () => {
   it('covers the 193 UN members and 2 observers, apart from the one the map rules leave out, plus Kosovo', () => {
     expect(states).toHaveLength(195);

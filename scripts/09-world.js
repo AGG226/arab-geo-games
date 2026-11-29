@@ -7,6 +7,7 @@
 // Needs the cache of steps 1-7. Writes public/data/world/:
 //   map.topo.json       every UN state's outline (territories joined to their state)
 //   states.json         names of the states and of their territories
+//   subdivisions.topo.json   subdivision lines (step 10)
 //   cities/<CC>.json    one state's cities (the Arab ones stay in public/data/cities/)
 //
 // Run with:  node scripts/09-world.js   (first run: about 15 minutes, for the Wikidata names)
@@ -213,4 +214,6 @@ for (const id of stateIds) {
   const to = path.resolve('public/flags', `${id.toLowerCase()}.svg`);
   if (!fs.existsSync(to)) fs.copyFileSync(path.resolve('node_modules/flag-icons/flags/4x3', `${id.toLowerCase()}.svg`), to);
 }
+// ---------- 6. subdivision lines ----------
+await import('./10-world-subdivisions.js');
 console.log('Done.');

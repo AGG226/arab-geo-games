@@ -122,6 +122,7 @@ body {
   text-decoration: none;
 }
 .btn:hover { border-color: var(--found); }
+.btn.toggle-btn[aria-pressed="true"] { border-color: var(--found); color: var(--found); }
 .btn:disabled { opacity: 0.45; cursor: default; }
 .btn.danger:hover { border-color: var(--revealed); }
 
