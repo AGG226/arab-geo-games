@@ -184,6 +184,9 @@ for (const id of Object.keys(nameOverrides)) {
   if (id.startsWith('c') && !cities.has(id)) console.log(`  warning: name-overrides id ${id} is not in the city list`);
 }
 
+// ---------- cities that GeoNames doesn't have ----------
+for (const { osm, ...c } of readJSON('data/extra-cities.json').cities) out.push(c);
+
 out.sort((a, b) => (b.population || 0) - (a.population || 0));
 writeJSON(path.join(CACHE, 'cities.json'), out);
 writeJSON(path.join(CACHE, 'cities_report.json'), report);

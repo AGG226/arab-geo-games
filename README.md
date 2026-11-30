@@ -209,6 +209,13 @@ them on OpenStreetMap, and `scripts/tools/osm-names-match.js` picked the names: 
 and the Arabic consonants fit. The result is `data/osm-arabic-names.json` (read by `06-cities.js`), and the list to look over is
 `reports/osm-arabic-names.md`. Both tools are run by hand, not by `npm run data`.
 
+### Cities from OpenStreetMap
+
+GeoNames doesn't have every town, so about 660 cities come from OpenStreetMap: cities and towns with 5,000 people or more,
+and some that the simplified borders had put outside their country. They are in `data/extra-cities.json`, which `06-cities.js` adds.
+It was made by hand-run tools: `osm-towns-download.js`, `osm-towns-compare.js` (lists everything missing in
+`reports/osm-missing-cities.md`) and `osm-towns-pick.js` in `scripts/tools/`. Corrections go in `data/osm-towns-review.json`.
+
 ### The `/complete` command
 
 Typing `/complete` in the answer box of any game fills in every answer as if it had been found (useful for

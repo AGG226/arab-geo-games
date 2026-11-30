@@ -1,0 +1,100 @@
+{
+ "_comment": "Hand corrections for scripts/tools/osm-towns-pick.js, keyed by OpenStreetMap name (English or Arabic) and country. skip: regions, housing projects and places already in the game. fix: corrected names. noPopulation: OpenStreetMap's figure is clearly for a whole district, or wrong. population: GeoNames figures for places without one on OpenStreetMap and Wikidata.",
+ "skip": {
+  "SA Al Ahsa": "a region; Al Hofuf and Al Mubarraz are in the game",
+  "EG El Dakhla Oases": "a region; its town Mut is in the game",
+  "MA Victoria": "a housing project in Bouskoura",
+  "YE قرية حبيل البدوة": "a small village with an unlikely population"
+ },
+ "fix": {
+  "EG Fifteenth Of May": {
+   "en": "15th of May City"
+  },
+  "IQ Al Islah": {
+   "ar": "الإصلاح"
+  },
+  "OM al Kamil wal Wafi": {
+   "ar": "الكامل والوافي",
+   "en": "Al Kamil wal Wafi"
+  },
+  "SA AL THIYBIA": {
+   "en": "Al Dhibiyah"
+  },
+  "SA KHUSAIBAH": {
+   "en": "Khusaibah"
+  },
+  "SA ALMata'an": {
+   "en": "Al Mata'an"
+  },
+  "SA Abu Alsadad": {
+   "ar": "أبو السداد",
+   "en": "Abu Al Sadad"
+  },
+  "SA Hakimah": {
+   "ar": "حاكمة أبو عريش"
+  },
+  "SA Bahr Abu Sakynah": {
+   "ar": "بحر أبو سكينة"
+  },
+  "SA Alddayer": {
+   "en": "Ad Dair"
+  },
+  "SA al `Aiss": {
+   "en": "Al Ais"
+  },
+  "SA al Ithnayn": {
+   "en": "Al Ithnayn"
+  },
+  "SO Caynaba": {
+   "ar": "عينبا"
+  },
+  "SY الشميطية": {
+   "en": "Ash-Shumaytiyah"
+  },
+  "SY Khara'ij": {
+   "en": "Gharanij"
+  },
+  "SA تنومة": {
+   "en": "Tanumah"
+  },
+  "YE Al Husaydhiah": {
+   "en": "Al Husayniyah"
+  },
+  "IQ Tawela": {
+   "ar": "طويلة"
+  },
+  "IQ Al Seeba": {
+   "ar": "السيبة",
+   "en": "As Sibah"
+  },
+  "SD Al Kurumuk": {
+   "ar": "الكرمك",
+   "en": "Kurmuk",
+   "population": 10375
+  },
+  "MR Diakhalel": {
+   "en": "Diaguily",
+   "population": 6278
+  },
+  "EG El Matareya": {
+   "en": "El Matareya"
+  },
+  "SD Agok/Aneet": {
+   "ar": "أقوك",
+   "en": "Agok",
+   "alias": "Aneet"
+  },
+  "MR Kaédi": {
+   "population": 56283
+  },
+  "MR Boully": {
+   "population": 14906
+  }
+ },
+ "noPopulation": [
+  "LY Gogaas",
+  "LY Ka'am",
+  "SD Jabra Al Sheikh",
+  "EG Tanah"
+ ]
+}

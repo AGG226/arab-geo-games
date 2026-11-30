@@ -41,13 +41,13 @@ Generated 2026-11-30 by `npm run data`. Re-run the pipeline to refresh it.
 
 | Sub-district | Population | Places counted | Latest year |
 |---|---|---|---|
-| عكا — Akka (Acre) | 578,691 | 89 | 2023 |
+| عكا — Akka (Acre) | 605,332 | 90 | 2023 |
 | صفد — Safad | 125,214 | 41 | 2021 |
 | طبريا — Tabariya (Tiberias) | 109,038 | 33 | 2021 |
 | الناصرة — Al-Nasira (Nazareth) | 381,310 | 39 | 2021 |
 | بيسان — Baysan (Beisan) | 33,221 | 15 | 2019 |
 | حيفا — Haifa | 1,088,554 | 88 | 2025 |
-| جنين — Jenin | 353,156 | 72 | 2021 |
+| جنين — Jenin | 359,395 | 73 | 2021 |
 | طولكرم — Tulkarm | 1,066,338 | 120 | 2025 |
 | نابلس — Nablus | 430,500 | 88 | 2022 |
 | يافا — Yafa (Jaffa) | 2,172,780 | 30 | 2021 |
@@ -58,7 +58,7 @@ Generated 2026-11-30 by `npm run data`. Re-run the pipeline to refresh it.
 | غزة — Gaza | 1,916,618 | 88 | 2021 |
 | بئر السبع — Bir al-Sabi' (Beersheba) | 794,488 | 75 | 2025 |
 
-Together: 12,307,933, which is 82% of Palestine's figure of 15,000,000. The rest is people in villages under 500 inhabitants, places without a population figure, and the settlements left out of the city list.
+Together: 12,340,813, which is 82% of Palestine's figure of 15,000,000. The rest is people in villages under 500 inhabitants, places without a population figure, and the settlements left out of the city list.
 
 ## Still missing after the pipeline (66)
 
@@ -69,7 +69,7 @@ Subdivisions where Wikidata has no population with a year, or no capital/seat. A
 
 ## Cities
 
-- Total: 4,321 cities
+- Total: 4,984 cities
 - Population from Wikidata, with a year: 615
 - Population from GeoNames (shown as approximate, no year): 3,109
 - No population at all: 649
@@ -77,25 +77,25 @@ Subdivisions where Wikidata has no population with a year, or no capital/seat. A
 
 | Country | Cities | Without an Arabic name |
 |---|---|---|
-| Algeria | 352 | 12 |
-| Bahrain | 12 | 0 |
+| Algeria | 622 | 12 |
+| Bahrain | 14 | 0 |
 | Comoros | 118 | 22 |
 | Djibouti | 31 | 5 |
-| Egypt | 252 | 10 |
-| Iraq | 174 | 5 |
-| Jordan | 146 | 4 |
+| Egypt | 256 | 10 |
+| Iraq | 198 | 5 |
+| Jordan | 147 | 4 |
 | Kuwait | 21 | 1 |
-| Lebanon | 53 | 0 |
-| Libya | 119 | 5 |
-| Mauritania | 84 | 20 |
-| Morocco | 500 | 53 |
-| Oman | 39 | 3 |
-| Palestine | 1,084 | 336 |
+| Lebanon | 57 | 0 |
+| Libya | 124 | 5 |
+| Mauritania | 91 | 20 |
+| Morocco | 504 | 53 |
+| Oman | 69 | 3 |
+| Palestine | 1,086 | 336 |
 | Qatar | 22 | 0 |
-| Saudi Arabia | 159 | 10 |
-| Somalia | 77 | 22 |
-| Sudan | 112 | 10 |
-| Syria | 321 | 4 |
-| Tunisia | 282 | 38 |
-| United Arab Emirates | 52 | 4 |
-| Yemen | 311 | 9 |
+| Saudi Arabia | 238 | 10 |
+| Somalia | 80 | 22 |
+| Sudan | 123 | 10 |
+| Syria | 514 | 4 |
+| Tunisia | 285 | 38 |
+| United Arab Emirates | 53 | 4 |
+| Yemen | 331 | 9 |
