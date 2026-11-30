@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { ARAB_COUNTRIES, FIRST_ADDED, addedEntry, applyChange, changeFromForm, kilometres, pointInFeature, withEdits } from '../src/game/city-edits.js';
+import { ARAB_COUNTRIES, FIRST_ADDED, addedEntry, applyChange, changeFromForm, kilometres, needsArabicName, pointInFeature, withEdits } from '../src/game/city-edits.js';
 import { cityEntries } from '../src/game/entries.js';
 import { GameSession } from '../src/game/session.js';
 
@@ -66,6 +66,15 @@ describe('changes to cities', () => {
 
   it('shows one language when an added city has only one name', () => {
     expect(addedEntry({ ...town, change: { ...town.change, ar: '' } })).toMatchObject({ ar: 'Town', en: 'Town' });
+  });
+
+  it('knows which names still have to be written in Arabic', () => {
+    for (const name of ['Masdar City', 'Sidi Senoussi سيدي سنوسي', '', null]) expect(needsArabicName(name), name).toBe(true);
+    for (const name of ['الرياض', 'حي ٧', 'تجمع 5']) expect(needsArabicName(name), name).toBe(false);
+  });
+
+  it('has no "null" among the accepted spellings', () => {
+    for (const f of fs.readdirSync(path.join(DATA, 'cities'))) for (const r of read(`cities/${f}`).rows) expect(r.flat(), r[0]).not.toContain('null');
   });
 
   it('finds the place under a point', () => {

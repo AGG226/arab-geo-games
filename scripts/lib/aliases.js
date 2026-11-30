@@ -17,7 +17,7 @@ const keepShort = new Set(rules.keepShort.list.map((s) => s.toLowerCase()));
  *   "ISO 3166-1:BH", "bh", "🇲🇷", "Mint of Damascus" -> null
  */
 export function cleanAlias(alias) {
-  let s = String(alias).replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+  let s = String(alias ?? '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
   if (!s) return null;
   if (/[,،]/.test(s)) return null;                    // "Amman, Jordan", "بيروت، لبنان"
   if (/\d/.test(s)) return null;                       // codes and dates

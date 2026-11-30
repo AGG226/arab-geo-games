@@ -552,4 +552,15 @@ body.text-page { overflow-y: auto; background: #0b0b0b; }
 .city-form .check { display: flex; align-items: center; gap: 8px; }
 .city-form .form-message { min-height: 0; }
 .city-map { display: block; width: 100%; height: 340px; border: 1px solid var(--line); border-radius: 10px; cursor: crosshair; touch-action: none; }
+.city-group { border-bottom: 1px solid var(--line); }
+.city-group summary { padding: 10px 4px; font-weight: 600; font-size: 17px; cursor: pointer; }
+.city-group summary:hover { color: var(--found); }
+.city-group ul { list-style: none; margin: 0 0 14px; padding: 0; }
+.city-group li { display: grid; grid-template-columns: 1fr minmax(0, 300px); gap: 4px 14px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--line); }
+.city-group small { display: block; color: var(--muted); }
+.city-group form { display: flex; gap: 8px; }
+.city-group input { flex: 1; min-width: 0; font: 400 16px/1.4 var(--font); color: var(--input-text); background: var(--input-bg); border: 1px solid #555; border-radius: 9px; padding: 6px 10px; }
+.city-group li.done input { border-color: var(--ok); }
+.city-group .form-message { grid-column: 1 / -1; min-height: 0; font-size: 13.5px; }
+@media (max-width: 700px) { .city-group li { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .city-form { grid-template-columns: 1fr; padding: 14px; } .city-map { height: 280px; } .admin-tools select { max-width: 100%; } }

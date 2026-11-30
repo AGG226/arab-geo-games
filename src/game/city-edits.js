@@ -132,6 +132,9 @@ export function changeFromForm(entry, form) {
   return change;
 }
 
+/** Does this displayed Arabic name still have to be written in Arabic? (many small places only have a Latin one) */
+export const needsArabicName = (name) => !/\p{Script=Arabic}/u.test(name || '') || /\p{Script=Latin}/u.test(name);
+
 /** Is a [lon, lat] point inside a map feature? (flat test: the maps are cut at 180° already) */
 export function pointInFeature([x, y], feature) {
   const { type, coordinates } = feature.geometry || {};

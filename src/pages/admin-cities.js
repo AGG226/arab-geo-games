@@ -9,7 +9,7 @@ import { t, nameOf, getLang } from '../i18n.js';
 import { formatNumber, formatPopulation } from '../ui/format.js';
 import { normalize } from '../game/normalize.js';
 import { cityEntries, worldCityEntries } from '../game/entries.js';
-import { ARAB_COUNTRIES, addedEntry, applyChange, changeFromForm, fetchCityEdits, kilometres, pointInFeature } from '../game/city-edits.js';
+import { ARAB_COUNTRIES, addedEntry, applyChange, changeFromForm, fetchCityEdits, kilometres, needsArabicName, pointInFeature } from '../game/city-edits.js';
 import { getAccount, saveCity, removeCity } from '../account/account.js';
 import { loadBlurbs, loadCities, loadStates, loadSubdivisionNames, loadSubdivisions, loadWorld, loadWorldCities, loadWorldSubdivisionNames } from '../data.js';
 import { Globe } from '../globe/globe.js';
@@ -23,12 +23,14 @@ const isMaster = account?.role === 'master';
 let states = [];       // every country: { id, ar, en, territories }
 let subNames = null;   // { arab, world } names of the subdivisions
 let edits = new Map(); // city id -> edit
-let scope = 'all';     // 'all', 'world', 'changed' or a country id
+let scope = 'all';     // 'all', 'world', 'changed', 'no-arabic' (Arab cities without an Arabic name) or a country id
 let search = '';
 let results = null;    // null = still loading
 let editing = null;    // { base, edit, draft } of the open form
 let message = null;    // { text, bad }
 let main;
+let listScroll = 0;  // where the list was before opening a city
+const openGroups = new Set(); // the countries opened in the 'no-arabic' list
 
 // ---------------------------------------------------------------- the cities
 
@@ -65,7 +67,8 @@ let searchRun = 0;
 async function runSearch() {
   const run = ++searchRun;
   const changedOnly = scope === 'changed';
-  const countries = scope === 'all' ? ARAB_COUNTRIES
+  const noArabic = scope === 'no-arabic';
+  const countries = scope === 'all' || noArabic ? ARAB_COUNTRIES
     : scope === 'world' ? states.map((s) => s.id)
       : changedOnly ? [...new Set([...edits.values()].map((e) => e.country))] : [scope];
   try {
@@ -79,9 +82,10 @@ async function runSearch() {
       const edit = edits.get(base.id);
       if (changedOnly && !edit) continue;
       const row = withEdit(base, edit);
+      if (noArabic && !needsArabicName(row.city.ar)) continue;
       if (!key || row.city.keys.includes(key)) found.push(row);
     }
-    found.push(...addedIn(countries).filter((row) => !key || row.city.keys.includes(key)));
+    found.push(...addedIn(countries).filter((row) => (!key || row.city.keys.includes(key)) && (!noArabic || needsArabicName(row.city.ar))));
     // Exact names first, then names starting with the text; larger cities first
     const rank = ({ city }) => {
       const all = `|${city.keys}|`;
@@ -89,7 +93,7 @@ async function runSearch() {
     };
     for (const row of found) row.rank = rank(row);
     found.sort((a, b) => a.rank - b.rank || (b.city.population || 0) - (a.city.population || 0));
-    results = { rows: found.slice(0, SHOWN), total: found.length };
+    results = noArabic ? { groups: byCountry(found), total: found.length } : { rows: found.slice(0, SHOWN), total: found.length };
   } catch (err) {
     if (run !== searchRun) return;
     console.error(err);
@@ -117,7 +121,7 @@ function drawSearch() {
     <div class="admin-tools">
       <input type="search" placeholder="${esc(t('editor.search'))}" aria-label="${esc(t('editor.search'))}" value="${esc(search)}" dir="auto">
       <select aria-label="${esc(t('editor.where'))}">
-        ${option('all', t('wholeArabWorld'))}${option('world', t('wholeWorld'))}${option('changed', t('editor.changed'))}
+        ${option('all', t('wholeArabWorld'))}${option('world', t('wholeWorld'))}${option('changed', t('editor.changed'))}${option('no-arabic', t('editor.noArabic'))}
         <optgroup label="${esc(t('games.countries'))}">${byName.map((s) => option(s.id, nameOf(s))).join('')}</optgroup>
       </select>
       <span data-count></span>
@@ -149,6 +153,7 @@ function drawResults() {
   drawMessage();
   main.querySelector('[data-count]').textContent = results ? t('citiesCount', { n: formatNumber(results.total) }) : '';
   if (!results) { box.innerHTML = `<p>${esc(t('loading'))}</p>`; return; }
+  if (results.groups) { drawGroups(box); return; }
   box.innerHTML = results.rows.length ? `
     <ul class="city-results">
       ${results.rows.map(({ city, edit }, i) => {
@@ -166,6 +171,76 @@ function drawResults() {
   for (const button of box.querySelectorAll('[data-i]')) {
     button.addEventListener('click', () => openForm(results.rows[Number(button.dataset.i)]));
   }
+}
+
+// ---------------------------------------------------------------- Arab cities without an Arabic name
+
+/** [{ country, rows }], countries in alphabetical order, each with its largest cities first. */
+function byCountry(rows) {
+  const groups = new Map();
+  for (const row of rows) {
+    if (!groups.has(row.city.country)) groups.set(row.city.country, []);
+    groups.get(row.city.country).push(row);
+  }
+  return [...groups].map(([country, list]) => ({ country, rows: list }));
+}
+
+function drawGroups(box) {
+  const groups = [...results.groups].sort((a, b) => nameOf(countryOf(a.country)).localeCompare(nameOf(countryOf(b.country)), getLang()));
+  box.innerHTML = groups.length
+    ? `<p>${esc(t('editor.noArabicHelp'))}</p>${groups.map(({ country }) => `<details class="city-group" data-country="${country}" ${openGroups.has(country) ? 'open' : ''}><summary></summary><ul></ul></details>`).join('')}`
+    : `<p>${esc(t('editor.noArabicNone'))}</p>`;
+  for (const { country, rows } of groups) {
+    const details = box.querySelector(`[data-country="${country}"]`);
+    const label = () => {
+      const left = rows.filter((row) => needsArabicName(row.city.ar)).length;
+      details.querySelector('summary').textContent = `${nameOf(countryOf(country))} (${left ? formatNumber(left) : '✓'})`;
+      main.querySelector('[data-count]').textContent = t('citiesCount', { n: formatNumber(results.groups.flatMap((g) => g.rows).filter((row) => needsArabicName(row.city.ar)).length) });
+    };
+    label();
+    // A country's rows are made when it is first opened (Palestine has almost 500)
+    const fill = () => {
+      const ul = details.querySelector('ul');
+      if (!ul.childElementCount) ul.append(...rows.map((row) => groupRow(row, label)));
+    };
+    if (details.open) fill();
+    details.addEventListener('toggle', () => {
+      if (details.open) { openGroups.add(country); fill(); } else openGroups.delete(country);
+    });
+  }
+}
+
+/** One city with a box for its Arabic name. Enter saves it and goes to the next city. */
+function groupRow(row, onSaved) {
+  const { city } = row;
+  const li = document.createElement('li');
+  li.innerHTML = `
+    <div><button class="link-button" type="button"><bdi>${esc(city.en)}</bdi></button>
+      <small>${esc([city.subdivision && nameOf(city.subdivision), formatPopulation(city)].filter(Boolean).join(' · '))}
+        · <a href="https://www.openstreetmap.org/?mlat=${city.lat}&amp;mlon=${city.lon}#map=14/${city.lat}/${city.lon}" target="_blank" rel="noopener noreferrer">${esc(t('editor.onMap'))}</a></small></div>
+    <form><input lang="ar" dir="rtl" maxlength="120" autocomplete="off" placeholder="${esc(t('editor.ar'))}" aria-label="${esc(`${t('editor.ar')}: ${city.en}`)}" value="${needsArabicName(city.ar) ? '' : esc(city.ar)}">
+      <button class="btn" type="submit">${esc(t('editor.save'))}</button></form>
+    <p class="form-message" role="status" hidden></p>`;
+  const input = li.querySelector('input');
+  const note = li.querySelector('.form-message');
+  const say = (text, kind) => { note.hidden = !text; note.textContent = text; note.className = `form-message ${kind}`; };
+  li.querySelector('.link-button').addEventListener('click', () => openForm(row));
+  li.querySelector('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ar = input.value.trim();
+    if (needsArabicName(ar) || !normalize(ar)) { say(t('editor.needArabic'), 'bad'); return; }
+    li.nextElementSibling?.querySelector('input').focus();
+    say(t('account.working'), '');
+    try {
+      const saved = await saveCity(row.base?.id || row.edit.id, city.country, { ...(row.edit?.change || {}), ar });
+      edits.set(saved.id, saved);
+      Object.assign(row, withEdit(row.base, saved));
+      li.classList.add('done');
+      say(`✓ ${t('editor.saved', { name: ar })}`, 'good');
+      onSaved();
+    } catch (err) { say(errorText(err), 'bad'); }
+  });
+  return li;
 }
 
 // ---------------------------------------------------------------- the form
@@ -188,7 +263,7 @@ function openForm({ base, edit }) {
       // a city without a name of its own in Arabic shows the Latin one in the games
       ar: city && (city.ar !== city.en || /\p{Script=Arabic}/u.test(city.ar)) ? city.ar : '',
       en: city && (city.ar !== city.en || !/\p{Script=Arabic}/u.test(city.en)) ? city.en : '',
-      names: city ? city.names.join('\n') : '',
+      names: city ? [...new Set(city.names)].join('\n') : '',
       population: city?.population ? String(city.population) : '',
       populationYear: city?.populationYear ? String(city.populationYear) : '',
       lat: city ? String(city.lat) : '',
@@ -202,6 +277,7 @@ function openForm({ base, edit }) {
   };
   editing.start = JSON.stringify(editing.draft);
   message = null;
+  listScroll = window.scrollY;
   drawForm();
   window.scrollTo(0, 0);
 }
@@ -210,7 +286,7 @@ function closeForm() {
   globeView = null;
   editing = null;
   drawSearch();
-  runSearch();
+  runSearch().then(() => { if (!editing) window.scrollTo(0, listScroll); }); // back to the same spot
 }
 
 function readDraft() {
@@ -364,7 +440,7 @@ async function save() {
       edits.set(saved.id, saved);
     }
     message = { text: t(id ? 'editor.saved' : 'editor.addedDone', { name: getLang() === 'ar' ? ar || en : en || ar }) };
-    if (!id) { search = ar || en; if (scope !== 'world' && scope !== country && !(scope === 'all' && arab.has(country))) scope = country; } // show it in the list
+    if (!id) { search = ar || en; if (scope !== 'world' && scope !== country && !(scope === 'all' && arab.has(country))) scope = country; listScroll = 0; } // show it in the list
     closeForm();
   } catch (err) {
     console.error(err);
