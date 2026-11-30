@@ -19,7 +19,7 @@
   },
 
   "excludeCities": {
-    "_comment": "West Bank settlements that Wikidata does not label as settlements, left out by hand (GeoNames name, checked one by one).",
+    "_comment": "West Bank and Golan settlements that Wikidata does not label as settlements, left out by hand (GeoNames name, checked one by one).",
     "c8199378": "Modiin Ilit",
     "c284375": "Battir (really Beitar Illit; the Arab village Battir is c284376)",
     "c282993": "Ma‘ale Adummim",
@@ -65,7 +65,13 @@
     "c284572": "‘Aţārūt (Atarot industrial zone; Qalandiya is c282461)",
     "c8199383": "Lapid (Latrun no-man's land)",
     "c8199381": "Shilat (Latrun no-man's land)",
-    "c9204036": "Nayot (a Jerusalem neighbourhood, plotted in the wrong place)"
+    "c9204036": "Nayot (a Jerusalem neighbourhood, plotted in the wrong place)",
+    "c443093": "Katzrin (Golan)",
+    "c443100": "Merom Golan (Golan)",
+    "c443084": "Ramot (Golan)",
+    "c443088": "Nov (Golan)",
+    "c443091": "Ramat Magshimim (Golan)",
+    "c443105": "Snir (Golan)"
   },
 
   "nameLanguages": {

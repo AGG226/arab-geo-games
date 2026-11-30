@@ -69,11 +69,11 @@ Subdivisions where Wikidata has no population with a year, or no capital/seat. A
 
 ## Cities
 
-- Total: 4,327 cities
+- Total: 4,321 cities
 - Population from Wikidata, with a year: 615
 - Population from GeoNames (shown as approximate, no year): 3,109
 - No population at all: 649
-- Settlements left out (answer 4): 70 — Kiryat Netafim, Har Adar, Kokhav HaShaẖar, H̱ispin, H̱ad Nes, Hashmonaim, Beit Horon, Na'ale, Giv'on HaHadasha, Nahliel, Talmon, Dolev, Ariel, Revava, Yiẕhar, Shave Shomeron, Rosh Ẕurim, Pesagot, Ofra, Kefar ‘Eẕyon, Kefar Adummim, Har Gillo, Barqan, Itamar, Modiin Ilit, Battir, Ma‘ale Adummim, ‘Aţārūt, Givat Zeev, Efratah, Oranit, Kokhav Ya‘aqov, Alfei Menasheh, Ginnot Shomeron, Beit El, Geva Binyamin, Bet Arye, Kedumim, Yo’ezer, Tekoa, Elqana, ‘Immanu‘el, Alon shvut, Mevo H̱oron, Elazar, Ganei Modi'in, Miẕpé Yeriẖo, Lapid, Neve Daniel, Kfar NaOranim, Etz Efraim, Nili, Nayot, Yaqqir, Pedu’el, Kedar, Bat Ayin, H̱allamish, Ma‘ale Mikhmas, ‘Almon, H̱innanit, Suseya, Ma‘ale Efrayim, Sal‘it, Bruchin, Otniel, Karmei Zur, Shaked, Shilat, Karney Shomron
+- Settlements left out (answer 4): 76 — Kiryat Netafim, Har Adar, Kokhav HaShaẖar, H̱ispin, H̱ad Nes, Hashmonaim, Beit Horon, Na'ale, Giv'on HaHadasha, Nahliel, Talmon, Dolev, Ariel, Revava, Yiẕhar, Shave Shomeron, Rosh Ẕurim, Pesagot, Ofra, Kefar ‘Eẕyon, Kefar Adummim, Har Gillo, Barqan, Itamar, Modiin Ilit, Battir, Ma‘ale Adummim, ‘Aţārūt, Givat Zeev, Efratah, Oranit, Kokhav Ya‘aqov, Alfei Menasheh, Ginnot Shomeron, Beit El, Geva Binyamin, Bet Arye, Kedumim, Yo’ezer, Tekoa, Elqana, ‘Immanu‘el, Alon shvut, Mevo H̱oron, Elazar, Ganei Modi'in, Miẕpé Yeriẖo, Lapid, Neve Daniel, Kfar NaOranim, Etz Efraim, Nili, Nayot, Yaqqir, Pedu’el, Kedar, Bat Ayin, H̱allamish, Ma‘ale Mikhmas, ‘Almon, H̱innanit, Suseya, Ma‘ale Efrayim, Sal‘it, Bruchin, Otniel, Karmei Zur, Shaked, Shilat, Karney Shomron, Katzrin, Merom Golan, Ramot, Nov, Ramat Magshimim, Snir
 
 | Country | Cities | Without an Arabic name |
 |---|---|---|
@@ -95,7 +95,7 @@ Subdivisions where Wikidata has no population with a year, or no capital/seat. A
 | Saudi Arabia | 159 | 10 |
 | Somalia | 77 | 22 |
 | Sudan | 112 | 10 |
-| Syria | 327 | 7 |
+| Syria | 321 | 4 |
 | Tunisia | 282 | 38 |
 | United Arab Emirates | 52 | 4 |
 | Yemen | 311 | 9 |

@@ -22,10 +22,10 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | SA | 35 | 1 | 9 |
 | SD | 46 | 6 | 4 |
 | SO | 16 | 5 | 17 |
-| SY | 3 | 1 | 6 |
+| SY | 3 | 1 | 3 |
 | TN | 147 | 8 | 30 |
 | YE | 6 | 1 | 9 |
-| **all** | 1116 | 68 | 492 |
+| **all** | 1116 | 68 | 489 |
 
 ## AE: filled in
 
@@ -1745,9 +1745,6 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 
 | id | Our English name | OpenStreetMap | Arabic | kind | km | Latin / consonants |
 |---|---|---|---|---|---|---|
-| c443088 | Nov | Chispin | خسفين | village | 1.6 | 0.00 / 0.00 |
-| c443091 | Ramat Magshimim | Haspin | خسفين | village | 1.3 | 0.23 / 0.14 |
-| c443084 | Ramot | Maale Gamla | معالي جمالا | village | 4.6 | 0.20 / 0.20 |
 | c294307 | Ma‘yan Barukh | Aamra | عمرة | village | 3.7 | 0.27 / 0.40 |
 | c320835 | Bostancı | Qarah Kharab | قرة خراب | village | 3.2 | 0.36 / 0.40 |
 | c308762 | Kavaközü | Qarah Kharab | قرة خراب | village | 2.6 | 0.37 / 0.40 |

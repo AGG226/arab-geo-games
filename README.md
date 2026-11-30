@@ -234,7 +234,7 @@ brings back the real progress. The command's text is set in `src/game/commands.j
   It can be updated once OpenStreetMap has all 69.
 - **Small villages:** about 560 small places have no Arabic name in the sources. They can still be answered in Latin script,
   and the city editor (§9) lists them, with suggestions for some.
-- **Settlements:** West Bank settlements are left out of the cities game: those that Wikidata labels as settlements, and 46 more listed by hand
+- **Settlements:** West Bank and Golan settlements are left out of the cities game: those that Wikidata labels as settlements, and 52 more listed by hand
   in `data/city-rules.json` (`excludeCities`).
 - **Population years:** some countries' figures are years old (e.g. Saudi Arabia 2018), because that is the dated figure
   Wikidata marks as preferred. Most city figures have no year; these are shown as approximate.

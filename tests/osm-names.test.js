@@ -60,7 +60,8 @@ it('no English display name contains Arabic letters', () => {
 
 it('settlements listed by hand are not in the game', () => {
   const left = Object.keys(json('data/city-rules.json').excludeCities).filter((id) => id.startsWith('c'));
-  expect(left.length).toBe(46);
+  expect(left.length).toBe(52);
   for (const id of left) expect(rows.has(id), id).toBe(false);
+  expect(rows.get('c167444')[2]).toBe('Majdal Shams'); // Arab towns of the Golan stay
   expect(rows.get('c284376')[2]).toBe('Battīr'); // the Arab village stays
 });
