@@ -4,6 +4,7 @@
 //   const session = new GameSession({ entries, matcher, endless: false });
 //   session.on('found', ({ entry }) => ...);   // a correct answer
 //   session.on('reveal', ({ entries }) => ...); // "give up": the missing answers
+//   session.on('found-many', ({ entries }) => ...); // several with one name (withNamesakes), largest first
 //   session.on('restore', ({ entries }) => ...); // saved progress put back, oldest first
 //   session.on('fill', ({ entries }) => ...);   // "/complete": all answers filled in at once
 //   session.submit('الرياض', { final: true });  // Enter pressed
@@ -20,6 +21,7 @@ export class GameSession {
   constructor({ entries, qualifiers = [], endless = false }) {
     this.entries = entries;
     this.endless = endless;
+    this.withNamesakes = false; // cities game: one answer finds every city of that name
     this.matcher = new Matcher(entries, { qualifiers });
     this.listeners = {};
     this.reset();
@@ -82,6 +84,12 @@ export class GameSession {
     if (result.status === 'new') {
       const acceptNow = final || (!this.endless && !this.matcher.couldBeLonger(text, this.isFound));
       if (!acceptNow) return { status: 'wait' };
+      if (this.endless && this.withNamesakes) {
+        const entries = this.matcher.all(text).filter((e) => !this.found.has(e.id));
+        for (const entry of entries) this.found.set(entry.id, { entry, revealed: false, order: this.order++ });
+        this.#emit('found-many', { entries });
+        return { status: 'correct', entry: entries[0], count: entries.length };
+      }
       this.found.set(result.entry.id, { entry: result.entry, revealed: false, order: this.order++ });
       this.#emit('found', { entry: result.entry });
       if (this.complete) this.#emit('complete', {});

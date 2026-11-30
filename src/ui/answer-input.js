@@ -81,7 +81,7 @@ export function createAnswerInput({ hint, onType, onEnter }) {
       timer = setTimeout(() => {
         input.classList.remove(kind);
         feedback.textContent = '';
-      }, kind === 'ok' ? 500 : 1800);
+      }, kind === 'ok' && !message ? 500 : 1800);
     },
     /** Redraw the texts after a language change. */
     relabel() {

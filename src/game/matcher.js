@@ -49,15 +49,19 @@ export class Matcher {
    * @returns {{ status: 'new', entry } | { status: 'already', entry } | { status: 'none' }}
    */
   match(text, isFound = () => false) {
-    const { name, qualifier } = splitQualifier(text);
-    let candidates = this.#lookup(name);
-    if (qualifier !== undefined) {
-      const groups = this.#qualifierGroups(qualifier);
-      candidates = groups ? candidates.filter((e) => groups.has(e.group)) : [];
-    }
+    const candidates = this.all(text);
     if (!candidates.length) return { status: 'none' };
     const fresh = candidates.find((e) => !isFound(e));
     return fresh ? { status: 'new', entry: fresh } : { status: 'already', entry: candidates[0] };
+  }
+
+  /** Every place the text could mean, largest population first ("Springfield" -> all of them). */
+  all(text) {
+    const { name, qualifier } = splitQualifier(text);
+    const candidates = this.#lookup(name);
+    if (qualifier === undefined) return candidates;
+    const groups = this.#qualifierGroups(qualifier);
+    return groups ? candidates.filter((e) => groups.has(e.group)) : [];
   }
 
   /**

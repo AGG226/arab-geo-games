@@ -2,6 +2,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { GameSession } from '../src/game/session.js';
+import { cityRadius } from '../src/game/city-size.js';
 import { isCompleteCommand } from '../src/game/commands.js';
 import { formatPopulation, roundedPopulation } from '../src/ui/format.js';
 
@@ -63,6 +64,54 @@ describe('GameSession: cities game (endless)', () => {
     expect(s.total).toBe(null);
     s.giveUp();
     expect(s.gaveUp).toBe(false);
+  });
+});
+
+describe('all cities of one name (master account)', () => {
+  const city = (id, name, country, population) => ({ id, names: [name], population, group: country, country });
+  const make = () => new GameSession({
+    entries: [city('a', 'Springfield', 'US', 100), city('b', 'Springfield', 'US', 300), city('c', 'Springfield', 'CA', 200), city('d', 'Boston', 'US', 5)],
+    qualifiers: [{ id: 'CA', names: ['Canada'] }, { id: 'US', names: ['USA'] }],
+    endless: true,
+  });
+  it('is off unless switched on', () => {
+    const s = make();
+    s.submit('Springfield', { final: true });
+    expect(s.foundIds()).toEqual(['b']);
+  });
+  it('finds every city of that name at once, largest first, and only on Enter', () => {
+    const s = make();
+    s.withNamesakes = true;
+    const seen = [];
+    s.on('found-many', ({ entries }) => seen.push(entries.map((e) => e.id).join()));
+    expect(s.submit('Springfield').status).toBe('wait');
+    expect(s.submit('springfield', { final: true })).toMatchObject({ status: 'correct', count: 3 });
+    expect(seen).toEqual(['b,c,a']);
+    expect(s.submit('Springfield', { final: true }).status).toBe('already');
+    expect(s.submit('Boston', { final: true })).toMatchObject({ status: 'correct', count: 1 });
+  });
+  it('adds only the missing ones, and respects the country', () => {
+    const s = make();
+    s.submit('Springfield', { final: true });
+    s.withNamesakes = true;
+    expect(s.submit('Springfield, Canada', { final: true }).count).toBe(1);
+    expect(s.submit('Springfield', { final: true }).count).toBe(1);
+    expect(s.count).toBe(3);
+  });
+  it('does nothing in the other games', () => {
+    const s = new GameSession({ entries: [khartoum, darfurN] });
+    s.withNamesakes = true;
+    expect(s.submit('Khartoum', { final: true })).toEqual({ status: 'correct', entry: khartoum });
+  });
+});
+
+describe('city dots', () => {
+  it('grow slightly with the population, within limits', () => {
+    const sizes = [0, null, 500, 1000, 50_000, 1_000_000, 20_000_000].map(cityRadius);
+    expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
+    expect(sizes[0]).toBe(sizes[2]);
+    expect(cityRadius(1_000_000)).toBeGreaterThan(cityRadius(100_000));
+    expect(Math.max(...sizes) / Math.min(...sizes)).toBeLessThan(2.5);
   });
 });
 

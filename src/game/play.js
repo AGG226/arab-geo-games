@@ -14,6 +14,7 @@ import { loadWorld, loadCountries, loadSubdivisions, loadCities, loadBlurbs, loa
 import { countryEntries, capitalEntries, subdivisionEntries, cityEntries, countryQualifiers, worldCityEntries, stateQualifiers } from './entries.js';
 import { GameSession } from './session.js';
 import { isCompleteCommand } from './commands.js';
+import { cityRadius } from './city-size.js';
 import { createAnswerInput } from '../ui/answer-input.js';
 import { createGuessList } from '../ui/guess-list.js';
 import { createCountryCounts } from '../ui/country-counts.js';
@@ -22,6 +23,7 @@ import { createEndCard } from '../ui/end-card.js';
 import { createMapTooltip } from '../ui/map-tooltip.js';
 import { adSlot } from '../ads/ads.js';
 import { t, nameOf, onLangChange } from '../i18n.js';
+import { createToggleButton, lockIcon } from '../ui/toggle-button.js';
 import { createBordersToggle } from '../ui/borders-toggle.js';
 import { getAccount } from '../account/account.js';
 import { openProgress } from '../account/progress.js';
@@ -145,6 +147,19 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     onError: () => input.flash('bad', t('loadFailed')),
   });
   if (bordersToggle) hud.addButton(bordersToggle.element);
+  // Every game: a button that holds the globe still
+  const lockToggle = createToggleButton({
+    text: () => t('lockGlobe'),
+    icon: lockIcon,
+    onChange: (on) => globe.setLocked(on),
+  });
+  hud.addButton(lockToggle.element);
+  // Cities games, master account only: one answer finds every city with that name
+  const namesakesToggle = account?.role === 'master' && createToggleButton({
+    text: () => t('allNamesakes'),
+    onChange: (on) => { session.withNamesakes = on; },
+  });
+  if (namesakesToggle) hud.addButton(namesakesToggle.element);
   hud.addButton(createLangToggle());
   const endCard = createEndCard({ onPlayAgain: () => restart(), otherGameHref: menuHref });
   root.append(list.element, input.element, endCard.element);
@@ -199,7 +214,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
         lon: entry.lon,
         lat: entry.lat,
         color,
-        radius: entry.kind === 'capital' ? 4.5 : 3,
+        radius: entry.kind === 'capital' ? 4.5 : cityRadius(entry.population),
         label: entry.kind === 'capital' ? nameOf(entry) : '',
         entry,
       });
@@ -231,7 +246,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   function handle(result) {
     if (result.status === 'correct') {
       input.clear();
-      if (!session.complete) input.flash('ok'); // (the "found them all" message stays)
+      if (!session.complete) input.flash('ok', result.count > 1 ? t('foundMany', { n: formatNumber(result.count) }) : ''); // (the "found them all" message stays)
     } else if (result.status === 'already') {
       input.flash('already', t('already', { name: nameOf(result.entry) }));
     } else if (result.status === 'wrong') {
@@ -255,6 +270,11 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     hud.setCount(session.count, session.total);
     countryCounts?.update(session.countByCountry());
   };
+  session.on('found-many', ({ entries: many }) => {
+    addAtOnce(many);
+    globe.showBriefly(targetOf(many[0]));
+    saveProgress();
+  });
   session.on('restore', ({ entries: saved }) => addAtOnce([...saved].reverse()));
 
   session.on('reveal', ({ entries: missing }) => {
@@ -317,6 +337,8 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     input.relabel();
     hud.relabel();
     if (bordersToggle) bordersToggle.relabel();
+    lockToggle.relabel();
+    if (namesakesToggle) namesakesToggle.relabel();
     list.relabel();
     endCard.relabel();
     for (const p of points.values()) if (p.label) p.label = nameOf(p.entry);

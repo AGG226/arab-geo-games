@@ -40,6 +40,7 @@ export class Globe {
     this.lines = null;               // { lod } more lines inside countries, see setLines()
     this.highlights = new Map();     // feature id -> colour
     this.points = [];                // [{ lon, lat, color, radius, label }]
+    this.locked = false;             // true: the view does not move at all, see setLocked()
     this.evenLand = false;           // true: the Arab world is drawn like the rest (world game)
 
     this.animation = null;           // the running fly-to, if any
@@ -181,6 +182,7 @@ export class Globe {
    * @param {object|[number, number]} target  a feature or a [lon, lat] point
    */
   async showBriefly(target, { pause = 1200 } = {}) {
+    if (this.locked) return;
     const point = Array.isArray(target) ? target : this.#fit(target, 40).center;
     if (this.isVisible(point)) return;
     // Several answers in quick succession share one "home" view to return to,
@@ -371,8 +373,9 @@ export class Globe {
       if (!xy || xy[0] < -10 || xy[1] < -10 || xy[0] > this.width + 10 || xy[1] > this.height + 10) continue;
       if (taken) {
         const cell = ((xy[1] + 10) >> 1) * cols + ((xy[0] + 10) >> 1);
-        if (taken[cell]) continue;
-        taken[cell] = 1;
+        const size = Math.round((p.radius || 3) * 20);
+        if (taken[cell] >= size) continue; // (a bigger dot still goes on top of a smaller one)
+        taken[cell] = size;
       }
       visible.push([p, xy]);
     }
@@ -425,8 +428,19 @@ export class Globe {
 
   // ---------------------------------------------------------------- moving the view
 
+  /** Hold the globe still: no flying to answers, dragging or zooming until unlocked. */
+  setLocked(locked) {
+    this.locked = locked;
+    this.canvas.classList.toggle('locked', locked);
+    if (!locked) return;
+    this.briefToken = (this.briefToken || 0) + 1; // a "show it briefly" trip does not fly back later
+    this.briefHome = null;
+    this.#stopAnimation();
+  }
+
   /** Rotate so the globe moves with the pointer: dx, dy in CSS pixels. */
   #rotateBy(dx, dy) {
+    if (this.locked) return;
     const degPerPixel = DEG / (this.radius * this.zoom);
     this.center = [
       wrapLon(this.center[0] - dx * degPerPixel),
@@ -437,6 +451,7 @@ export class Globe {
 
   /** Zoom by a factor, keeping the map point under (x, y) where it is on screen. */
   #zoomAround(factor, x, y) {
+    if (this.locked) return;
     this.#applyView();
     const before = this.projection.invert([x, y]);
     this.zoom = clamp(this.zoom * factor, MIN_ZOOM, MAX_ZOOM);
@@ -461,6 +476,7 @@ export class Globe {
    * @returns {Promise<void>} resolves when the animation ends (or is interrupted)
    */
   flyTo(target, options = {}) {
+    if (this.locked) return Promise.resolve();
     const { center: toCenter, zoom: fitZoom } = Array.isArray(target)
       ? { center: target, zoom: options.zoom ?? this.zoom }
       : this.#fit(target, options.padding ?? 40);
@@ -666,7 +682,7 @@ export class Globe {
       }
       if (pointers.size < 2) pinchStart = null;
       // Glide a little after a quick drag, slowing down smoothly
-      if (pointers.size === 0 && performance.now() - lastMove < 60) {
+      if (pointers.size === 0 && performance.now() - lastMove < 60 && !this.locked) {
         let [vx, vy] = velocity;
         let last = performance.now();
         const glide = (t) => {
@@ -674,7 +690,7 @@ export class Globe {
           last = t;
           vx *= Math.pow(0.992, dt);
           vy *= Math.pow(0.992, dt);
-          if (Math.hypot(vx, vy) < 0.02) return;
+          if (this.locked || Math.hypot(vx, vy) < 0.02) return;
           this.#rotateBy(vx * dt, vy * dt);
           inertiaFrame = requestAnimationFrame(glide);
         };

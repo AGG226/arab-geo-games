@@ -42,6 +42,7 @@ body {
   cursor: grab;
 }
 #globe:active { cursor: grabbing; }
+#globe.locked, #globe.locked:active { cursor: default; }
 
 /* ---------------------------------------------------------------- top bar: input */
 .topbar {
@@ -123,6 +124,7 @@ body {
   text-decoration: none;
 }
 .btn:hover { border-color: var(--found); }
+.btn.toggle-btn svg { vertical-align: -2px; margin-inline-end: 5px; }
 .btn.toggle-btn[aria-pressed="true"] { border-color: var(--found); color: var(--found); }
 .btn:disabled { opacity: 0.45; cursor: default; }
 .btn.danger:hover { border-color: var(--revealed); }
