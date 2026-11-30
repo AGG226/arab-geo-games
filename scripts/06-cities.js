@@ -185,7 +185,9 @@ for (const id of Object.keys(nameOverrides)) {
 }
 
 // ---------- cities that GeoNames doesn't have ----------
-for (const { osm, ...c } of readJSON('data/extra-cities.json').cities) out.push(c);
+for (const file of ['data/extra-cities.json', 'data/saudi-villages.json']) {
+  for (const { osm, ...c } of readJSON(file).cities) out.push(c);
+}
 
 out.sort((a, b) => (b.population || 0) - (a.population || 0));
 writeJSON(path.join(CACHE, 'cities.json'), out);

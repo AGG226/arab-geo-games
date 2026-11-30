@@ -216,6 +216,13 @@ and some that the simplified borders had put outside their country. They are in 
 It was made by hand-run tools: `osm-towns-download.js`, `osm-towns-compare.js` (lists everything missing in
 `reports/osm-missing-cities.md`) and `osm-towns-pick.js` in `scripts/tools/`. Corrections go in `data/osm-towns-review.json`.
 
+### Small Saudi towns and villages
+
+About 500 Saudi places in `data/saudi-villages.json` are villages from OpenStreetMap that likely have 500 people or more, judging by
+WorldPop's population grid. Most have no population shown, because the estimates are rough. Hand-run tools in `scripts/tools/`, in this order:
+`osm-villages-download.js`, `village-estimate.js`, `village-list.js` (writes `reports/saudi-villages.md`) and `village-pick.js`.
+Corrections go in `data/saudi-villages-review.json`; `written` there holds English names that were written from the Arabic.
+
 ### The `/complete` command
 
 Typing `/complete` in the answer box of any game fills in every answer as if it had been found (useful for

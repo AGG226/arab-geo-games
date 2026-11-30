@@ -21,6 +21,7 @@ const sources = [
   { name: 'GeoNames', what: 'Cities, their coordinates, alternative names and populations', licence: 'CC BY 4.0', url: 'https://www.geonames.org/', attributionRequired: true },
   { name: 'Wikidata', what: 'Arabic and English names, aliases, capitals and populations', licence: 'CC0 1.0', url: 'https://www.wikidata.org/' },
   { name: 'OpenStreetMap contributors', what: 'Algeria and Mauritania wilayas; outlines of Abu Musa and the Greater and Lesser Tunbs; some cities and towns (positions, names and populations); Arabic names of other small towns', licence: 'ODbL 1.0', url: 'https://www.openstreetmap.org/copyright', attributionRequired: true },
+  { name: 'WorldPop', what: 'Population estimates for 2024 (R2025A, doi 10.5258/SOTON/WP00839), used to choose the small Saudi villages', licence: 'CC BY 4.0', url: 'https://www.worldpop.org/', attributionRequired: true },
 ];
 // geoBoundaries: one entry per country we used it for, with that country's own licence
 const gbUsed = [];

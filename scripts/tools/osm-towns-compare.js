@@ -33,7 +33,7 @@ function alike(a, b) { // 0–1 for two Arabic keys
 
 // ---------- the game's cities, with the editor's changes ----------
 // (without the ones that came from this comparison before, so that running it again gives the same list)
-const extra = new Set(fs.existsSync('data/extra-cities.json') ? readJSON('data/extra-cities.json').cities.map((c) => c.id) : []);
+const extra = new Set(['data/extra-cities.json', 'data/saudi-villages.json'].flatMap((f) => (fs.existsSync(f) ? readJSON(f).cities.map((c) => c.id) : [])));
 const cities = new Map(cacheJSON('cities.json').filter((c) => !extra.has(c.id)).map((c) => [c.id, { ...c }]));
 const editsFile = process.argv[2];
 for (const e of editsFile ? JSON.parse(fs.readFileSync(editsFile, 'utf8')).edits : []) {

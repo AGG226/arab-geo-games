@@ -69,7 +69,7 @@ Subdivisions where Wikidata has no population with a year, or no capital/seat. A
 
 ## Cities
 
-- Total: 4,984 cities
+- Total: 5,486 cities
 - Population from Wikidata, with a year: 615
 - Population from GeoNames (shown as approximate, no year): 3,109
 - No population at all: 649
@@ -92,7 +92,7 @@ Subdivisions where Wikidata has no population with a year, or no capital/seat. A
 | Oman | 69 | 3 |
 | Palestine | 1,086 | 336 |
 | Qatar | 22 | 0 |
-| Saudi Arabia | 238 | 10 |
+| Saudi Arabia | 740 | 10 |
 | Somalia | 80 | 22 |
 | Sudan | 123 | 10 |
 | Syria | 514 | 4 |
