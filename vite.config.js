@@ -28,6 +28,7 @@ export default defineConfig({
         account: resolve(import.meta.dirname, 'account.html'),
         locked: resolve(import.meta.dirname, 'locked.html'),
         admin: resolve(import.meta.dirname, 'admin.html'),
+        adminCities: resolve(import.meta.dirname, 'admin-cities.html'),
         setup: resolve(import.meta.dirname, 'setup.html'),
       },
     },

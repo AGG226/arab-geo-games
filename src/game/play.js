@@ -13,6 +13,7 @@ import { THEME } from '../theme.js';
 import { loadWorld, loadCountries, loadSubdivisions, loadCities, loadBlurbs, loadStates, loadWorldCountries, loadWorldCities, loadWorldSubdivisionLines, loadSubdivisionNames, loadWorldSubdivisionNames } from '../data.js';
 import { countryEntries, capitalEntries, subdivisionEntries, cityEntries, countryQualifiers, worldCityEntries, stateQualifiers } from './entries.js';
 import { GameSession } from './session.js';
+import { loadCityEdits, withEdits } from './city-edits.js';
 import { isCompleteCommand } from './commands.js';
 import { cityRadius } from './city-size.js';
 import { createAnswerInput } from '../ui/answer-input.js';
@@ -33,6 +34,8 @@ import { formatNumber } from '../ui/format.js';
 export async function startGame(root, { mode, scope = 'all', menuHref = './' }) {
   const finite = mode !== 'cities';
   const accountPromise = finite ? null : getAccount(); // asked early, used when the data is here
+  // The master account's changes to cities (they reach the capitals too)
+  const editsPromise = mode === 'cities' || mode === 'capitals' ? loadCityEdits(mode === 'capitals' && scope !== 'world' ? 'all' : scope) : [];
   // ---- globe
   const canvas = document.createElement('canvas');
   canvas.id = 'globe';
@@ -91,6 +94,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   const blurbFiles = mode === 'countries' || mode === 'capitals' ? ['countries'] : scopeIds.filter((id) => isArab.has(id));
   const blurbs = Object.assign({}, ...(await Promise.all(blurbFiles.map((f) => loadBlurbs(f).catch(() => ({}))))));
   for (const entry of entries) entry.blurb = blurbs[entry.id] || null;
+  entries = withEdits(entries, await editsPromise, { countries: mode === 'cities' ? scopeIds : null });
 
   const account = finite ? null : await accountPromise;
   const store = finite ? null : await openProgress(scope, account);
@@ -299,12 +303,15 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
   });
 
   // ---- cities game: progress is kept in the account, or on this device when signed out
+  let notInGame = []; // saved cities that are not in the game now (hidden, or added ones that could not be loaded): kept
   function saveProgress() {
-    if (!finite) store.save(session.foundIds());
+    if (!finite) store.save([...notInGame, ...session.foundIds()]);
   }
   function loadProgress() {
     if (finite) return;
     // (after "/complete" and Restart: the saved cities, plus nothing from the command)
+    const known = new Set(entries.map((e) => e.id));
+    notInGame = store.ids.filter((id) => !known.has(id));
     session.restore(store.ids);
     countryCounts?.update(session.countByCountry());
   }
@@ -351,7 +358,7 @@ export async function startGame(root, { mode, scope = 'all', menuHref = './' }) 
     tooltip.hide();
     const wasFilled = session.filled; // after "/complete", restart brings the saved progress back
     session.reset();
-    if (!finite && !wasFilled) store.clear();
+    if (!finite && !wasFilled) { store.clear(); notInGame = []; }
     endCard.hide();
     if (finite) hud.startTimer();
     globe.clearHighlights();

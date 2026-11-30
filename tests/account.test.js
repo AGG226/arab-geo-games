@@ -213,6 +213,44 @@ describe('account server', () => {
     expect((await m.get('me')).error).toBe('no-database');
   });
 
+  it('lets the master, and nobody else, change, add and delete cities', async () => {
+    const m = await master();
+    const sara = browser();
+    await sara.post('signup', { name: 'Sara', proof: A });
+    const town = { ar: 'بلدة', en: 'Town', population: 900, populationYear: null, lon: 45, lat: 24, sub: ['الرياض', 'Riyadh'], blurb: { ar: '', en: 'A town.' }, addNames: ['Tawn'] };
+    for (const who of [browser('3.3.3.3'), sara]) {
+      expect((await who.post('admin/city', { id: null, country: 'SA', change: town })).status).toBe(403);
+      expect((await who.post('admin/city-remove', { id: 'c1' })).status).toBe(403);
+    }
+    expect((await m.post('admin/city', { id: 'c108410', country: 'SA', change: { population: 7 } })).edit).toMatchObject({ id: 'c108410', added: false });
+    const first = (await m.post('admin/city', { id: null, country: 'SA', change: town })).edit;
+    expect(first).toMatchObject({ id: 'c900000001', added: true, change: town });
+    await m.post('admin/city-remove', { id: first.id });
+    const second = (await m.post('admin/city', { id: null, country: 'SA', change: town })).edit;
+    expect(second.id).toBe('c900000002'); // numbers are never used again
+    expect((await m.post('admin/city', { id: first.id, country: 'SA', change: town })).error).toBe('city-gone');
+    expect((await m.post('admin/city', { id: second.id, country: 'SA', change: { ...town, hidden: true } })).status).toBe(200);
+    expect((await m.post('admin/city', { id: 'c2988507', country: 'FR', change: { en: 'Paname' } })).status).toBe(200);
+
+    // Players see the Arab world's changes; the rest is only for accounts with access
+    const player = browser('4.4.4.4');
+    expect((await player.get('city-edits?scope=all')).edits.map((e) => e.id)).toEqual(['c108410', second.id]);
+    expect((await player.get('city-edits?scope=EG')).edits).toEqual([]);
+    for (const scope of ['world', 'FR']) expect((await player.get(`city-edits?scope=${scope}`)).status, scope).toBe(403);
+    expect((await m.get('city-edits?scope=world')).edits.length).toBe(3);
+    for (const scope of ['', 'x', "SA' OR 1=1"]) expect((await m.get(`city-edits?scope=${encodeURIComponent(scope)}`)).status).toBe(400);
+  });
+
+  it('refuses malformed city changes', async () => {
+    const m = await master();
+    const ok = { en: 'Town', lon: 45, lat: 24 };
+    for (const change of [null, [], 'x', { ...ok, lat: 91 }, { ...ok, lon: '45' }, { en: 'Town' }, { lon: 1, lat: 1 }, { ...ok, en: ' ' }, { ...ok, population: -1 }, { ...ok, population: 1.5 },
+      { ...ok, addNames: [''] }, { ...ok, addNames: [1] }, { ...ok, sub: ['x'] }, { ...ok, blurb: 'x' }, { ...ok, blurb: { ar: 'x' } }, { ...ok, other: 1 }, { ...ok, hidden: false }, { ...ok, en: 'x'.repeat(121) }]) {
+      expect((await m.post('admin/city', { id: null, country: 'SA', change })).status, JSON.stringify(change)).toBe(400);
+    }
+    for (const bad of [{ id: 'x1' }, { id: 5 }, { country: 'S' }, { country: 7 }]) expect((await m.post('admin/city', { id: 'c1', country: 'SA', change: {}, ...bad })).status).toBe(400);
+  });
+
   it('ends sessions after 30 days', async () => {
     const m = await master();
     env.DB.sqlite.prepare('UPDATE sessions SET expires = ?').run(Date.now() - 1);

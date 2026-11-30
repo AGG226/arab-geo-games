@@ -514,11 +514,11 @@ export class Globe {
     const lMid = 2 * Math.log(travelZoom) - (l0 + l1) / 2; // control point: the curve passes travelZoom at t = 0.5
     const zoomAt = (t) => Math.exp((1 - t) ** 2 * l0 + 2 * t * (1 - t) * Math.min(lMid, (l0 + l1) / 2) + t ** 2 * l1);
 
-    const ms = duration ?? clamp(700 + 900 * (distance / Math.PI) + 120 * Math.abs(l1 - l0), 500, 2200);
+    const ms = Math.max(1, duration ?? clamp(700 + 900 * (distance / Math.PI) + 120 * Math.abs(l1 - l0), 500, 2200)); // (0 = at once)
     const start = performance.now();
     return new Promise((resolve) => {
       const step = (now) => {
-        const t = Math.min((now - start) / ms, 1);
+        const t = clamp((now - start) / ms, 0, 1);
         const e = easeInOutCubic(t);
         this.center = moveCenter(e);
         this.zoom = zoomAt(e);
@@ -562,6 +562,15 @@ export class Globe {
     this.spinFrame = requestAnimationFrame(step);
   }
 
+  /** The [longitude, latitude] at a screen position; null beside the globe. */
+  lonLatAt(x, y) {
+    this.#applyView();
+    const [cx, cy] = this.projection.translate();
+    if (Math.hypot(x - cx, y - cy) > this.radius * this.zoom) return null;
+    const lonLat = this.projection.invert([x, y]);
+    return lonLat && !Number.isNaN(lonLat[0]) ? lonLat : null;
+  }
+
   /**
    * What is at screen position (x, y)? Dots win when within a few pixels; otherwise the
    * subdivision, then the country, under that point.
@@ -582,11 +591,9 @@ export class Globe {
     }
     if (best) return { type: 'point', point: best };
 
-    // 2. The place under the pointer (only if the pointer is on the globe itself)
-    const [cx, cy] = this.projection.translate();
-    if (Math.hypot(x - cx, y - cy) > this.radius * this.zoom) return null;
-    const lonLat = this.projection.invert([x, y]);
-    if (!lonLat || Number.isNaN(lonLat[0])) return null;
+    // 2. The place under the pointer
+    const lonLat = this.lonLatAt(x, y);
+    if (!lonLat) return null;
     const pixelsPerRadian = this.radius * this.zoom;
     const near = (f) => geoDistance(f.cull.center, lonLat) <= f.cull.radius + 0.01;
     for (const layer of this.subdivisions.values()) {

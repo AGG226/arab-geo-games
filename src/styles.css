@@ -497,7 +497,7 @@ body.text-page { overflow-y: auto; background: #0b0b0b; }
 .form-page h2 { margin-top: 36px; }
 .card-form { display: grid; gap: 14px; max-width: 420px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #111; }
 .card-form label { display: grid; gap: 4px; font-weight: 600; }
-.card-form input, .admin-tools input[type=search] {
+.card-form input, .card-form select, .card-form textarea, .admin-tools input[type=search], .admin-tools select {
   font: 400 16px/1.4 var(--font);
   color: var(--input-text);
   background: var(--input-bg);
@@ -522,3 +522,34 @@ body.text-page { overflow-y: auto; background: #0b0b0b; }
 .user-table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
 .user-table th, .user-table td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 @media (max-width: 700px) { .account-link { max-width: 120px; padding: 7px 10px; font-size: 12.5px; } }
+
+/* ---------------------------------------------------------------- city editor (master account) */
+.muted { color: var(--muted); }
+.city-results { list-style: none; margin: 0; padding: 0; }
+.city-results button {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.city-results button:hover, .city-results button:focus-visible { background: #1a1a1a; }
+.city-results small { display: block; color: var(--muted); }
+.city-results .tag { margin-inline-start: 6px; padding: 1px 8px; border: 1px solid var(--found); border-radius: 99px; color: var(--found); font-size: 12px; }
+.text-page main:has(.city-form) { max-width: 1080px; }
+.city-form { max-width: none; grid-template-columns: 1fr 1fr; align-items: start; gap: 24px; }
+.city-place, .city-texts { display: grid; gap: 14px; min-width: 0; }
+.city-form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.city-form label { min-width: 0; }
+.city-form select, .city-form textarea { width: 100%; }
+.card-form select, .admin-tools select { height: 43px; padding-block: 0; }
+.city-form textarea { resize: vertical; }
+.city-form .check { display: flex; align-items: center; gap: 8px; }
+.city-form .form-message { min-height: 0; }
+.city-map { display: block; width: 100%; height: 340px; border: 1px solid var(--line); border-radius: 10px; cursor: crosshair; touch-action: none; }
+@media (max-width: 700px) { .city-form { grid-template-columns: 1fr; padding: 14px; } .city-map { height: 280px; } .admin-tools select { max-width: 100%; } }

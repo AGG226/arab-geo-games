@@ -90,6 +90,7 @@ startPage('admin.title', (main) => {
   }
   main.innerHTML = `
     <h1>${esc(t('admin.title'))}</h1>
+    <p class="button-row"><a class="btn primary" href="admin-cities.html">${esc(t('editor.title'))}</a></p>
     <p>${esc(t('admin.intro'))}</p>
     <div class="admin-tools">
       <input type="search" placeholder="${esc(t('admin.search'))}" aria-label="${esc(t('admin.search'))}" value="${esc(search)}" dir="auto">

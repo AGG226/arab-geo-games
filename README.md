@@ -55,7 +55,7 @@ Then open http://localhost:8788.
 npm test
 ```
 
-There are about 290 automated checks, including:
+There are about 300 automated checks, including:
 
 - **Answer matching:** Arabic spelling variants, English prefixes, shared names, and "city, country" input with both commas.
 - **Countries and subdivisions:** every one of them can be drawn and guessed.
@@ -238,6 +238,10 @@ brings back the real progress. The command's text is set in `src/game/commands.j
 - **Master account:** it is called `Areeb` (`src/account/names.js`). It is made, or given a new password, on `/setup`,
   which works only while the secret `SETUP_CODE` is set in Cloudflare. Remove that secret when you don't need the page.
 - **Master menu:** `/admin` gives accounts free access to the whole-world games, removes it, and sets temporary passwords.
+- **City editor:** `/admin-cities` (master account, linked from the master menu) searches all cities, changes their names, accepted
+  spellings, population, position, subdivision and description, hides them, and adds new ones. The changes are kept in the database
+  table `city_edits`, not in `public/data/`, and are put on top of the city files when a game opens (`src/game/city-edits.js`), so they
+  need no redeploy and survive a data rebuild. They apply to the Cities and Capitals games.
 - **The lock:** the whole-world data is served only to accounts with access. Every build hides the files in a folder with a
   random name (`scripts/lib/world-folder.js`). The same data is visible in this repository while it is public.
 - **Payment (later):** the placeholder is `locked.html`. When a payment succeeds, the server should set the account's

@@ -4,11 +4,15 @@
 //   POST signup, signin, signout, password, delete-account
 //   GET/POST progress            guessed cities
 //   POST setup                   make the master account (needs the SETUP_CODE secret)
+//   GET  city-edits              the master account's changes to cities (used by the games)
 //   GET  admin/users, POST admin/access, admin/reset      master account only
+//   POST admin/city, admin/city-remove                    master account only
 
 import { openDatabase } from './db.js';
 import { hashProof, isProof, keyedHash, newHash, randomToken, sameText } from './crypto.js';
 import { currentUser, endCookie, hasWorld, startSession } from './session.js';
+import { checkChange, listEdits, removeEdit, saveEdit } from './cities.js';
+import { ARAB_COUNTRIES, isAddedId } from '../src/game/city-edits.js';
 import { cleanName, isReserved, MASTER_NAME, nameKey, nameProblem } from '../src/account/names.js';
 
 const MAX_BODY = 2_500_000;
@@ -80,6 +84,7 @@ async function setPassword(db, userId, proof, mustChange) {
 }
 
 const SCOPE = /^(all|world|[A-Z]{2})$/;
+const CITY_ID = /^c\d{1,9}$/;
 const parseIds = (text) => (text ? text.split(',').map((n) => `c${n}`) : []);
 
 const routes = {
@@ -169,6 +174,14 @@ const routes = {
     return json({ count: ids.length, epoch });
   },
 
+  // Everyone may see the changes in Arab countries; the others belong to the locked world games
+  async 'GET city-edits'({ db, user, url }) {
+    const scope = url.searchParams.get('scope') || '';
+    if (!SCOPE.test(scope)) throw new ApiError(400, 'scope');
+    if (scope !== 'all' && !ARAB_COUNTRIES.includes(scope) && !hasWorld(user)) throw new ApiError(403, 'locked');
+    return json({ edits: await listEdits(db, scope) });
+  },
+
   // Make the master account, or give it a new password. Needs the secret SETUP_CODE that
   // the site's owner set in Cloudflare.
   async 'POST setup'({ request, db, env, body }) {
@@ -210,6 +223,27 @@ const routes = {
       .bind(body.world ? 1 : 0, body.id).first();
     if (!done) throw new ApiError(404, 'user');
     return json({ id: done.id, world: Boolean(done.world) });
+  },
+
+  // Change a city, or add one (id = null)
+  async 'POST admin/city'({ db, user, body }) {
+    needMaster(user);
+    const id = body.id ?? null;
+    if (id !== null && !(typeof id === 'string' && CITY_ID.test(id))) throw new ApiError(400, 'body');
+    if (typeof body.country !== 'string' || !/^[A-Z]{2}$/.test(body.country)) throw new ApiError(400, 'city');
+    const change = checkChange(body.change, { added: id === null || isAddedId(id) });
+    if (!change) throw new ApiError(400, 'city');
+    const edit = await saveEdit(db, { id, country: body.country, change });
+    if (!edit) throw new ApiError(404, 'city-gone');
+    return json({ edit });
+  },
+
+  // Undo every change to a city; an added city is deleted
+  async 'POST admin/city-remove'({ db, user, body }) {
+    needMaster(user);
+    if (typeof body.id !== 'string' || !CITY_ID.test(body.id)) throw new ApiError(400, 'body');
+    await removeEdit(db, body.id);
+    return json({ ok: true });
   },
 
   // Give a player who forgot their password a temporary one (they are asked to change it)

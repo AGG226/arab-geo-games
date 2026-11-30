@@ -69,3 +69,5 @@ export const setAccess = (id, world) => post('admin/access', { id, world });
 export async function resetPassword(id, name, password) {
   return post('admin/reset', { id, proof: await makeProof(name, password) });
 }
+export const saveCity = async (id, country, change) => (await post('admin/city', { id, country, change })).edit;
+export const removeCity = (id) => post('admin/city-remove', { id });

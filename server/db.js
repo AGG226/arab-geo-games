@@ -18,6 +18,9 @@ const SCHEMA = [
     updated INTEGER NOT NULL, PRIMARY KEY (user_id, scope))`,
   'CREATE TABLE IF NOT EXISTS attempts (key TEXT NOT NULL, at INTEGER NOT NULL)',
   'CREATE INDEX IF NOT EXISTS attempts_key ON attempts (key, at)',
+  `CREATE TABLE IF NOT EXISTS city_edits (   -- the master account's changes to cities (cities.js)
+    id TEXT PRIMARY KEY, added INTEGER NOT NULL, country TEXT NOT NULL,
+    change TEXT NOT NULL, updated INTEGER NOT NULL)`,
   'CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
 ];
 
