@@ -1,6 +1,6 @@
 # Data pipeline report
 
-Generated 2026-11-29 by `npm run data`. Re-run the pipeline to refresh it.
+Generated 2026-11-30 by `npm run data`. Re-run the pipeline to refresh it.
 
 ## Subdivision sources
 
@@ -47,18 +47,18 @@ Generated 2026-11-29 by `npm run data`. Re-run the pipeline to refresh it.
 | الناصرة — Al-Nasira (Nazareth) | 381,310 | 39 | 2021 |
 | بيسان — Baysan (Beisan) | 33,221 | 15 | 2019 |
 | حيفا — Haifa | 1,088,554 | 88 | 2025 |
-| جنين — Jenin | 355,451 | 74 | 2021 |
-| طولكرم — Tulkarm | 1,084,483 | 123 | 2025 |
-| نابلس — Nablus | 468,452 | 99 | 2022 |
+| جنين — Jenin | 353,156 | 72 | 2021 |
+| طولكرم — Tulkarm | 1,066,338 | 120 | 2025 |
+| نابلس — Nablus | 430,500 | 88 | 2022 |
 | يافا — Yafa (Jaffa) | 2,172,780 | 30 | 2021 |
-| الرملة — Al-Ramla (Ramle) | 866,837 | 84 | 2021 |
-| رام الله — Ramallah | 262,854 | 65 | 2024 |
-| القدس — Al-Quds (Jerusalem) | 1,815,411 | 106 | 2024 |
-| الخليل — Al-Khalil (Hebron) | 604,917 | 79 | 2021 |
+| الرملة — Al-Ramla (Ramle) | 769,243 | 79 | 2021 |
+| رام الله — Ramallah | 228,982 | 58 | 2024 |
+| القدس — Al-Quds (Jerusalem) | 1,658,242 | 92 | 2024 |
+| الخليل — Al-Khalil (Hebron) | 601,558 | 76 | 2021 |
 | غزة — Gaza | 1,916,618 | 88 | 2021 |
 | بئر السبع — Bir al-Sabi' (Beersheba) | 794,488 | 75 | 2025 |
 
-Together: 12,658,319, which is 84% of Palestine's figure of 15,000,000. The rest is people in villages under 500 inhabitants, places without a population figure, and the settlements left out of the city list.
+Together: 12,307,933, which is 82% of Palestine's figure of 15,000,000. The rest is people in villages under 500 inhabitants, places without a population figure, and the settlements left out of the city list.
 
 ## Still missing after the pipeline (66)
 
@@ -69,33 +69,33 @@ Subdivisions where Wikidata has no population with a year, or no capital/seat. A
 
 ## Cities
 
-- Total: 4,373 cities
+- Total: 4,327 cities
 - Population from Wikidata, with a year: 615
 - Population from GeoNames (shown as approximate, no year): 3,109
 - No population at all: 649
-- Settlements left out (answer 4): 24 — Kiryat Netafim, Har Adar, Kokhav HaShaẖar, H̱ispin, H̱ad Nes, Hashmonaim, Beit Horon, Na'ale, Giv'on HaHadasha, Nahliel, Talmon, Dolev, Ariel, Revava, Yiẕhar, Shave Shomeron, Rosh Ẕurim, Pesagot, Ofra, Kefar ‘Eẕyon, Kefar Adummim, Har Gillo, Barqan, Itamar
+- Settlements left out (answer 4): 70 — Kiryat Netafim, Har Adar, Kokhav HaShaẖar, H̱ispin, H̱ad Nes, Hashmonaim, Beit Horon, Na'ale, Giv'on HaHadasha, Nahliel, Talmon, Dolev, Ariel, Revava, Yiẕhar, Shave Shomeron, Rosh Ẕurim, Pesagot, Ofra, Kefar ‘Eẕyon, Kefar Adummim, Har Gillo, Barqan, Itamar, Modiin Ilit, Battir, Ma‘ale Adummim, ‘Aţārūt, Givat Zeev, Efratah, Oranit, Kokhav Ya‘aqov, Alfei Menasheh, Ginnot Shomeron, Beit El, Geva Binyamin, Bet Arye, Kedumim, Yo’ezer, Tekoa, Elqana, ‘Immanu‘el, Alon shvut, Mevo H̱oron, Elazar, Ganei Modi'in, Miẕpé Yeriẖo, Lapid, Neve Daniel, Kfar NaOranim, Etz Efraim, Nili, Nayot, Yaqqir, Pedu’el, Kedar, Bat Ayin, H̱allamish, Ma‘ale Mikhmas, ‘Almon, H̱innanit, Suseya, Ma‘ale Efrayim, Sal‘it, Bruchin, Otniel, Karmei Zur, Shaked, Shilat, Karney Shomron
 
 | Country | Cities | Without an Arabic name |
 |---|---|---|
-| Algeria | 352 | 200 |
+| Algeria | 352 | 12 |
 | Bahrain | 12 | 0 |
-| Comoros | 118 | 62 |
-| Djibouti | 31 | 12 |
-| Egypt | 252 | 41 |
-| Iraq | 174 | 12 |
-| Jordan | 146 | 8 |
-| Kuwait | 21 | 3 |
-| Lebanon | 53 | 5 |
-| Libya | 119 | 27 |
-| Mauritania | 84 | 60 |
-| Morocco | 500 | 424 |
-| Oman | 39 | 6 |
-| Palestine | 1,130 | 491 |
-| Qatar | 22 | 1 |
-| Saudi Arabia | 159 | 45 |
-| Somalia | 77 | 38 |
-| Sudan | 112 | 56 |
-| Syria | 327 | 10 |
-| Tunisia | 282 | 185 |
-| United Arab Emirates | 52 | 19 |
-| Yemen | 311 | 16 |
+| Comoros | 118 | 22 |
+| Djibouti | 31 | 5 |
+| Egypt | 252 | 10 |
+| Iraq | 174 | 5 |
+| Jordan | 146 | 4 |
+| Kuwait | 21 | 1 |
+| Lebanon | 53 | 0 |
+| Libya | 119 | 5 |
+| Mauritania | 84 | 20 |
+| Morocco | 500 | 53 |
+| Oman | 39 | 3 |
+| Palestine | 1,084 | 336 |
+| Qatar | 22 | 0 |
+| Saudi Arabia | 159 | 10 |
+| Somalia | 77 | 22 |
+| Sudan | 112 | 10 |
+| Syria | 327 | 7 |
+| Tunisia | 282 | 38 |
+| United Arab Emirates | 52 | 4 |
+| Yemen | 311 | 9 |

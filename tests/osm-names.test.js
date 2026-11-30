@@ -57,3 +57,10 @@ describe('the names that were filled in', () => {
 it('no English display name contains Arabic letters', () => {
   for (const r of rows.values()) expect(r[2], r[0]).not.toMatch(/[؀-ۿ]/);
 });
+
+it('settlements listed by hand are not in the game', () => {
+  const left = Object.keys(json('data/city-rules.json').excludeCities).filter((id) => id.startsWith('c'));
+  expect(left.length).toBe(46);
+  for (const id of left) expect(rows.has(id), id).toBe(false);
+  expect(rows.get('c284376')[2]).toBe('Battīr'); // the Arab village stays
+});

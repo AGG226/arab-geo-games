@@ -192,7 +192,7 @@ The first run downloads about 250 MB and takes 10–20 minutes; later runs reuse
 | Palestine's 1945 sub-districts (names, seats, tracing) | `data/palestine-mandate.json` |
 | A composite population (Palestine) | `data/population-overrides.json` |
 | Arabic names taken from OpenStreetMap | `data/osm-names-review.json` (corrections), then run `node scripts/tools/osm-names-match.js` |
-| Which cities are included | `data/city-rules.json` |
+| Which cities are included, and cities left out by hand | `data/city-rules.json` |
 | Any interface text, in either language | `src/i18n.js` |
 | Colours of the globe | `src/theme.js`; page colours are at the top of `src/styles.css` |
 
@@ -232,9 +232,10 @@ brings back the real progress. The command's text is set in `src/game/commands.j
   and corrections go in `data/subdivision-overrides.json`.
 - **Algeria:** it has 69 wilayas under Law 26-06 (2026), but complete boundaries exist only for 58, which is what the site uses.
   It can be updated once OpenStreetMap has all 69.
-- **Small villages:** about 580 small places have no Arabic name in the sources. They can still be answered in Latin script,
+- **Small villages:** about 560 small places have no Arabic name in the sources. They can still be answered in Latin script,
   and the city editor (§9) lists them, with suggestions for some.
-- **Settlements:** only those that Wikidata labels as settlements are excluded from the cities game.
+- **Settlements:** West Bank settlements are left out of the cities game: those that Wikidata labels as settlements, and 46 more listed by hand
+  in `data/city-rules.json` (`excludeCities`).
 - **Population years:** some countries' figures are years old (e.g. Saudi Arabia 2018), because that is the dated figure
   Wikidata marks as preferred. Most city figures have no year; these are shown as approximate.
 - **Palestine's sub-districts:** the 1945 lines are traced from a map image, so they are accurate to about a kilometre.

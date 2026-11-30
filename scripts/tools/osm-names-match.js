@@ -134,6 +134,7 @@ if (process.argv[1] === import.meta.filename) {
     _comment: 'Arabic names from OpenStreetMap (ODbL), made by scripts/tools/osm-names-match.js. names: used by the site; suggestions: only shown in the city editor.',
     names: { ...old.names }, suggestions: { ...old.suggestions },
   };
+  for (const id of Object.keys(readJSON('data/city-rules.json').excludeCities)) { delete out.names[id]; delete out.suggestions[id]; }
   for (const x of picks) {
     delete out.names[x.id]; delete out.suggestions[x.id];
     if (x.kind === 'sure') out.names[x.id] = x.ar;

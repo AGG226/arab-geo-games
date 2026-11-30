@@ -17,7 +17,7 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | MA | 371 | 13 | 40 |
 | MR | 40 | 6 | 14 |
 | OM | 3 | 0 | 3 |
-| PS | 148 | 16 | 327 |
+| PS | 129 | 13 | 304 |
 | QA | 1 | 0 | 0 |
 | SA | 35 | 1 | 9 |
 | SD | 46 | 6 | 4 |
@@ -25,7 +25,7 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | SY | 3 | 1 | 6 |
 | TN | 147 | 8 | 30 |
 | YE | 6 | 1 | 9 |
-| **all** | 1135 | 71 | 515 |
+| **all** | 1116 | 68 | 492 |
 
 ## AE: filled in
 
@@ -59,7 +59,7 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c12470174 | Al Wiqan | — | — |  |  |  |
 | c13118438 | Al Sajaah | Al Saja'a Industrial | الصجعة الصناعية | suburb | 1.3 | 0.33 / 0.50 |
 | c13118446 | Al Raafah | Emirates Modern Industrial | صناعية الإمارات الحديثة | suburb | 3.7 | 0.13 / 0.20 |
-| c13645663 | Tunb-e Bozorg | Greater Tunb | جزيره تنب بزرك | town | 1.3 | 0.15 / 0.67 |
+| c13645663 | Greater Tunb | Greater Tunb | جزيره تنب بزرك | town | 1.3 | 1.00 / 0.67 |
 
 ## DJ: filled in
 
@@ -291,7 +291,7 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | id | Our English name | OpenStreetMap | Arabic | kind | km | Latin / consonants |
 |---|---|---|---|---|---|---|
 | c13157276 | Tinerkouk | Cadres neighbourhood | حي الإطارات | neighbourhood | 1.4 | 0.21 / 0.50 |
-| c11703548 | Sidi Senoussi سيدي سنوسي | Sidi Senouci | سيدي سنوسي | village | 0.2 | 0.87 / 1.00 |
+| c11703548 | Sidi Senoussi | Sidi Senouci | سيدي سنوسي | village | 0.2 | 0.87 / 1.00 |
 | c2477740 | Tarhit Ouled Hellal | — | — |  |  |  |
 | c7115827 | Rouachdia | Sidi Yahia | سيدي يحيى | hamlet | 3.8 | 0.22 / 0.67 |
 | c7115828 | Smala | Zemmora | زمورة | town | 0.6 | 0.29 / 0.67 |
@@ -1084,23 +1084,17 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c294022 | Nir Yitsẖaq | Nir Yitzhak | نير يتسحاك | village | 0.1 | 0.97 / 1.00 |
 | c293992 | Ofakim | Ofakim | أوفاكيم | town | 0.2 | 1.00 / 1.00 |
 | c8184241 | Lakiya | Lakiya | اللقية | village | 1.0 | 1.00 / 1.00 |
-| c281711 | Suseya | Susya | سوسيا | village | 0.0 | 1.00 / 1.00 |
 | c293293 | Tushia | Tushiya | توشيا | village | 0.0 | 1.00 / 1.00 |
 | c293956 | Pa‘amé Tashaz | Pa'ame Tashaz | بعمي تشاز | village | 0.2 | 1.00 / 1.00 |
 | c295220 | Ein Gedi | Ein Gedi | عين جدي | village | 0.0 | 1.00 / 1.00 |
 | c293619 | Sderot | Sderot | سديروت | town | 0.2 | 1.00 / 1.00 |
 | c7870669 | al-Kum | Al-Kum | الكوم | village | 0.8 | 1.00 / 1.00 |
-| c283991 | Efratah | Efrat | أفرات | town | 0.1 | 1.00 / 1.00 |
-| c11979628 | Alon shvut | Alon Shvut | ألون شفوت | village | 0.1 | 1.00 / 0.80 |
-| c282595 | Bat Ayin | Bat Ayin | بات عاين | village | 0.0 | 1.00 / 1.00 |
-| c283989 | Elazar | Elazar | إلعازار | village | 0.2 | 1.00 / 1.00 |
 | c294051 | Nevve Mikha’el | Neve Michael | نفي ميخئيل ✎ | village | 0.1 | 0.83 / 0.80 |
 | c8072868 | Merkaz Shapira | Merkaz Shapira | مركز شفيرا | village | 0.4 | 1.00 / 0.83 |
 | c293835 | Qiryat Mal'akhi | Kiryat Malachi | كريات ملاخي | town | 0.2 | 1.00 / 1.00 |
 | c294526 | Kfar Menaẖem | Kfar-Ménahem | كفار مناحم | village | 0.1 | 1.00 / 1.00 |
 | c293182 | Yinon | Yinon | ينون | village | 0.3 | 1.00 / 1.00 |
 | c295696 | ‘Amminadav | Aminadav | عمينداف | village | 0.5 | 1.00 / 0.75 |
-| c282354 | Kedar | Kedar | كيدار | village | 0.1 | 1.00 / 1.00 |
 | c293837 | Qiryat HaYovel | Kiryat HaYovel | كريات هايوفيل | suburb | 0.8 | 1.00 / 0.80 |
 | c295143 | Eshta’ol | Eshtaol | اشتاؤول | village | 0.1 | 1.00 / 1.00 |
 | c293419 | Tarum | Tarum | تروم | village | 0.1 | 1.00 / 1.00 |
@@ -1113,20 +1107,16 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c293092 | Tzelafon | Tzelafon | تسلفون | village | 0.1 | 1.00 / 1.00 |
 | c293431 | Tal Shahar | Tal Shahar | تال شاحر | village | 0.1 | 1.00 / 1.00 |
 | c281818 | Shu‘fāţ | Shu'fat | شعفاط | suburb | 1.0 | 1.00 / 1.00 |
-| c282727 | Miẕpé Yeriẖo | Mitzpe Yeriho | متسب يريحو | village | 0.1 | 1.00 / 1.00 |
 | c294406 | Ma‘alé HaH̱amisha | Maale HaHamisha | معلي هحميشا | village | 0.1 | 1.00 / 1.00 |
 | c294186 | Mishmar David | Mishmar David | مشمار دافيد | village | 0.1 | 1.00 / 0.86 |
 | c295632 | Aseret | Aseret | عاسيرت | village | 0.2 | 1.00 / 1.00 |
-| c285026 | ‘Almon | Almon | علمون | village | 0.0 | 1.00 / 1.00 |
 | c8183071 | Karmé Yosef | Karmei Yosef | كرمي يوسف | village | 0.2 | 1.00 / 1.00 |
-| c8199386 | Givat Zeev | Givat Zeev | جفعات زئيف ✎ | town | 0.1 | 1.00 / 0.60 |
 | c293215 | Yatsits | Yaziz | يتسيتس | village | 0.2 | 1.00 / 1.00 |
 | c295427 | Bet ‘Uzi’él | Beit Uziel | بيت عوزيال | village | 0.1 | 0.89 / 1.00 |
 | c294187 | Mishmar Ayyalon | Mishmar Ayyalon | مشمار أيلون | village | 0.4 | 1.00 / 1.00 |
 | c8199379 | Nof Ayalon | Nof Ayalon | نوف أيالون | village | 0.1 | 1.00 / 1.00 |
 | c293222 | Yavné | Yavne | يفنه ✎ | town | 0.2 | 1.00 / 0.50 |
 | c295084 | Gan Shlomo | Gan Shelomo | جان شلومو | village | 0.1 | 1.00 / 1.00 |
-| c283046 | Kokhav Ya‘aqov | Kokhav Yaakov | كوخاف يعكوف ✎ | village | 0.0 | 1.00 / 0.50 |
 | c294135 | Na‘an | Naan | ناعن | village | 0.2 | 1.00 / 1.00 |
 | c295065 | Ge’alya | Ge'alya | جاليا | village | 0.1 | 1.00 / 1.00 |
 | c390265 | Bet H̱ashmonay | Beit Hashmonay | بيت حشمونائي | village | 0.2 | 0.97 / 1.00 |
@@ -1134,12 +1124,9 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c282926 | Modiin | Modiin | موديعين ✎ | town | 1.0 | 1.00 / 1.00 |
 | c293725 | Rehovot | Rehovot | رحوفوت ✎ | town | 0.2 | 1.00 / 0.67 |
 | c295007 | Gimzo | Gimzo | جيمزو | village | 0.1 | 1.00 / 1.00 |
-| c8199378 | Modiin Ilit | Modi'in Illit | موديعين عيليت | town | 0.1 | 0.97 / 1.00 |
 | c295460 | Bet H̱anan | Beit Hanan | بيت حنان | village | 0.2 | 1.00 / 1.00 |
-| c12156437 | Beit El | Beit El | بيت إيل | village | 0.1 | 1.00 / 1.00 |
 | c295525 | Be’er Ya‘aqov | Beer Yaakov | بئر يعقوب | town | 0.1 | 0.97 / 1.00 |
 | c294021 | Nir Tsvi | Kefar Argentina | نير تسفي | village | 0.3 | 1.00 / 0.80 |
-| c8199388 | Nili | Nili | نيلي | village | 0.1 | 1.00 / 1.00 |
 | c294942 | H̱adid | Hadid | حديد | village | 0.1 | 1.00 / 1.00 |
 | c293703 | Rishon LeZiyyon | Rishon LeZion | ريشون لتسيون | town | 2.1 | 1.00 / 1.00 |
 | c293078 | Zeitan | Zeitan | زيتان | village | 0.3 | 1.00 / 1.00 |
@@ -1155,28 +1142,22 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c390289 | Mazor | Mazor | مازور | village | 0.1 | 1.00 / 1.00 |
 | c294093 | Neẖalim | Nehalim | نحاليم | village | 0.1 | 1.00 / 1.00 |
 | c12031840 | Kiryat Ono | Kiryat Ono | كريات أونو | town | 0.4 | 1.00 / 1.00 |
-| c282991 | Ma‘ale Efrayim | Ma'ale Efrayim | معليه إفرايم | village | 0.5 | 1.00 / 1.00 |
 | c294505 | Kfar Sirkin | Kfar Sirkin | كفار سيركين | village | 0.2 | 1.00 / 1.00 |
 | c295226 | Einat | Einat | عينات | village | 0.1 | 1.00 / 1.00 |
 | c293690 | Rosh HaAyin | Rosh HaAyin | رأس العين | town | 0.1 | 1.00 / 1.00 |
 | c294997 | Giv‘at HaShlosha | Givat HaShlosha | جفعات هشلوشا | village | 0.0 | 1.00 / 0.83 |
-| c283978 | Etz Efraim | Etz Efraim | عتس فرايم | village | 0.1 | 1.00 / 1.00 |
 | c7871005 | Azun Atme | Azun Atma | عزون عتمة | village | 0.4 | 0.97 / 1.00 |
-| c8199420 | Oranit | Oranit | أورانيت | village | 0.1 | 1.00 / 1.00 |
 | c294043 | Neve Yarak | Neve Yaraq | نفة يراك | village | 0.1 | 1.00 / 0.75 |
 | c294928 | H̱agor | Hagor | حغور | village | 0.2 | 1.00 / 1.00 |
 | c295263 | Elishama | Elishama | إليشماع | village | 0.1 | 1.00 / 1.00 |
 | c293624 | Sdei Hemed | Sdei Hemed | سدي حيمد | village | 0.0 | 1.00 / 1.00 |
 | c294778 | Herzliya | Herzliya | هرتسليا | town | 0.5 | 1.00 / 1.00 |
-| c282353 | Kedumim | Kdumim | كدوميم | village | 0.7 | 1.00 / 1.00 |
 | c295127 | Tirah | Tira | الطيرة | town | 0.4 | 1.00 / 1.00 |
 | c284046 | Dhannābah | Dhinnaba | ذنابة ✎ | village | 0.3 | 0.78 / 1.00 |
 | c294492 | Kfar Yona | Kfar Yona | كفار يونا | town | 0.2 | 1.00 / 1.00 |
 | c294946 | Hadera | Hadera | الخضيرة | town | 1.4 | 1.00 / 1.00 |
 | c8141842 | H̱arish | Harish | حريش | town | 0.4 | 1.00 / 1.00 |
-| c11979652 | Shaked | Shaked | شاكيد | village | 0.0 | 1.00 / 1.00 |
 | c293943 | Pardés H̱anna Karkur | Pardes Hanna-Karkur | برديس حنا-كركور | town | 0.3 | 1.00 / 1.00 |
-| c283681 | H̱innanit | Hinanit | حينانيت | village | 0.0 | 1.00 / 1.00 |
 | c293766 | Ram On | Ram On | رام أون | village | 0.1 | 1.00 / 1.00 |
 | c8340977 | Gan Ner | Gan Ner | جان نر | village | 0.2 | 1.00 / 1.00 |
 | c295459 | Beit Hananya | Beit Hananya | بيت حنانيا | village | 0.1 | 1.00 / 1.00 |
@@ -1186,7 +1167,7 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c295306 | Ed Dahī | Dahi | الدحي | village | 0.0 | 1.00 / 1.00 |
 | c8139973 | Aẖuzzat Baraq | Ahuzat Barak | أحوزات براك | village | 0.1 | 1.00 / 1.00 |
 | c294607 | Kafr Miṣr | Kafr Misr | كفر مصر | village | 0.1 | 1.00 / 1.00 |
-| c294164 | shuaffat | Mizra | ميزراع | village | 0.1 | 1.00 / 1.00 |
+| c294164 | Mizra | Mizra | ميزراع | village | 0.1 | 1.00 / 1.00 |
 | c295223 | ‘En Dor | Ein Dor | عين دور | village | 0.1 | 1.00 / 1.00 |
 | c294502 | Kfar Tavor | Kfar Tavor | كفر طابور | village | 0.0 | 1.00 / 1.00 |
 | c295438 | Bet Qeshet | Beit Keshet | بيت كيشت | village | 0.1 | 0.97 / 1.00 |
@@ -1235,10 +1216,7 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 |---|---|---|---|---|---|---|
 | c294422 | Li On | Sarigim (Li-On) | سريجيم | village | 0.1 | 0.64 / 1.00 |
 | c293483 | Sho’eva | Shoeva | شوئيفا | village | 0.1 | 1.00 / 0.50 |
-| c284572 | ‘Aţārūt | Kalandia | عطاروت ✎ | village | 1.0 | 1.00 / 1.00 |
 | c293590 | Sha‘alvim | Sha'alvim | شعافليم | village | 0.3 | 1.00 / 0.50 |
-| c283805 | H̱allamish | Halamish | حلميش ✎ | village | 0.4 | 1.00 / 0.80 |
-| c283986 | Elqana | Elkana | الكنا | village | 0.3 | 1.00 / 0.67 |
 | c293231 | Yarhiv | Yarhiv | يرحاف | village | 0.1 | 1.00 / 0.50 |
 | c284446 | Balāţah | Balata | بلاطة ✎ | town | 0.7 | 1.00 / 0.50 |
 | c293608 | Sdot Yam | Caesarea | سدوت يام ✎ | town | 2.2 | 1.00 / 1.00 |
@@ -1270,7 +1248,6 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c293480 | Shokeda | Tushiya | توشيا | village | 2.1 | 0.17 / 0.00 |
 | c295538 | Be’eri | Tushiya | توشيا | village | 4.8 | 0.18 / 0.33 |
 | c295464 | Beit HaGadi | Netivot | نتيفوت | town | 1.7 | 0.47 / 0.50 |
-| c11979770 | Otniel | Deir Abu al-Ghuzlan | دير أبو الغزلان | village | 1.9 | 0.12 / 0.29 |
 | c295439 | Beit Kama | D'hiyah | ضحية | village | 2.4 | 0.57 / 0.25 |
 | c293066 | Zimrat | Kfar Maymon | كفار ميمون | village | 2.5 | 0.20 / 0.20 |
 | c293612 | Sde Ẕevi | Eastern Shoval 6 | بعمي تشاز | village | 2.3 | 1.00 / 0.33 |
@@ -1293,7 +1270,6 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c293627 | Sde Dawid | — | — |  |  |  |
 | c293258 | Yad Mordekhay | Karmia | كرميا | village | 2.3 | 0.27 / 0.20 |
 | c294028 | Nir H̱en | Kiryat Gat | كريات جات | town | 5.4 | 0.30 / 0.20 |
-| c283324 | Karmei Zur | Khirbat Al-Manara | خربة المنارة | village | 2.6 | 0.42 / 0.67 |
 | c293435 | Talmé Yafe | — | — |  |  |  |
 | c293571 | Shaẖar | Kiryat Gat | كريات جات | town | 4.6 | 0.22 / 0.20 |
 | c294092 | Nehora | — | — |  |  |  |
@@ -1308,7 +1284,6 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c8071778 | Bat Hadar | Afridar | أفريدار | neighbourhood | 4.3 | 0.50 / 0.50 |
 | c293709 | Revaha | Merkaz Shapira | مركز شفيرا | village | 5.5 | 0.31 / 0.17 |
 | c8072853 | Alumma | Merkaz Shapira | مركز شفيرا | village | 5.8 | 0.15 / 0.00 |
-| c282597 | Tekoa | Tuqu' | تقوع | village | 1.7 | 0.72 / 1.00 |
 | c294268 | Menuẖa | Kiryat Gat | كريات جات | town | 5.3 | 0.33 / 0.40 |
 | c294322 | Mash‘én | Ashkelon | عسقلان | town | 4.7 | 0.50 / 0.25 |
 | c293112 | Zavdi’él | Kiryat Gat | كريات جات | town | 5.5 | 0.22 / 0.20 |
@@ -1319,7 +1294,6 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c293604 | Segula | — | — |  |  |  |
 | c294979 | Giv‘at Yesha‘yahu | Kfar Zoharim | كفار زوهريم | hamlet | 5.8 | 0.21 / 0.33 |
 | c294033 | Nir Banim | Merkaz Shapira | مركز شفيرا | village | 5.0 | 0.40 / 0.17 |
-| c282536 | Neve Daniel | Bat Ayin | بات عاين | village | 4.4 | 0.20 / 0.60 |
 | c295606 | Avi‘ezer | Baqi Al Qasr | بقيع القصر | village | 5.9 | 0.38 / 0.75 |
 | c294070 | Netiv HaLamed He | Neve Michael | نفي ميخئيل | village | 2.8 | 0.47 / 0.40 |
 | c294023 | Nir Yisra’el | Ascalon | عسقلان | town | 5.9 | 0.29 / 0.50 |
@@ -1327,7 +1301,6 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c293576 | Shafir | Merkaz Shapira | مركز شفيرا | village | 2.0 | 0.39 / 0.50 |
 | c295733 | Agur | Sarigim (Li-On) | سريجيم | village | 3.1 | 0.24 / 0.25 |
 | c12031827 | Be'er Ganim | Kiryat HaHinuh | الحرم الجامعي | neighbourhood | 5.1 | 0.30 / 0.40 |
-| c284375 | Battir | Betar Illit | بيتار عيليت | town | 0.3 | 1.00 / 1.00 |
 | c294312 | Massu’ot Yitsẖaq | Merkaz Shapira | مركز شفيرا | village | 1.7 | 0.30 / 0.33 |
 | c293094 | Zekharya | Sarigim (Li-On) | سريجيم | village | 3.7 | 0.21 / 0.50 |
 | c294310 | Matta‘ | Al-Jab'a | الجبعة | village | 5.1 | 0.50 / 0.00 |
@@ -1354,7 +1327,6 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c294938 | H̱afets H̱ayyim | Ganei Tal | جني طال | village | 0.8 | 0.27 / 0.33 |
 | c295455 | Bet H̱ilqiyya | Ganei Tal (new) | جني طال | village | 1.9 | 0.27 / 0.25 |
 | c295395 | Biẕẕaron | Aseret | عاسيرت | village | 3.8 | 0.34 / 0.50 |
-| c9204036 | Nayot | 'Anata | عناتا | town | 1.8 | 0.22 / 1.00 |
 | c293476 | Shoresh | Shoeva | شوئيفا | village | 1.3 | 0.64 / 0.33 |
 | c293262 | Yad Binyamin | Ganei Tal | جني طال | village | 3.0 | 0.38 / 0.50 |
 | c294052 | Neve Mivtaẖ | Aseret | عاسيرت | village | 2.2 | 0.30 / 0.33 |
@@ -1370,35 +1342,19 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c294111 | Naẖshon | Neve Shalom | واحة السلام | village | 2.6 | 0.57 / 0.00 |
 | c294674 | Huldah | Pedaya | بدايا | village | 2.9 | 0.17 / 0.50 |
 | c293541 | Shdema | Yavne | يفنه | town | 4.8 | 0.40 / 0.67 |
-| c282772 | Mevo H̱oron | Bait Noba | بيت نوبا | hamlet | 1.2 | 0.22 / 0.50 |
-| c11979646 | Geva Binyamin | Geva Binyamin | (جقع بنيامين (آدم | village | 0.6 | 1.00 / 0.71 |
 | c295470 | Bet Gamli’él | Ge'alya | جاليا | village | 3.2 | 0.47 / 0.40 |
 | c295504 | Ben Zakai | Yavne | يفنه | town | 2.5 | 0.83 / 0.50 |
 | c294557 | Kfar Bin Nun | Mishmar Ayyalon | مشمار أيلون | village | 1.1 | 0.30 / 0.33 |
 | c294558 | Kfar Bilu | Givat Brenner | جفعات برينر | village | 2.2 | 0.17 / 0.43 |
-| c282988 | Ma‘ale Mikhmas | Mikhmas | مخماس | village | 2.8 | 1.00 / 1.00 |
 | c294507 | Kfar Shmu’el | Kfar Daniel | كفار دانيئيل | village | 4.8 | 0.60 / 0.67 |
 | c293256 | Yad Rambam | Ramla | الرملة | town | 4.7 | 0.44 / 0.40 |
 | c294302 | Matsliaẖ | Ramla | الرملة | town | 2.5 | 0.56 / 0.60 |
 | c293228 | Yashresh | Dahmash | دهمش | hamlet | 3.6 | 0.54 / 0.33 |
-| c8199383 | Lapid | al-Midya | المديه | village | 3.3 | 0.17 / 0.33 |
-| c8199381 | Shilat | Modi'in Illit | موديعين عيليت | town | 2.8 | 0.30 / 0.40 |
-| c8199384 | Kfar NaOranim | Kafr Ni'ma | كفر نعمة | village | 5.5 | 0.42 / 1.00 |
-| c12156577 | Ganei Modi'in | Mevo Modiim | ميفو موديعين | village | 2.8 | 0.53 / 0.60 |
 | c295728 | Aẖisamakh | Dahmash | دهمش | hamlet | 4.0 | 0.44 / 0.33 |
 | c294785 | H̱emed | Or Yehuda | أور يهودا | town | 2.2 | 0.26 / 0.50 |
-| c284279 | Bet Arye | Aboud | عابود | village | 2.7 | 0.14 / 0.67 |
-| c282485 | Pedu’el | Aboud | عابود | village | 5.3 | 0.30 / 0.67 |
-| c281285 | Yo’ezer | Leshem | ليشم | village | 1.2 | 0.34 / 0.67 |
-| c11979645 | Bruchin | Bruqin | إبروقين | village | 1.4 | 0.97 / 1.00 |
 | c284362 | Baytā al Fawqā | Beita | بيتا | town | 0.2 | 0.50 / 0.50 |
-| c281303 | Yaqqir | Kafr Laqif | كفر لاقف | village | 4.3 | 0.57 / 0.33 |
 | c295055 | Glil Yam | Lita | ليطا | suburb | 0.9 | 0.43 / 0.33 |
 | c8428532 | Matan | al-Mudawwar | المدور | village | 4.0 | 0.40 / 0.67 |
-| c283610 | ‘Immanu‘el | Ramat Gil'ad | رمات جلعاد | hamlet | 2.8 | 0.47 / 0.33 |
-| c282431 | Ginnot Shomeron | Khirbet Sir | خربة سير | village | 3.9 | 0.31 / 0.57 |
-| c7535657 | Karney Shomron | Khirbet Sir | خربة سير | village | 4.4 | 0.35 / 0.57 |
-| c285101 | Alfei Menasheh | Wadi a-Rasha | وادي الرشا | hamlet | 1.6 | 0.42 / 0.20 |
 | c294031 | Nir Eliyahu | Qalqilya | قلقيلية | town | 2.1 | 0.27 / 0.25 |
 | c293616 | Sde Warburg | Seday Hemed | سدي حيمد | village | 5.9 | 0.39 / 0.33 |
 | c295117 | Eyal | Hableh | حبله | village | 5.2 | 0.17 / 0.50 |
@@ -1411,7 +1367,6 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c295102 | Ga‘ash | Gan Rashal | جان رشال | suburb | 6.0 | 0.56 / 0.40 |
 | c294781 | H̱erut | Kfar Hess | كفار هس | village | 1.9 | 0.26 / 0.25 |
 | c11979772 | Tzur Yitzhak | Kochav Yair Tzur Yigal | كوخاف يئير تسور يغئال | town | 2.3 | 0.26 / 0.50 |
-| c282027 | Sal‘it | Falamyeh | فلامية | village | 3.4 | 0.40 / 0.33 |
 | c293233 | Yakum | Even Yehuda | إيفن يهودا | town | 4.7 | 0.30 / 0.00 |
 | c293336 | Tel Yitsẖaq | Tel Mond | تل موند | village | 4.6 | 0.34 / 0.40 |
 | c295425 | Beit Yehoshua | Even-Yéhouda | إيفن يهودا | town | 2.3 | 0.45 / 0.00 |
@@ -2024,6 +1979,6 @@ Made by `scripts/tools/osm-names-match.js`. ✎ = corrected or chosen by hand (`
 | c11776813 | Village of ALAMRAH | Al `Umrah | العمرة | hamlet | 0.3 | 0.47 / 0.29 |
 | c11125824 | AL-khashā upper | Khimar | خمار | village | 3.6 | 0.36 / 0.50 |
 | c11125823 | AL-khashā Lower | Khimar | خمار | village | 3.1 | 0.36 / 0.50 |
-| c11153801 | Al-Medy Village, قرية المدي | Al-Mediy Village | قرية المدي | village | 0.0 | 0.97 / 0.40 |
+| c11153801 | Al-Medy Village | Al-Mediy Village | قرية المدي | village | 0.0 | 0.97 / 0.00 |
 | c11776817 | Jadder Cemetery | Bayt al Jahdari | بيت الجحدري | hamlet | 3.5 | 0.28 / 0.57 |
 | c12217890 | CPF | — | — |  |  |  |

@@ -150,7 +150,7 @@ for (const batch of chunks(linked.map((c) => c.wikidata), 250)) {
 const out = [];
 const report = { noArabicName: {}, wikidataPopulation: 0, geonamesPopulation: 0, noPopulation: 0, settlementsExcluded: [] };
 for (const c of cities.values()) {
-  if (c.wikidata && excluded.has(c.wikidata)) { report.settlementsExcluded.push(c.gnName); continue; }
+  if (rules.excludeCities[c.id] || (c.wikidata && excluded.has(c.wikidata))) { report.settlementsExcluded.push(c.gnName); continue; }
   const ov = nameOverrides[c.id];
   if (ov?.expect && ov.expect !== c.gnName) throw new Error(`name-overrides: ${c.id} is "${c.gnName}", expected "${ov.expect}"`);
 
