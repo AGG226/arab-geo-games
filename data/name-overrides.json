@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-set display names, keyed by place id ('c' + GeoNames id for cities). 'expect' is the GeoNames name the id must have; the pipeline stops if it differs, so a wrong id can never rename the wrong place. 'ar'/'en' replace the display name; the old names stay accepted as answers. 'addAliases' adds extra accepted answers. Answer 4: in Palestine, the historical Arabic name is shown where one exists.",
+  "_comment": "Hand-set display names, keyed by place id ('c' + GeoNames id for cities). 'expect' is the GeoNames name the id must have; the pipeline stops if it differs, so a wrong id can never rename the wrong place. 'ar'/'en' replace the display name; the old names stay accepted as answers. 'addAliases' adds extra accepted answers. Answer 4: in Palestine, the historical Arabic name is shown where one exists. 'dropAliases' removes wrong accepted answers.",
   "c281184": {
     "expect": "Jerusalem",
     "ar": "القدس",
@@ -180,5 +180,30 @@
     "expect": "El Obeid",
     "ar": "الأبيض",
     "en": "El Obeid"
+  },
+  "c11703548": {
+    "expect": "Sidi Senoussi سيدي سنوسي",
+    "ar": "سيدي سنوسي",
+    "en": "Sidi Senoussi"
+  },
+  "c6692745": {
+    "expect": "shokhaibٍ",
+    "en": "Shokhaib"
+  },
+  "c12324109": {
+    "expect": "ِAl Taif",
+    "en": "Al Taif"
+  },
+  "c294164": {
+    "expect": "Mizra‘",
+    "en": "Mizra",
+    "dropAliases": [
+      "shuaffat"
+    ]
+  },
+  "c13645663": {
+    "expect": "Tunb-e Bozorg",
+    "ar": "طنب الكبرى",
+    "en": "Greater Tunb"
   }
 }

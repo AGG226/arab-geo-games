@@ -55,7 +55,7 @@ Then open http://localhost:8788.
 npm test
 ```
 
-There are about 300 automated checks, including:
+There are over 300 automated checks, including:
 
 - **Answer matching:** Arabic spelling variants, English prefixes, shared names, and "city, country" input with both commas.
 - **Countries and subdivisions:** every one of them can be drawn and guessed.
@@ -191,6 +191,7 @@ The first run downloads about 250 MB and takes 10–20 minutes; later runs reuse
 | Where a country's subdivisions come from | `data/subdivision-sources.json` |
 | Palestine's 1945 sub-districts (names, seats, tracing) | `data/palestine-mandate.json` |
 | A composite population (Palestine) | `data/population-overrides.json` |
+| Arabic names taken from OpenStreetMap | `data/osm-names-review.json` (corrections), then run `node scripts/tools/osm-names-match.js` |
 | Which cities are included | `data/city-rules.json` |
 | Any interface text, in either language | `src/i18n.js` |
 | Colours of the globe | `src/theme.js`; page colours are at the top of `src/styles.css` |
@@ -200,6 +201,13 @@ To add new blurbs in bulk, write them to a JSON file and merge them in. Existing
 ```bash
 python3 scripts/tools/merge-blurbs.py my-new-blurbs.json
 ```
+
+### Arabic names from OpenStreetMap
+
+About 1,100 cities had no Arabic name in GeoNames or Wikidata. `scripts/tools/osm-names-download.js` looked up the places around
+them on OpenStreetMap, and `scripts/tools/osm-names-match.js` picked the names: only where the English names match as well
+and the Arabic consonants fit. The result is `data/osm-arabic-names.json` (read by `06-cities.js`), and the list to look over is
+`reports/osm-arabic-names.md`. Both tools are run by hand, not by `npm run data`.
 
 ### The `/complete` command
 
@@ -224,7 +232,8 @@ brings back the real progress. The command's text is set in `src/game/commands.j
   and corrections go in `data/subdivision-overrides.json`.
 - **Algeria:** it has 69 wilayas under Law 26-06 (2026), but complete boundaries exist only for 58, which is what the site uses.
   It can be updated once OpenStreetMap has all 69.
-- **Small villages:** about 1,700 small places have no Arabic name in the sources. They can still be answered in Latin script.
+- **Small villages:** about 580 small places have no Arabic name in the sources. They can still be answered in Latin script,
+  and the city editor (§9) lists them, with suggestions for some.
 - **Settlements:** only those that Wikidata labels as settlements are excluded from the cities game.
 - **Population years:** some countries' figures are years old (e.g. Saudi Arabia 2018), because that is the dated figure
   Wikidata marks as preferred. Most city figures have no year; these are shown as approximate.

@@ -560,6 +560,7 @@ body.text-page { overflow-y: auto; background: #0b0b0b; }
 .city-group small { display: block; color: var(--muted); }
 .city-group form { display: flex; gap: 8px; }
 .city-group input { flex: 1; min-width: 0; font: 400 16px/1.4 var(--font); color: var(--input-text); background: var(--input-bg); border: 1px solid #555; border-radius: 9px; padding: 6px 10px; }
+.city-group li.suggested input { font-style: italic; border-style: dashed; border-color: var(--found); }
 .city-group li.done input { border-color: var(--ok); }
 .city-group .form-message { grid-column: 1 / -1; min-height: 0; font-size: 13.5px; }
 @media (max-width: 700px) { .city-group li { grid-template-columns: 1fr; } }

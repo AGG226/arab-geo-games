@@ -21,6 +21,7 @@ import { sparql, qid, chunks } from './lib/wikidata.js';
 
 const rules = readJSON('data/city-rules.json');
 const nameOverrides = readJSON('data/name-overrides.json');
+const osmNames = readJSON('data/osm-arabic-names.json').names; // for cities the other sources have no Arabic name for
 const world = cacheJSON('edited_countries.json').features;
 const countries = world.filter((f) => f.properties.arab);
 const subdivisions = cacheJSON('subdivisions.json').features;
@@ -164,7 +165,7 @@ for (const c of cities.values()) {
   // (Labels mentioning a banned name are never used.)
   const wl = (c.wikidata && wdLabels[c.wikidata]) || {};
   const okLabel = (s) => s && !banned.test(s) && !/[,،(]/.test(s) ? s : null;
-  const displayAr = ov?.ar || (isArabic(wl.ar || '') && okLabel(wl.ar)) || c.arPreferred || ar[0] || null;
+  const displayAr = ov?.ar || (isArabic(wl.ar || '') && okLabel(wl.ar)) || c.arPreferred || ar[0] || osmNames[c.id] || null;
   const displayEn = ov?.en || okLabel(wl.en) || c.enPreferred || c.gnName;
   // The GeoNames names stay accepted as answers
   if (c.arPreferred) ar.push(c.arPreferred);
@@ -175,7 +176,7 @@ for (const c of cities.values()) {
     id: c.id, country: c.country, sub: c.sub, lon: c.lon, lat: c.lat,
     ar: displayAr, en: displayEn,
     aliasesAr: [...new Set([...ar, ...(ov?.addAliases || []).filter(isArabic)])].filter((n) => n !== displayAr),
-    aliasesEn: [...new Set([...c.latin, ...(ov?.addAliases || []).filter((n) => !isArabic(n))])].filter((n) => n !== displayEn),
+    aliasesEn: [...new Set([...c.latin, ...(ov?.addAliases || []).filter((n) => !isArabic(n))])].filter((n) => n !== displayEn && !ov?.dropAliases?.includes(n)),
     population, populationYear, populationApprox, wikidata: c.wikidata,
   });
 }

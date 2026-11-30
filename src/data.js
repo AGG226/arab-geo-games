@@ -84,6 +84,9 @@ export const loadWorldCities = (stateId) => getJSON(`world/cities/${stateId}.jso
 /** Names of the Arab countries' subdivisions: { "SA-01": [Arabic, English], ... } */
 export const loadSubdivisionNames = () => getJSON('subdivision-names.json');
 
+/** City editor: likely Arabic names for cities that have none, { "<city id>": name } (from OpenStreetMap). */
+export const loadArabicSuggestions = () => getJSON('arabic-suggestions.json');
+
 /** The world cities game: names of the other countries' subdivisions (see worldCityEntries). */
 export const loadWorldSubdivisionNames = () => getJSON('world/subdivision-names.json');
 

@@ -11,7 +11,7 @@ import { normalize } from '../game/normalize.js';
 import { cityEntries, worldCityEntries } from '../game/entries.js';
 import { ARAB_COUNTRIES, addedEntry, applyChange, changeFromForm, fetchCityEdits, kilometres, needsArabicName, pointInFeature } from '../game/city-edits.js';
 import { getAccount, saveCity, removeCity } from '../account/account.js';
-import { loadBlurbs, loadCities, loadStates, loadSubdivisionNames, loadSubdivisions, loadWorld, loadWorldCities, loadWorldSubdivisionNames } from '../data.js';
+import { loadArabicSuggestions, loadBlurbs, loadCities, loadStates, loadSubdivisionNames, loadSubdivisions, loadWorld, loadWorldCities, loadWorldSubdivisionNames } from '../data.js';
 import { Globe } from '../globe/globe.js';
 import { THEME } from '../theme.js';
 
@@ -23,6 +23,7 @@ const isMaster = account?.role === 'master';
 let states = [];       // every country: { id, ar, en, territories }
 let subNames = null;   // { arab, world } names of the subdivisions
 let edits = new Map(); // city id -> edit
+let suggestions = {};  // city id -> a likely Arabic name
 let scope = 'all';     // 'all', 'world', 'changed', 'no-arabic' (Arab cities without an Arabic name) or a country id
 let search = '';
 let results = null;    // null = still loading
@@ -213,16 +214,19 @@ function drawGroups(box) {
 /** One city with a box for its Arabic name. Enter saves it and goes to the next city. */
 function groupRow(row, onSaved) {
   const { city } = row;
+  const suggestion = needsArabicName(city.ar) ? suggestions[city.id] : '';
   const li = document.createElement('li');
+  li.classList.toggle('suggested', Boolean(suggestion));
   li.innerHTML = `
     <div><button class="link-button" type="button"><bdi>${esc(city.en)}</bdi></button>
       <small>${esc([city.subdivision && nameOf(city.subdivision), formatPopulation(city)].filter(Boolean).join(' · '))}
         · <a href="https://www.openstreetmap.org/?mlat=${city.lat}&amp;mlon=${city.lon}#map=14/${city.lat}/${city.lon}" target="_blank" rel="noopener noreferrer">${esc(t('editor.onMap'))}</a></small></div>
-    <form><input lang="ar" dir="rtl" maxlength="120" autocomplete="off" placeholder="${esc(t('editor.ar'))}" aria-label="${esc(`${t('editor.ar')}: ${city.en}`)}" value="${needsArabicName(city.ar) ? '' : esc(city.ar)}">
+    <form><input lang="ar" dir="rtl" maxlength="120" autocomplete="off" placeholder="${esc(t('editor.ar'))}" aria-label="${esc(`${t('editor.ar')}: ${city.en}`)}" value="${esc(suggestion || (needsArabicName(city.ar) ? '' : city.ar))}" ${suggestion ? `title="${esc(t('editor.suggestion'))}"` : ''}>
       <button class="btn" type="submit">${esc(t('editor.save'))}</button></form>
     <p class="form-message" role="status" hidden></p>`;
   const input = li.querySelector('input');
   const note = li.querySelector('.form-message');
+  input.addEventListener('input', () => li.classList.remove('suggested')); // now it is the typed name
   const say = (text, kind) => { note.hidden = !text; note.textContent = text; note.className = `form-message ${kind}`; };
   li.querySelector('.link-button').addEventListener('click', () => openForm(row));
   li.querySelector('form').addEventListener('submit', async (e) => {
@@ -235,6 +239,7 @@ function groupRow(row, onSaved) {
       const saved = await saveCity(row.base?.id || row.edit.id, city.country, { ...(row.edit?.change || {}), ar });
       edits.set(saved.id, saved);
       Object.assign(row, withEdit(row.base, saved));
+      li.classList.remove('suggested');
       li.classList.add('done');
       say(`✓ ${t('editor.saved', { name: ar })}`, 'good');
       onSaved();
@@ -635,7 +640,8 @@ function draw(element) {
 const page = startPage('editor.title', draw);
 if (isMaster) {
   try {
-    const [list, stored, arabNames, worldNames] = await Promise.all([loadStates(), fetchCityEdits('world'), loadSubdivisionNames(), loadWorldSubdivisionNames()]);
+    const [list, stored, arabNames, worldNames, likely] = await Promise.all([loadStates(), fetchCityEdits('world'), loadSubdivisionNames(), loadWorldSubdivisionNames(), loadArabicSuggestions().catch(() => ({}))]);
+    suggestions = likely;
     states = list;
     edits = new Map(stored.map((e) => [e.id, e]));
     subNames = { arab: arabNames, world: worldNames };
