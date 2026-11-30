@@ -526,19 +526,20 @@ body.text-page { overflow-y: auto; background: #0b0b0b; }
 /* ---------------------------------------------------------------- city editor (master account) */
 .muted { color: var(--muted); }
 .city-results { list-style: none; margin: 0; padding: 0; }
-.city-results button {
-  display: block;
-  width: 100%;
+.city-results li { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); }
+.city-results li > .btn { flex: none; }
+.city-results .open {
+  flex: 1;
+  min-width: 0;
   padding: 8px 10px;
   border: 0;
-  border-bottom: 1px solid var(--line);
   background: none;
   color: var(--text);
   font: inherit;
   text-align: start;
   cursor: pointer;
 }
-.city-results button:hover, .city-results button:focus-visible { background: #1a1a1a; }
+.city-results .open:hover, .city-results .open:focus-visible { background: #1a1a1a; }
 .city-results small { display: block; color: var(--muted); }
 .city-results .tag { margin-inline-start: 6px; padding: 1px 8px; border: 1px solid var(--found); border-radius: 99px; color: var(--found); font-size: 12px; }
 .text-page main:has(.city-form) { max-width: 1080px; }
@@ -549,14 +550,14 @@ body.text-page { overflow-y: auto; background: #0b0b0b; }
 .city-form select, .city-form textarea { width: 100%; }
 .card-form select, .admin-tools select { height: 43px; padding-block: 0; }
 .city-form textarea { resize: vertical; }
-.city-form .check { display: flex; align-items: center; gap: 8px; }
 .city-form .form-message { min-height: 0; }
+.city-results li.removed .open, .city-group li.removed > div { opacity: 0.5; text-decoration: line-through; }
 .city-map { display: block; width: 100%; height: 340px; border: 1px solid var(--line); border-radius: 10px; cursor: crosshair; touch-action: none; }
 .city-group { border-bottom: 1px solid var(--line); }
 .city-group summary { padding: 10px 4px; font-weight: 600; font-size: 17px; cursor: pointer; }
 .city-group summary:hover { color: var(--found); }
 .city-group ul { list-style: none; margin: 0 0 14px; padding: 0; }
-.city-group li { display: grid; grid-template-columns: 1fr minmax(0, 300px); gap: 4px 14px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--line); }
+.city-group li { display: grid; grid-template-columns: 1fr minmax(0, 390px); gap: 4px 14px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--line); }
 .city-group small { display: block; color: var(--muted); }
 .city-group form { display: flex; gap: 8px; }
 .city-group input { flex: 1; min-width: 0; font: 400 16px/1.4 var(--font); color: var(--input-text); background: var(--input-bg); border: 1px solid #555; border-radius: 9px; padding: 6px 10px; }

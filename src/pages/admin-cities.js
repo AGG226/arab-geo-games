@@ -24,7 +24,7 @@ let states = [];       // every country: { id, ar, en, territories }
 let subNames = null;   // { arab, world } names of the subdivisions
 let edits = new Map(); // city id -> edit
 let suggestions = {};  // city id -> a likely Arabic name
-let scope = 'all';     // 'all', 'world', 'changed', 'no-arabic' (Arab cities without an Arabic name) or a country id
+let scope = 'all';     // 'all', 'world', 'changed', 'removed', 'no-arabic' (Arab cities without an Arabic name) or a country id
 let search = '';
 let results = null;    // null = still loading
 let editing = null;    // { base, edit, draft } of the open form
@@ -62,16 +62,39 @@ function withEdit(base, edit) {
   return { city, base, edit };
 }
 
+const isRemoved = (row) => Boolean(row.edit?.change.hidden);
+
+/**
+ * Take a city out of the games, or put it back. Nothing is lost: a removed city keeps its id, its
+ * names and the other changes, and stays in the editor's list of removed cities.
+ */
+async function setRemoved(row, removed) {
+  const { hidden, ...change } = row.edit?.change || {};
+  const id = row.base?.id || row.edit.id;
+  if (!removed && row.base && !Object.keys(change).length) { // nothing else was changed
+    await removeCity(id);
+    edits.delete(id);
+    Object.assign(row, { city: row.base, edit: undefined });
+    return;
+  }
+  const saved = await saveCity(id, row.city.country, removed ? { ...change, hidden: true } : change);
+  edits.set(saved.id, saved);
+  Object.assign(row, withEdit(row.base, saved));
+}
+
 const addedIn = (countries) => [...edits.values()].filter((e) => e.added && countries.includes(e.country)).map((e) => withEdit(null, e));
 
 let searchRun = 0;
 async function runSearch() {
   const run = ++searchRun;
-  const changedOnly = scope === 'changed';
+  const removedOnly = scope === 'removed';
+  const changedOnly = scope === 'changed' || removedOnly;
   const noArabic = scope === 'no-arabic';
   const countries = scope === 'all' || noArabic ? ARAB_COUNTRIES
     : scope === 'world' ? states.map((s) => s.id)
       : changedOnly ? [...new Set([...edits.values()].map((e) => e.country))] : [scope];
+  // Removed cities have a list of their own (and are in 'changed')
+  const listed = (row) => (removedOnly ? isRemoved(row) : changedOnly || !isRemoved(row)) && (!noArabic || needsArabicName(row.city.ar));
   try {
     results = null;
     drawResults();
@@ -83,10 +106,10 @@ async function runSearch() {
       const edit = edits.get(base.id);
       if (changedOnly && !edit) continue;
       const row = withEdit(base, edit);
-      if (noArabic && !needsArabicName(row.city.ar)) continue;
+      if (!listed(row)) continue;
       if (!key || row.city.keys.includes(key)) found.push(row);
     }
-    found.push(...addedIn(countries).filter((row) => (!key || row.city.keys.includes(key)) && (!noArabic || needsArabicName(row.city.ar))));
+    found.push(...addedIn(countries).filter((row) => (!key || row.city.keys.includes(key)) && listed(row)));
     // Exact names first, then names starting with the text; larger cities first
     const rank = ({ city }) => {
       const all = `|${city.keys}|`;
@@ -122,7 +145,7 @@ function drawSearch() {
     <div class="admin-tools">
       <input type="search" placeholder="${esc(t('editor.search'))}" aria-label="${esc(t('editor.search'))}" value="${esc(search)}" dir="auto">
       <select aria-label="${esc(t('editor.where'))}">
-        ${option('all', t('wholeArabWorld'))}${option('world', t('wholeWorld'))}${option('changed', t('editor.changed'))}${option('no-arabic', t('editor.noArabic'))}
+        ${option('all', t('wholeArabWorld'))}${option('world', t('wholeWorld'))}${option('changed', t('editor.changed'))}${option('removed', t('editor.removedList'))}${option('no-arabic', t('editor.noArabic'))}
         <optgroup label="${esc(t('games.countries'))}">${byName.map((s) => option(s.id, nameOf(s))).join('')}</optgroup>
       </select>
       <span data-count></span>
@@ -160,11 +183,11 @@ function drawResults() {
       ${results.rows.map(({ city, edit }, i) => {
     const other = getLang() === 'ar' ? city.en : city.ar;
     const tag = !edit ? '' : edit.change.hidden ? t('editor.tagHidden') : t(edit.added ? 'editor.tagAdded' : 'editor.tagChanged');
-    return `<li><button type="button" data-i="${i}">
+    return `<li><button type="button" class="open" data-i="${i}">
           <b><bdi>${esc(nameOf(city))}</bdi></b>${other && other !== nameOf(city) ? ` <bdi class="muted">${esc(other)}</bdi>` : ''}
           ${tag ? `<span class="tag">${esc(tag)}</span>` : ''}
           <small>${esc([placeLine(city), formatPopulation(city)].filter(Boolean).join(' · '))}</small>
-        </button></li>`;
+        </button><button type="button" class="btn" data-toggle="${i}"></button></li>`;
   }).join('')}
     </ul>
     ${results.total > SHOWN ? `<p class="muted">${esc(t('editor.more', { n: formatNumber(SHOWN) }))}</p>` : ''}`
@@ -172,6 +195,32 @@ function drawResults() {
   for (const button of box.querySelectorAll('[data-i]')) {
     button.addEventListener('click', () => openForm(results.rows[Number(button.dataset.i)]));
   }
+  for (const button of box.querySelectorAll('[data-toggle]')) {
+    removeButton(button, results.rows[Number(button.dataset.toggle)], (err) => { message = err && { text: errorText(err), bad: true }; drawMessage(); });
+  }
+}
+
+/** "Remove" / "Put back" in a list: the city stays in sight, crossed out, so that a slip is easily undone. */
+function removeButton(button, row, done) {
+  const li = button.closest('li');
+  const draw = () => {
+    const removed = isRemoved(row);
+    button.textContent = t(removed ? 'editor.putBack' : 'editor.remove');
+    button.classList.toggle('danger', !removed);
+    button.setAttribute('aria-label', `${button.textContent}: ${nameOf(row.city)}`);
+    li.classList.toggle('removed', removed && scope !== 'removed');
+  };
+  draw();
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      await setRemoved(row, !isRemoved(row));
+      li.querySelector('.tag')?.remove();
+      done(null);
+    } catch (err) { done(err); }
+    button.disabled = false;
+    draw();
+  });
 }
 
 // ---------------------------------------------------------------- Arab cities without an Arabic name
@@ -186,6 +235,8 @@ function byCountry(rows) {
   return [...groups].map(([country, list]) => ({ country, rows: list }));
 }
 
+const toDo = (row) => needsArabicName(row.city.ar) && !isRemoved(row);
+
 function drawGroups(box) {
   const groups = [...results.groups].sort((a, b) => nameOf(countryOf(a.country)).localeCompare(nameOf(countryOf(b.country)), getLang()));
   box.innerHTML = groups.length
@@ -194,9 +245,9 @@ function drawGroups(box) {
   for (const { country, rows } of groups) {
     const details = box.querySelector(`[data-country="${country}"]`);
     const label = () => {
-      const left = rows.filter((row) => needsArabicName(row.city.ar)).length;
+      const left = rows.filter(toDo).length;
       details.querySelector('summary').textContent = `${nameOf(countryOf(country))} (${left ? formatNumber(left) : '✓'})`;
-      main.querySelector('[data-count]').textContent = t('citiesCount', { n: formatNumber(results.groups.flatMap((g) => g.rows).filter((row) => needsArabicName(row.city.ar)).length) });
+      main.querySelector('[data-count]').textContent = t('citiesCount', { n: formatNumber(results.groups.flatMap((g) => g.rows).filter(toDo).length) });
     };
     label();
     // A country's rows are made when it is first opened (Palestine has almost 500)
@@ -222,13 +273,15 @@ function groupRow(row, onSaved) {
       <small>${esc([city.subdivision && nameOf(city.subdivision), formatPopulation(city)].filter(Boolean).join(' · '))}
         · <a href="https://www.openstreetmap.org/?mlat=${city.lat}&amp;mlon=${city.lon}#map=14/${city.lat}/${city.lon}" target="_blank" rel="noopener noreferrer">${esc(t('editor.onMap'))}</a></small></div>
     <form><input lang="ar" dir="rtl" maxlength="120" autocomplete="off" placeholder="${esc(t('editor.ar'))}" aria-label="${esc(`${t('editor.ar')}: ${city.en}`)}" value="${esc(suggestion || (needsArabicName(city.ar) ? '' : city.ar))}" ${suggestion ? `title="${esc(t('editor.suggestion'))}"` : ''}>
-      <button class="btn" type="submit">${esc(t('editor.save'))}</button></form>
+      <button class="btn" type="submit">${esc(t('editor.save'))}</button>
+      <button class="btn" type="button" data-toggle></button></form>
     <p class="form-message" role="status" hidden></p>`;
   const input = li.querySelector('input');
   const note = li.querySelector('.form-message');
   input.addEventListener('input', () => li.classList.remove('suggested')); // now it is the typed name
   const say = (text, kind) => { note.hidden = !text; note.textContent = text; note.className = `form-message ${kind}`; };
   li.querySelector('.link-button').addEventListener('click', () => openForm(row));
+  removeButton(li.querySelector('[data-toggle]'), row, (err) => { say(err ? errorText(err) : '', 'bad'); if (!err) onSaved(); });
   li.querySelector('form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const ar = input.value.trim();
@@ -298,7 +351,7 @@ function readDraft() {
   const form = main.querySelector('form');
   if (!form || !editing) return;
   const data = Object.fromEntries(new FormData(form));
-  editing.draft = { ...editing.draft, ...data, hidden: form.elements.hidden.checked };
+  editing.draft = { ...editing.draft, ...data };
 }
 
 function drawForm() {
@@ -346,12 +399,13 @@ function drawForm() {
         </div>
         ${area('blurbAr', t('editor.blurbAr'), 4, t('editor.blurbHelp'), 'rtl')}
         ${area('blurbEn', t('editor.blurbEn'), 4, t('editor.blurbHelp'), 'ltr')}
-        <label class="check"><input type="checkbox" name="hidden" ${draft.hidden ? 'checked' : ''}> ${esc(t('editor.hidden'))}</label>
+        ${draft.hidden ? `<p class="form-message bad">${esc(t('editor.isRemoved'))}</p>` : ''}
         <p class="form-message" data-message role="status"></p>
         <div class="button-row">
           <button class="btn primary" type="submit">${esc(t(isNew ? 'editor.add' : 'editor.save'))}</button>
           <button class="btn" type="button" data-cancel>${esc(t('editor.cancel'))}</button>
-          ${edit ? `<button class="btn danger" type="button" data-remove>${esc(t(edit.added ? 'editor.delete' : 'editor.undo'))}</button>` : ''}
+          ${isNew ? '' : `<button class="btn ${draft.hidden ? '' : 'danger'}" type="button" data-toggle>${esc(t(draft.hidden ? 'editor.putBack' : 'editor.remove'))}</button>`}
+          ${edit && (!edit.added || draft.hidden) ? `<button class="btn danger" type="button" data-remove>${esc(t(edit.added ? 'editor.delete' : 'editor.undo'))}</button>` : ''}
         </div>
       </div>
     </form>`;
@@ -373,6 +427,18 @@ function drawForm() {
   main.querySelector('[data-cancel]').addEventListener('click', () => {
     readDraft();
     if (JSON.stringify(editing.draft) === editing.start || window.confirm(t('editor.discard'))) closeForm();
+  });
+  main.querySelector('[data-toggle]')?.addEventListener('click', async (e) => {
+    readDraft();
+    if (JSON.stringify(editing.draft) !== editing.start && !window.confirm(t('editor.discard'))) return;
+    const row = withEdit(base, edit);
+    e.target.disabled = true;
+    try {
+      const removed = !draft.hidden;
+      await setRemoved(row, removed);
+      message = { text: t(removed ? 'editor.removedDone' : 'editor.putBackDone', { name: nameOf(row.city) }) };
+      closeForm();
+    } catch (err) { e.target.disabled = false; message = { text: errorText(err), bad: true }; drawMessage(); }
   });
   main.querySelector('[data-remove]')?.addEventListener('click', async () => {
     if (!window.confirm(t(edit.added ? 'editor.deleteConfirm' : 'editor.undoConfirm', { name: nameOf(withEdit(base, edit).city) }))) return;

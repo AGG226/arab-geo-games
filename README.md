@@ -263,7 +263,8 @@ brings back the real progress. The command's text is set in `src/game/commands.j
   which works only while the secret `SETUP_CODE` is set in Cloudflare. Remove that secret when you don't need the page.
 - **Master menu:** `/admin` gives accounts free access to the whole-world games, removes it, and sets temporary passwords.
 - **City editor:** `/admin-cities` (master account, linked from the master menu) searches all cities, changes their names, accepted
-  spellings, population, position, subdivision and description, hides them, and adds new ones. The changes are kept in the database
+  spellings, population, position, subdivision and description, adds new ones, and removes cities from the Cities game (the list
+  "Removed cities" can put them back). A removed city that is a capital stays in the Capitals game. The changes are kept in the database
   table `city_edits`, not in `public/data/`, and are put on top of the city files when a game opens (`src/game/city-edits.js`), so they
   need no redeploy and survive a data rebuild. They apply to the Cities and Capitals games.
 - **The lock:** the whole-world data is served only to accounts with access. Every build hides the files in a folder with a
